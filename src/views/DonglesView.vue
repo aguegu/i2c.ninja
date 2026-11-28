@@ -22,7 +22,7 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
       CH341 that shows up as USB ID 1A86 5512 in I2C mode, or a CH347 as 1A86
       55DB (a CH347T in mode 1) or 55DE (a CH347F), should run this site, but
       these are the ones we know. Microchip's MCP2221A (04D8 00DD) runs it too,
-      over WebHID: Adafruit's breakout, an open design sold worldwide. Setting one up:
+      over WebHID, on a small breakout board. Setting one up:
       <RouterLink to="/get-started" :class="link">Get started</RouterLink>. A
       wireless bridge of our own, <RouterLink to="/dart" :class="link">Dart</RouterLink>,
       runs the site over Bluetooth instead &mdash; it's in development.

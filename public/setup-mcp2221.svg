@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
-  <title>Adafruit's MCP2221A breakout wired to a GY-521 (MPU-6050): SDA, SCL, GND, and 3V to VCC</title>
+  <title>An MCP2221A breakout wired to a GY-521 (MPU-6050): SDA, SCL, GND, and 3V to VCC</title>
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9ecef"/>
@@ -17,9 +17,9 @@
     </g>
   </defs>
   <rect class="bg" width="860" height="500" fill="#ffffff"/>
-  <text x="430.0" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">Adafruit MCP2221A breakout (3.3V) + GY-521 (MPU-6050)</text>
+  <text x="430.0" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + GY-521 (MPU-6050)</text>
   <rect x="230" y="140" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#202226" stroke="#0b0c0e" stroke-width="2"/>
-  <text x="230" y="130" font-size="12" fill="#555">MCP2221A breakout (Adafruit), USB-C down</text>
+  <text x="230" y="130" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
   <circle cx="254.0" cy="164.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="254.0" cy="164.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="374.0" cy="164.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="374.0" cy="164.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="254.0" cy="356.0" r="12.0" fill="#ffffff" stroke="#55595f" stroke-width="1.5"/>
