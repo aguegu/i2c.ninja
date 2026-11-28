@@ -83,9 +83,9 @@ const DONGLE_SETUPS = [
   {
     name: 'CH341A "V357"',
     drawing: '/setup-ch341a.svg',
-    alt: 'A CH341A V357 dongle, USB-A down, its jumpers on 3V3 and I2C/SPI, wired from its 2x8 header\'s outer row up to a GY-521 (MPU-6050) above it: VCC to VCC and SCL to SCL straight, SDA to SDA and GND to GND crossing',
+    alt: 'A CH341A V357 dongle lying, USB-A to the left, its jumpers on 3V3 and I2C/SPI, wired from its 2x8 header\'s outer row to a GY-521 (MPU-6050): SDA, SCL and GND straight across, VCC down to the GY-521\'s VCC',
     steps: [
-      'USB to UART, I2C and SPI, with D0 to D7 beside them. Its jumpers: <b>the pair by the USB on 3V3</b> (it comes on 5 V), <b>the one on the left on I2C/SPI</b> (on UART it\'s a serial port).',
+      'USB to UART, I2C and SPI, with D0 to D7 beside them. Its jumpers: <b>the pair by the USB on 3V3</b> (it comes on 5 V), <b>the single one on I2C/SPI</b> (on UART it\'s a serial port).',
       'Four wires from its 2x8 header\'s outer row: <b>VCC</b> (3.3 V on 3V3), <b>SDA</b>, <b>SCL</b>, <b>GND</b>.',
     ],
     sheet: '/dongles/ch341a-v357.svg',
