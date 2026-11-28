@@ -26,7 +26,7 @@ export const DONGLES = [
       'MCP2221 printed by a small square chip marked 2221A',
     ],
     search: 'MCP2221A breakout USB to I2C',
-    note: 'Pick MCP2221 in Connect\'s menu (▾): the browser reaches it over WebHID, not WebUSB. Each transfer is a few USB round trips of about 2 ms, fine for these pages. On Linux, Get started step 3.2 first. Its STEMMA QT socket is the same I2C bus, at 3.3 V.',
+    note: 'Pick MCP2221 in Connect\'s menu (▾): the browser reaches it over WebHID, not WebUSB. Each transfer is a few USB round trips of about 2 ms, fine for these pages. On Linux, Get started step 3 first (its kernel driver blocked). Its STEMMA QT socket is the same I2C bus, at 3.3 V.',
     doc: `${ATIIC_DOCS}/mcp2221.md`,
   },
   {

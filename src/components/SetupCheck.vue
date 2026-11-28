@@ -23,7 +23,7 @@ async function check(via = 'usb') {
     const found = await bus.scan();
     result.value = found.length
       ? { ok: true, title: `Working: ${found.length === 1 ? 'a device answers' : `${found.length} devices answer`} at ${found.map(hex).join(', ')}`, detail: 'The browser, the bridge and the bus are all set.' }
-      : { ok: true, title: 'The bridge works, but no device answered', detail: 'Check the four wires (SDA to SDA, SCL to SCL), and that the device is powered: VCC from the bridge\'s VCC, its green jumper on 3V3.' };
+      : { ok: true, title: 'The bridge works, but no device answered', detail: 'Check the four wires (SDA to SDA, SCL to SCL), and that the device is powered: its VCC from the bridge\'s 3.3 V (3V on an MCP2221A breakout; VCC on a CH341T, its green jumper on 3V3).' };
   } catch (e) {
     result.value = { ok: false, ...explain(e, props.platform), error: e.message };
   } finally {

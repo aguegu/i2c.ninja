@@ -114,7 +114,7 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
     <h1 class="mt-2 text-2xl font-bold">Get started</h1>
     <p class="leading-relaxed text-slate-500 dark:text-slate-400">
       What a USB-to-I²C bridge (an MCP2221A, a CH347 or a CH341 board, or a devkit) needs before this site can use
-      it: a browser with WebUSB, the bridge set for I2C, once per computer a
+      it: a Chromium browser, the bridge set for I2C, once per computer a
       permission, then a check.
     </p>
 
@@ -161,13 +161,16 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
     </section>
 
     <section :class="card">
-      <h2 class="mb-2 text-lg font-semibold">1. A browser with WebUSB</h2>
+      <h2 class="mb-2 text-lg font-semibold">1. A Chromium browser</h2>
       <p class="max-w-3xl leading-relaxed">
-        Chrome, Edge, Opera, Brave or another Chromium, on a computer or on
-        Android. Firefox and Safari have no WebUSB. Microchip's MCP2221 is
-        reached over WebHID instead (Connect's menu ▾, MCP2221): the same
-        browsers on a computer.
+        Chrome, Edge, Opera, Brave or another Chromium. The browser reaches
+        each bridge its own way:
       </p>
+      <ul class="mt-2 max-w-3xl list-disc space-y-1 pl-6 leading-relaxed">
+        <li><b>An MCP2221A</b> over WebHID, on a computer (Windows, macOS, Linux, ChromeOS): pick <b>MCP2221</b> in Connect's menu (▾ beside it). Chrome on Android has no WebHID.</li>
+        <li><b>A CH347 or CH341</b> over WebUSB, on a computer or on Android: Connect's main button.</li>
+      </ul>
+      <p class="mt-2 max-w-3xl leading-relaxed">Firefox and Safari have neither.</p>
     </section>
 
     <section :class="card">
@@ -210,7 +213,20 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
       <div v-if="platform === 'linux'" class="flex max-w-3xl flex-col gap-3 leading-relaxed">
         <p>
           The browser runs as you, and USB devices belong to root. A udev rule
-          gives the bridge to whoever is logged in at the computer:
+          gives the bridge to whoever is logged in at the computer.
+        </p>
+        <p class="font-semibold">An MCP2221A:</p>
+        <p>
+          Its I2C is a HID device, and Linux's own <code>hid-mcp2221</code>
+          driver takes it as a bus of its own, leaving the browser nothing to
+          see. Block that driver, and a rule gives the bridge's
+          <code>hidraw</code> device to you:
+        </p>
+        <pre :class="code">{{ MCP2221_COMMANDS }}</pre>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          The kernel's own I2C bus for it (<code>i2c-N</code>) is gone then;
+          undo it by deleting the two files. Tried on our bench (Chromium, an
+          MCP2221A breakout).
         </p>
         <template v-for="r in UDEV_RULES" :key="r.name">
           <p class="font-semibold">{{ r.name }}:</p>
@@ -223,12 +239,18 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
           files do. One rule set up before 1.6.1, for all three in
           <code>70-ch341.rules</code>, keeps working.
         </p>
-        <p>A CH347 is ready then. A CH341 has step 3.1 too.</p>
+        <p>An MCP2221A and a CH347 are ready then. A CH341 has step 3.1 too.</p>
       </div>
 
       <div v-else-if="platform === 'windows'" class="flex max-w-3xl flex-col gap-3 leading-relaxed">
         <p>
-          Windows lets a browser open only devices on its WinUSB driver, and
+          <b>An MCP2221A:</b> nothing to do. It comes up on Windows' own
+          drivers (a HID device and a serial port, its datasheet says), and the
+          browser opens a HID device through WebHID: no Zadig.
+          <span class="text-sm text-slate-500 dark:text-slate-400">Not tried on our bench yet.</span>
+        </p>
+        <p>
+          <b>A CH341 or CH347:</b> Windows lets a browser open only devices on its WinUSB driver, and
           the CH341 and CH347 don't ask for it by themselves. Bind it with
           <a href="https://zadig.akeo.ie" class="text-emerald-600 underline">Zadig</a>:
         </p>
@@ -259,7 +281,8 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
         <p>
           Nothing to do: macOS lets the browser open the bridge. If WCH's own
           CH341 driver is installed and holds the bridge, the check below says
-          it's busy.
+          it's busy. An MCP2221A goes over WebHID, also with nothing to set
+          up (not tried on our bench yet).
         </p>
         <p class="mt-3">
           On a laptop with Apple silicon (an M-series chip), macOS 13 and
@@ -275,6 +298,10 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
           asks once whether this site may use it.
         </p>
         <p>Some phones keep OTG off until it's switched on in their settings.</p>
+        <p>
+          A CH347 or CH341 only: an MCP2221A can't be used here, as Chrome on
+          Android has no WebHID.
+        </p>
       </div>
 
       <div v-else class="max-w-3xl leading-relaxed">
@@ -307,26 +334,6 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
           This doesn't stop SPI through WebUSB or programs on libusb
           (flashrom, ch341prog): they talk to the chip themselves. Undo it by
           deleting <code>/etc/modprobe.d/ch341-no-spi.conf</code>.
-        </p>
-      </div>
-    </section>
-
-    <section v-if="platform === 'linux'" :class="card">
-      <h2 class="mb-1 text-lg font-semibold">3.2 Optional, an MCP2221 on Linux: the kernel's hid-mcp2221</h2>
-      <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">Only for Microchip's MCP2221 or MCP2221A (USB ID 04D8 00DD). Tried on our bench (r8845, Chromium, an MCP2221A).</p>
-      <div class="flex max-w-3xl flex-col gap-3 leading-relaxed">
-        <p>
-          The MCP2221's I2C is a HID device, which the browser reaches over
-          WebHID. Linux's <code>hid-mcp2221</code> driver takes it as an I2C
-          bus of its own and leaves the browser nothing to see: block the
-          driver, then a udev rule gives the bridge to you, once:
-        </p>
-        <pre :class="code">{{ MCP2221_COMMANDS }}</pre>
-        <p>
-          Then unplug the MCP2221 and plug it back in, and pick
-          <b>MCP2221</b> in Connect's menu (▾ beside it): the main button's
-          USB list never shows it. The kernel's own I2C bus for it
-          (<code>i2c-N</code>) is gone then; undo it by deleting the two files.
         </p>
       </div>
     </section>
