@@ -84,6 +84,25 @@ export const DONGLES = [
     note: 'Jumpers on 3V3 and I2C/SPI; I2C is on the header\'s SCL and SDA. Its SPI and D0 to D7 drive displays in atiic.',
     doc: `${ATIIC_DOCS}/ch341.md`,
   },
+  {
+    id: 'mcp2221',
+    name: 'MCP2221A breakout (Adafruit)',
+    kind: 'USB to I2C / UART / GPIO, over HID',
+    sheet: '/dongles/mcp2221-adafruit.svg',
+    alt: 'Adafruit\'s MCP2221A breakout, USB-C down: its two 6-hole rows, each pin\'s job, the STEMMA QT socket, the Vlogic jumper on the back',
+    site: true,
+    effort: 1,
+    effortWhy: 'two rows of 6, labelled; the four wires are SDA, SCL, GND and 3V, and nothing to set (Vlogic comes on 3)',
+    look: [
+      'A small black board, about 27 x 18 mm with its USB-C socket',
+      'Two rows of 6 holes: RX, TX, G3, G2, G1, G0 and 5V, GND, 3V, R\u0305, SCL, SDA (its header pins come loose, to solder on)',
+      'A STEMMA QT socket (JST SH, 4 pins) marked I2C at the end away from the USB-C, two gold-ringed holes beside it',
+      'MCP2221 printed by a small square chip marked 2221A',
+    ],
+    search: 'Adafruit MCP2221A breakout 4471',
+    note: 'Adafruit\'s open design, sold worldwide. Pick MCP2221 in Connect\'s menu (▾): the browser reaches it over WebHID, not WebUSB. Each transfer is a few USB round trips of about 2 ms, fine for these pages. On Linux, Get started step 3.2 first. Its STEMMA QT socket is the same I2C bus, at 3.3 V.',
+    doc: `${ATIIC_DOCS}/mcp2221.md`,
+  },
 ];
 
 // side by side; a row's cells in DONGLES' order
@@ -94,11 +113,11 @@ export const EFFORT = ['', 'easy', 'moderate', 'harder', 'hard', 'hardest'];
 
 export const COMPARE = [
   { label: 'Difficulty', cells: DONGLES.map((d) => `${STARS(d.effort)} ${EFFORT[d.effort]}`) },
-  { label: 'On this site', cells: ['yes, every page', 'yes, every page', 'yes, every page', 'yes, every page'] },
-  { label: 'USB', cells: ['high speed (480 Mbit/s), USB-B', 'high speed (480 Mbit/s), USB-C', 'full speed (12 Mbit/s), USB-A', 'full speed (12 Mbit/s), USB-A'] },
-  { label: 'I2C', cells: ['20, 100, 400, 750 kHz', '20, 100, 400, 750 kHz', '20, 100, 400, 750 kHz', '20, 100, 400, 750 kHz'] },
-  { label: 'SPI', cells: ['yes, up to 60 MHz', 'yes, up to 60 MHz', 'no', 'yes'] },
-  { label: 'Digital I/O lines', cells: ['8: IO0 to IO7', '5: IO2, IO4, IO5, IO6, IO7', 'none', '8: D0 to D5 in and out, D6 and D7 in'] },
-  { label: 'Serial port', cells: ['two, beside I2C and SPI, always', 'beside I2C and SPI, always', 'instead of I2C (yellow jumper on TTL)', 'instead of I2C/SPI (jumper on UART)'] },
-  { label: 'Voltage', cells: ['3.3 V (JP1)', '3.3 V', '3.3 or 5 V (green jumper)', '3.3 or 5 V (jumper)'] },
+  { label: 'On this site', cells: ['yes, every page', 'yes, every page', 'yes, every page', 'yes, every page', 'yes, every page (Connect ▾, MCP2221)'] },
+  { label: 'USB', cells: ['high speed (480 Mbit/s), USB-B', 'high speed (480 Mbit/s), USB-C', 'full speed (12 Mbit/s), USB-A', 'full speed (12 Mbit/s), USB-A', 'full speed (12 Mbit/s), USB-C, HID'] },
+  { label: 'I2C', cells: ['20, 100, 400, 750 kHz', '20, 100, 400, 750 kHz', '20, 100, 400, 750 kHz', '20, 100, 400, 750 kHz', '46.5 to 400 kHz'] },
+  { label: 'SPI', cells: ['yes, up to 60 MHz', 'yes, up to 60 MHz', 'no', 'yes', 'no'] },
+  { label: 'Digital I/O lines', cells: ['8: IO0 to IO7', '5: IO2, IO4, IO5, IO6, IO7', 'none', '8: D0 to D5 in and out, D6 and D7 in', '4: G0, G1, G2, G3 (not on this site yet)'] },
+  { label: 'Serial port', cells: ['two, beside I2C and SPI, always', 'beside I2C and SPI, always', 'instead of I2C (yellow jumper on TTL)', 'instead of I2C/SPI (jumper on UART)', 'beside I2C, always'] },
+  { label: 'Voltage', cells: ['3.3 V (JP1)', '3.3 V', '3.3 or 5 V (green jumper)', '3.3 or 5 V (jumper)', '3.3 V (Vlogic on 3, as sold) or 5 V'] },
 ];

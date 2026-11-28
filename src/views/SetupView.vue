@@ -70,6 +70,16 @@ const DONGLE_SETUPS = [
     ],
     sheet: '/dongles/ch341t-2in1.svg',
   },
+  {
+    name: 'MCP2221A breakout (Adafruit)',
+    drawing: '/setup-mcp2221.svg',
+    alt: 'Adafruit\'s MCP2221A breakout, USB-C down, a header on each row, wired from its right-hand row to a GY-521 (MPU-6050): SDA to SDA, SCL to SCL, GND to GND, 3V to VCC',
+    steps: [
+      'USB to I2C, a serial port and four GPIO, over HID. Nothing to set: its Vlogic jumper (SJ1, on the back) comes on 3, 3.3 V. Pick <b>MCP2221</b> in Connect\'s menu (▾).',
+      'Four wires from the row by SDA: <b>SDA</b>, <b>SCL</b>, <b>GND</b>, and <b>3V</b> for the device\'s VCC (5V is USB\'s own 5 V).',
+    ],
+    sheet: '/dongles/mcp2221-adafruit.svg',
+  },
 ];
 // step 5: what the site gives each kind of reader, once the bridge works;
 // icons as Home's cards (24-unit SVG paths): a mortarboard, a whiteboard, a wrench
