@@ -7,7 +7,7 @@ import HumidityPage from '../components/HumidityPage.vue';
 <template>
   <HumidityPage
     :driver="Sht20" drawing="/setup-sht20.svg" :response-s="8" resolution="11/11"
-    drawing-alt="A CH341T bridge wired to a small green SHT20 module: SDA to sda and SCL to scl, crossing, GND to gnd, VCC (3.3 V) to vcc"
+    drawing-alt="An MCP2221A breakout wired to a small green SHT20 module: SDA to sda and SCL to scl, crossing, GND to gnd, 3V (3.3 V) to vcc"
     drawing-caption="The small green SHT20 board: its header runs scl, sda, gnd, vcc, so the SDA and SCL wires cross. Keep it away from warm parts."
   >
     <template #intro>

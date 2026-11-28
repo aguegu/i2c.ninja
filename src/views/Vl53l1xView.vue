@@ -66,7 +66,7 @@ const ambientLevel = computed(() => {
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-vl53l1x.svg" alt="A CH341T bridge wired to a purple VL53L1X module: VCC to VIN, GND to GND, SCL to SCL, SDA to SDA; GPIO1 and XSHUT free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-vl53l1x.svg" alt="An MCP2221A breakout wired to a purple VL53L1X module: 3V to VIN, GND to GND, SCL to SCL, SDA to SDA; GPIO1 and XSHUT free" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
         The common purple board ("VL53L0/1XV2"): four wires from its VIN, GND, SCL, SDA; GPIO1 and XSHUT stay free. Its window faces away from the pins. New to the bridge? <RouterLink to="/get-started" class="text-emerald-700 underline dark:text-emerald-400">Get started</RouterLink>.
       </figcaption>
