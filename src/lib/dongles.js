@@ -91,8 +91,8 @@ export const DONGLES = [
     sheet: '/dongles/mcp2221-adafruit.svg',
     alt: 'Adafruit\'s MCP2221A breakout, USB-C down: its two 6-hole rows, each pin\'s job, the STEMMA QT socket, the Vlogic jumper on the back',
     site: true,
-    effort: 1,
-    effortWhy: 'two rows of 6, labelled; the four wires are SDA, SCL, GND and 3V, and nothing to set (Vlogic comes on 3)',
+    effort: 2,
+    effortWhy: 'its header pins come loose, to solder on yourself (its STEMMA QT socket fits mostly Adafruit\'s and SparkFun\'s own boards); then two labelled rows of 6, the four wires SDA, SCL, GND and 3V, nothing to set',
     look: [
       'A small black board, about 27 x 18 mm with its USB-C socket',
       'Two rows of 6 holes: RX, TX, G3, G2, G1, G0 and 5V, GND, 3V, R\u0305, SCL, SDA (its header pins come loose, to solder on)',
