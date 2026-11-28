@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 893 400" width="893" height="400" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
-  <title>A CH341T dongle in I2C mode at 3.3V wired to a GY-521 (MPU-6050): SDA, SCL, GND, VCC; its axes as printed</title>
+  <title>An MCP2221A breakout wired to a GY-521 (MPU-6050): SDA, SCL, GND, and 3V to VCC; its axes as printed</title>
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9ecef"/>
@@ -16,122 +16,95 @@
       <rect x="2" y="-2" width="4" height="4" fill="#444"/>
     </g>
   </defs>
-
-  <rect class="bg" width="893" height="400" fill="#ffffff"/>
-  <text x="446" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">CH341T (I2C mode, 3.3V) + GY-521 (MPU-6050)</text>
-
-  <text x="89.42519685039376" y="138.58267716535434" text-anchor="middle" font-size="12" fill="#555">to the PC</text>
-  <rect x="160.2913385826772" y="124.96062992125985" width="330.7086614173228" height="170.0787401574803" rx="6" fill="#1f5fa8" stroke="#163f70" stroke-width="2"/>
-  <rect x="175.4094488188977" y="141.02362204724412" width="18.89763779527559" height="9.448818897637794" rx="2" fill="#d9dde1" stroke="#8a9096"/>
-  <rect x="175.4094488188977" y="269.5275590551181" width="18.89763779527559" height="9.448818897637794" rx="2" fill="#d9dde1" stroke="#8a9096"/>
-  <rect x="196.08661417322838" y="170.78740157480317" width="13.338582677165354" height="7.559055118110236" fill="#c9ccd1"/>
-  <rect x="196.08661417322838" y="194.40944881889766" width="13.338582677165354" height="7.559055118110236" fill="#c9ccd1"/>
-  <rect x="196.08661417322838" y="218.03149606299212" width="13.338582677165354" height="7.559055118110236" fill="#c9ccd1"/>
-  <rect x="196.08661417322838" y="241.6535433070866" width="13.338582677165354" height="7.559055118110236" fill="#c9ccd1"/>
-  <rect x="18.559055118110308" y="148.58267716535434" width="179.52755905511808" height="122.83464566929133" rx="4" fill="#cfd4da" stroke="#8a9096"/>
-  <rect x="49.74015748031503" y="176.83464566929135" width="18.4251968503937" height="20.88188976377953" fill="#6b7178"/>
-  <rect x="49.74015748031503" y="222.28346456692913" width="18.4251968503937" height="20.88188976377953" fill="#6b7178"/>
-  <text transform="translate(106.43307086614179 210.0) rotate(-90)" text-anchor="middle" font-size="12" font-weight="bold" fill="#6b7178">USB-A</text>
-  <text x="160.2913385826772" y="313.03937007874015" font-size="12" fill="#555">CH341T 2-in-1 module (USB to I2C / TTL)</text>
-  <rect x="465.0" y="136.0" width="22" height="148.0" fill="#161616"/>
+  <rect class="bg" width="860" height="500" fill="#ffffff"/>
+  <text x="430.0" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + GY-521 (MPU-6050)</text>
+  <rect x="230" y="140" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#202226" stroke="#0b0c0e" stroke-width="2"/>
+  <text x="230" y="130" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
+  <circle cx="254.0" cy="164.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="254.0" cy="164.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
+  <circle cx="374.0" cy="164.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="374.0" cy="164.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
+  <circle cx="254.0" cy="356.0" r="12.0" fill="#ffffff" stroke="#55595f" stroke-width="1.5"/>
+  <circle cx="374.0" cy="356.0" r="12.0" fill="#ffffff" stroke="#55595f" stroke-width="1.5"/>
+  <rect x="285.6535433070866" y="140.0" width="56.69291338582677" height="40.15748031496063" rx="2" fill="#f4f4f2" stroke="#9ca3af"/>
+  <rect x="286.7023622047244" y="222.49763779527558" width="37.79527559055118" height="37.79527559055118" rx="2" fill="#2b2b2b" stroke="#111"/>
+  <text x="305.6" y="244.39527559055117" text-anchor="middle" font-size="8" fill="#ccc">2221A</text>
+  <rect x="243.0" y="186.0" width="22" height="148.0" fill="#161616"/>
   <g fill="url(#pin)">
-    <rect x="476.0" y="148.0" width="34.0" height="4"/>
-    <rect x="476.0" y="172.0" width="34.0" height="4"/>
-    <rect x="476.0" y="196.0" width="34.0" height="4"/>
-    <rect x="476.0" y="220.0" width="34.0" height="4"/>
-    <rect x="476.0" y="244.0" width="34.0" height="4"/>
-    <rect x="476.0" y="268.0" width="34.0" height="4"/>
+    <rect x="211" y="198.0" width="43.0" height="4"/>
+    <rect x="211" y="222.0" width="43.0" height="4"/>
+    <rect x="211" y="246.0" width="43.0" height="4"/>
+    <rect x="211" y="270.0" width="43.0" height="4"/>
+    <rect x="211" y="294.0" width="43.0" height="4"/>
+    <rect x="211" y="318.0" width="43.0" height="4"/>
   </g>
-  <g font-size="11" fill="#fff" font-family="Menlo, Consolas, monospace" text-anchor="end">
-    <text x="459.0" y="154.0">RXD</text>
-    <text x="459.0" y="178.0">TXD</text>
-    <text x="459.0" y="202.0">SDA</text>
-    <text x="459.0" y="226.0">SCL</text>
-    <text x="459.0" y="250.0">GND</text>
-    <text x="459.0" y="274.0">VCC</text>
-  </g>
-  <rect x="333.6771653543307" y="178.15748031496065" width="68.03149606299212" height="50.07874015748031" rx="2" fill="#1d1d1d"/>
-  <rect x="335.57874015748035" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="335.57874015748035" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="342.38188976377955" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="342.38188976377955" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="349.18503937007875" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="349.18503937007875" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="355.98818897637796" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="355.98818897637796" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="362.79133858267716" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="362.79133858267716" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="369.5944881889764" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="369.5944881889764" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="376.3976377952756" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="376.3976377952756" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="383.2007874015748" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="383.2007874015748" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="390.003937007874" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="390.003937007874" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <rect x="396.8070866141733" y="173.15748031496065" width="3" height="5" fill="#c9ccd1"/><rect x="396.8070866141733" y="228.23622047244095" width="3" height="5" fill="#c9ccd1"/>
-  <text x="367.6929133858268" y="206.1968503937008" text-anchor="middle" font-size="9" font-weight="bold" fill="#e5e5e5">CH341T</text>
-  <rect x="264.70078740157476" y="155.5748031496063" width="44.40944881889764" height="101.1023622047244" rx="21.732283464566926" fill="#e9ecef" stroke="#8a9096"/>
-  <text transform="translate(289.9055118110236 206.1259842519685) rotate(-90)" text-anchor="middle" font-size="8" fill="#555">12.000</text>
-  <rect x="249.19685039370086" y="199.79527559055117" width="7" height="11" rx="1" fill="#b45309"/>
-  <rect x="325.8661417322835" y="133.96850393700788" width="64" height="16" rx="2.5" fill="#000" fill-opacity="0.22" stroke="#0f172a" stroke-width="1"/>
-  <rect x="377.3661417322835" y="137.46850393700788" width="9" height="9" fill="#f3d77a" stroke="#b8922a"/>
-  <rect x="353.3661417322835" y="137.46850393700788" width="9" height="9" fill="#f3d77a" stroke="#b8922a"/>
-  <rect x="329.3661417322835" y="137.46850393700788" width="9" height="9" fill="#f3d77a" stroke="#b8922a"/>
-  <rect x="350.8661417322835" y="134.96850393700788" width="38" height="14" rx="2.5" fill="#f2c200" fill-opacity="0.45" stroke="#f2c200" stroke-width="1.5"/>
-  <rect x="353.8661417322835" y="138.46850393700788" width="32" height="7" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.8"/>
-  <circle cx="357.8661417322835" cy="141.96850393700788" r="1.8" fill="#7a5b10"/>
-  <circle cx="381.8661417322835" cy="141.96850393700788" r="1.8" fill="#7a5b10"/>
-  <rect x="325.8661417322835" y="270.0314960629921" width="64" height="16" rx="2.5" fill="#000" fill-opacity="0.22" stroke="#0f172a" stroke-width="1"/>
-  <rect x="377.3661417322835" y="273.5314960629921" width="9" height="9" fill="#f3d77a" stroke="#b8922a"/>
-  <rect x="353.3661417322835" y="273.5314960629921" width="9" height="9" fill="#f3d77a" stroke="#b8922a"/>
-  <rect x="329.3661417322835" y="273.5314960629921" width="9" height="9" fill="#f3d77a" stroke="#b8922a"/>
-  <rect x="326.8661417322835" y="271.0314960629921" width="38" height="14" rx="2.5" fill="#22a34a" fill-opacity="0.45" stroke="#22a34a" stroke-width="1.5"/>
-  <rect x="329.8661417322835" y="274.5314960629921" width="32" height="7" rx="3" fill="#e5e7eb" stroke="#6b7280" stroke-width="0.8"/>
-  <circle cx="333.8661417322835" cy="278.0314960629921" r="1.8" fill="#7a5b10"/>
-  <circle cx="357.8661417322835" cy="278.0314960629921" r="1.8" fill="#7a5b10"/>
-  <text x="381.8661417322835" y="159.96850393700788" text-anchor="middle" font-size="9" fill="#fff">I2C</text><text x="333.8661417322835" y="159.96850393700788" text-anchor="middle" font-size="9" fill="#fff">TTL</text>
-  <text x="381.8661417322835" y="267.0314960629921" text-anchor="middle" font-size="9" fill="#fff">5V</text><text x="333.8661417322835" y="267.0314960629921" text-anchor="middle" font-size="9" fill="#fff">3V3</text>
-  <rect x="233.66141732283467" y="143.6692913385827" width="6" height="8" fill="#f1f1f1" stroke="#999"/>
-  <text x="243.66141732283467" y="159.6692913385827" font-size="9" fill="#fff">TNOW</text>
-  <rect x="233.66141732283467" y="267.8267716535433" width="6" height="8" fill="#f1f1f1" stroke="#999"/>
-  <text x="243.66141732283467" y="275.8267716535433" font-size="9" fill="#fff">RDY</text>
-
-  <g transform="translate(33 0)">
-  <!-- the GY-521 -->
-  <rect x="612" y="80" width="190" height="210" rx="8" fill="#1f5fa8" stroke="#163f70" stroke-width="2"/>
-  <circle cx="780" cy="102" r="8" fill="#fff" stroke="#c9ccd1" stroke-width="3"/>
-  <circle cx="780" cy="268" r="8" fill="#fff" stroke="#c9ccd1" stroke-width="3"/>
-  <rect x="616" y="94" width="22" height="192" fill="#161616"/>
+  <rect x="363.0" y="186.0" width="22" height="148.0" fill="#161616"/>
   <g fill="url(#pin)">
-    <rect x="593" y="100" width="34" height="4"/><rect x="593" y="124" width="34" height="4"/><rect x="593" y="148" width="34" height="4"/><rect x="593" y="172" width="34" height="4"/>
-    <rect x="593" y="196" width="34" height="4"/><rect x="593" y="220" width="34" height="4"/><rect x="593" y="244" width="34" height="4"/><rect x="593" y="268" width="34" height="4"/>
+    <rect x="374.0" y="198.0" width="43.0" height="4"/>
+    <rect x="374.0" y="222.0" width="43.0" height="4"/>
+    <rect x="374.0" y="246.0" width="43.0" height="4"/>
+    <rect x="374.0" y="270.0" width="43.0" height="4"/>
+    <rect x="374.0" y="294.0" width="43.0" height="4"/>
+    <rect x="374.0" y="318.0" width="43.0" height="4"/>
+  </g>
+  <g font-size="10" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">
+    <text x="270.0" y="203.5">G0</text><text x="358.0" y="203.5" text-anchor="end">SDA</text>
+    <text x="270.0" y="227.5">G1</text><text x="358.0" y="227.5" text-anchor="end">SCL</text>
+    <text x="270.0" y="251.5">G2</text><text x="358.0" y="251.5" text-anchor="end">R̅</text>
+    <text x="270.0" y="275.5">G3</text><text x="358.0" y="275.5" text-anchor="end">3V</text>
+    <text x="270.0" y="299.5">TX</text><text x="358.0" y="299.5" text-anchor="end">GND</text>
+    <text x="270.0" y="323.5">RX</text><text x="358.0" y="323.5" text-anchor="end">5V</text>
+  </g>
+  <rect x="271.76377952755905" y="325.66929133858264" width="84.47244094488188" height="69.44881889763779" rx="3" fill="url(#metal)" stroke="#8a9096"/>
+  <line x1="274.76377952755905" y1="386.61417322834643" x2="353.23622047244095" y2="386.61417322834643" stroke="#8a9096" stroke-width="1"/>
+  <text x="314.0" y="411.11811023622045" text-anchor="middle" font-size="12" fill="#555">USB-C, to the PC</text>
+  <rect x="517.0" y="78.0" width="171.0" height="220.0" rx="8" fill="#1f5fa8" stroke="#163f70" stroke-width="2"/>
+  <circle cx="674.0" cy="92.0" r="7" fill="#fff" stroke="#999"/><circle cx="674.0" cy="284.0" r="7" fill="#fff" stroke="#999"/>
+  <rect x="521.0" y="90.0" width="22" height="196.0" fill="#161616"/>
+  <g fill="url(#pin)">
+    <rect x="498.0" y="102.0" width="34" height="4"/>
+    <rect x="498.0" y="126.0" width="34" height="4"/>
+    <rect x="498.0" y="150.0" width="34" height="4"/>
+    <rect x="498.0" y="174.0" width="34" height="4"/>
+    <rect x="498.0" y="198.0" width="34" height="4"/>
+    <rect x="498.0" y="222.0" width="34" height="4"/>
+    <rect x="498.0" y="246.0" width="34" height="4"/>
+    <rect x="498.0" y="270.0" width="34" height="4"/>
   </g>
   <g font-size="11" fill="#fff" font-family="Menlo, Consolas, monospace">
-    <text x="644" y="106">INT</text><text x="644" y="130">AD0</text><text x="644" y="154">XCL</text><text x="644" y="178">XDA</text>
-    <text x="644" y="202">SDA</text><text x="644" y="226">SCL</text><text x="644" y="250">GND</text><text x="644" y="274">VCC</text>
+    <text x="550.0" y="108.0">INT</text>
+    <text x="550.0" y="132.0">AD0</text>
+    <text x="550.0" y="156.0">XCL</text>
+    <text x="550.0" y="180.0">XDA</text>
+    <text x="550.0" y="204.0">SDA</text>
+    <text x="550.0" y="228.0">SCL</text>
+    <text x="550.0" y="252.0">GND</text>
+    <text x="550.0" y="276.0">VCC</text>
   </g>
-  <rect x="694" y="160" width="54" height="54" rx="2" fill="#1d1d1d"/>
-  <circle cx="702" cy="168" r="2.5" fill="#555"/>
-  <text x="721" y="230" text-anchor="middle" font-size="9" fill="#fff">MPU-6050</text>
-  <rect x="700" y="112" width="24" height="16" fill="#2b2b2b"/>
-  <text x="707" y="306" text-anchor="middle" font-size="12" fill="#555">GY-521</text>
-
-  <!-- wires, dupont ends on both pins -->
-  <g stroke-linecap="round" fill="none">
-    <path d="M495 198 C 530 198, 545 198, 575 198" stroke="#0d4f8c" stroke-width="7"/>
-    <path d="M495 198 C 530 198, 545 198, 575 198" stroke="#1e88e5" stroke-width="5"/>
-    <path d="M495 222 C 530 222, 545 222, 575 222" stroke="#a88600" stroke-width="7"/>
-    <path d="M495 222 C 530 222, 545 222, 575 222" stroke="#f2c200" stroke-width="5"/>
-    <path d="M495 246 C 530 246, 545 246, 575 246" stroke="#000" stroke-width="7"/>
-    <path d="M495 246 C 530 246, 545 246, 575 246" stroke="#3a3a3a" stroke-width="5"/>
-    <path d="M495 270 C 530 270, 545 270, 575 270" stroke="#8e1c1c" stroke-width="7"/>
-    <path d="M495 270 C 530 270, 545 270, 575 270" stroke="#d32f2f" stroke-width="5"/>
-  </g>
-  <use href="#dupont" x="475" y="198"/><use href="#dupont" x="475" y="222"/><use href="#dupont" x="475" y="246"/><use href="#dupont" x="475" y="270"/>
-  <use href="#dupont" x="575" y="198"/><use href="#dupont" x="575" y="222"/><use href="#dupont" x="575" y="246"/><use href="#dupont" x="575" y="270"/>
-
-  <!-- notes -->
-  <g font-size="12" fill="#333">
-    <text x="20" y="350">Yellow jumper on I2C, green on 3V3, both before plugging in USB. Four wires: SDA, SCL, GND, VCC (3.3V).</text>
-    <text x="20" y="370">TXD and RXD stay free in I2C mode. AD0, INT, XDA, XCL stay free: AD0 low on the GY-521 makes the address 0x68.</text>
-  </g>
-  <!-- its axes as printed (X right, Y up on the board; turned with it half a turn here: X left, Y down; Z, not printed, out of the board) -->
+  <rect x="600.0" y="164.0" width="54" height="54" rx="2" fill="#1d1d1d"/>
+  <circle cx="608.0" cy="172.0" r="2.5" fill="#555"/>
+  <text x="627.0" y="234.0" text-anchor="middle" font-size="9" fill="#fff">MPU-6050</text>
+  <rect x="606.0" y="114.0" width="24" height="16" fill="#2b2b2b"/>
   <g stroke="#fff" stroke-width="2" fill="#fff" font-size="12" font-family="Helvetica, Arial, sans-serif">
-    <line x1="762" y1="134" x2="728" y2="134"/><path d="M734 128 L724 134 L734 140 z"/><text x="730" y="153" stroke="none">X</text>
-    <line x1="762" y1="134" x2="762" y2="156"/><path d="M756 150 L762 160 L768 150 z"/><text x="773" y="160" stroke="none">Y</text>
-    <circle cx="762" cy="134" r="6" fill="none"/><circle cx="762" cy="134" r="2"/><text x="773" y="132" stroke="none">Z</text>
+    <line x1="668.0" y1="136.0" x2="634.0" y2="136.0"/><path d="M640.0 130.0 L630.0 136.0 L640.0 142.0 z"/><text x="636.0" y="155.0" stroke="none">X</text>
+    <line x1="668.0" y1="136.0" x2="668.0" y2="158.0"/><path d="M662.0 152.0 L668.0 162.0 L674.0 152.0 z"/><text x="679.0" y="162.0" stroke="none">Y</text>
+    <circle cx="668.0" cy="136.0" r="6" fill="none"/><circle cx="668.0" cy="136.0" r="2"/><text x="679.0" y="134.0" stroke="none">Z</text>
   </g>
+  <text x="602.5" y="316.0" text-anchor="middle" font-size="12" fill="#555">GY-521</text>
+  <g stroke-linecap="round" fill="none">
+    <path d="M435.0 200.0 H480.0" stroke="#0d4f8c" stroke-width="7"/>
+    <path d="M435.0 200.0 H480.0" stroke="#1e88e5" stroke-width="5"/>
+    <path d="M435.0 224.0 H480.0" stroke="#a88600" stroke-width="7"/>
+    <path d="M435.0 224.0 H480.0" stroke="#f2c200" stroke-width="5"/>
+    <path d="M435.0 296.0 C 457.5 296.0, 457.5 248.0, 480.0 248.0" stroke="#000" stroke-width="7"/>
+    <path d="M435.0 296.0 C 457.5 296.0, 457.5 248.0, 480.0 248.0" stroke="#3a3a3a" stroke-width="5"/>
+    <path d="M435.0 272.0 H480.0" stroke="#8e1c1c" stroke-width="7"/>
+    <path d="M435.0 272.0 H480.0" stroke="#d32f2f" stroke-width="5"/>
+  </g>
+  <use href="#dupont" x="415.0" y="200.0"/><use href="#dupont" x="480.0" y="200.0"/>
+  <use href="#dupont" x="415.0" y="224.0"/><use href="#dupont" x="480.0" y="224.0"/>
+  <use href="#dupont" x="415.0" y="296.0"/><use href="#dupont" x="480.0" y="248.0"/>
+  <use href="#dupont" x="415.0" y="272.0"/><use href="#dupont" x="480.0" y="272.0"/>
+  <g font-size="12" fill="#333">
+    <text x="20" y="460">Vlogic on 3 (as sold: SJ1 on the back). Four wires from the right-hand row: SDA, SCL, GND, and 3V to VCC (3.3V).</text>
+    <text x="20" y="480">5V is USB's own 5 V. AD0, INT, XDA, XCL stay free: AD0 low on the GY-521 makes the address 0x68.</text>
   </g>
 </svg>

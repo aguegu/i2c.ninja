@@ -82,6 +82,7 @@
   <rect x="600.0" y="164.0" width="54" height="54" rx="2" fill="#1d1d1d"/>
   <circle cx="608.0" cy="172.0" r="2.5" fill="#555"/>
   <text x="627.0" y="234.0" text-anchor="middle" font-size="9" fill="#fff">MPU-6050</text>
+  <rect x="606.0" y="114.0" width="24" height="16" fill="#2b2b2b"/>
   <text x="602.5" y="316.0" text-anchor="middle" font-size="12" fill="#555">GY-521</text>
   <g stroke-linecap="round" fill="none">
     <path d="M435.0 200.0 H480.0" stroke="#0d4f8c" stroke-width="7"/>

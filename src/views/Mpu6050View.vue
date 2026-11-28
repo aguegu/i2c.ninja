@@ -53,9 +53,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-mpu6050.svg" alt="A CH341T bridge wired to a GY-521 board (MPU-6050), turned so its pins face the bridge: SDA to SDA, SCL to SCL, GND to GND, VCC to VCC; INT, AD0, XCL, XDA free; its axes as printed" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-mpu6050.svg" alt="An MCP2221A breakout wired to a GY-521 board (MPU-6050), turned so its pins face the bridge: SDA to SDA, SCL to SCL, GND to GND, 3V to VCC; INT, AD0, XCL, XDA free; its axes as printed" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The GY-521 board, turned half a turn so its pins face the bridge's and the four wires run straight: SDA, SCL, GND, VCC. INT, AD0, XCL and XDA stay free; AD0 left low gives 0x68 (high: 0x69). Its X and Y arrows are printed on it, Z points out of the board; they're the axes read below. New to the bridge? <RouterLink to="/get-started" class="text-emerald-700 underline dark:text-emerald-400">Get started</RouterLink>.
+        An MCP2221A breakout and the GY-521 board, turned half a turn so its pins face the bridge's: SDA and SCL straight across, GND, and the bridge's 3V to VCC (any bridge on <RouterLink to="/bridges" class="text-emerald-700 underline dark:text-emerald-400">Bridges</RouterLink> wires the same four). INT, AD0, XCL and XDA stay free; AD0 left low gives 0x68 (high: 0x69). Its X and Y arrows are printed on it, Z points out of the board; they're the axes read below. New to the bridge? <RouterLink to="/get-started" class="text-emerald-700 underline dark:text-emerald-400">Get started</RouterLink>.
       </figcaption>
     </figure>
 
