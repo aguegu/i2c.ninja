@@ -67,8 +67,8 @@ export const PAGES = [
   },
   {
     path: '/get-started',
-    title: 'Get started: set up the USB-to-I2C bridge (CH347, CH341)',
-    description: 'The CH347 or CH341 USB-to-I2C bridge set up: the mode switch or the jumpers, the browser and what Linux, Windows, macOS and Android need for WebUSB.',
+    title: 'Get started: set up the USB-to-I2C bridge (MCP2221A, CH347, CH341)',
+    description: 'An MCP2221A, CH347 or CH341 USB-to-I2C bridge set up for the browser (WebHID or WebUSB): its jumpers, and what Linux, Windows, macOS and Android need.',
   },
   {
     path: '/my-sensors',
@@ -77,7 +77,7 @@ export const PAGES = [
   },
   {
     path: '/bridges',
-    title: 'USB-to-I2C bridges: the ones we tested (CH347F, CH347T, CH341T, CH341A)',
+    title: 'USB-to-I2C bridges: the ones we tested (MCP2221A, CH347F, CH347T, CH341T, CH341A)',
     description: 'The USB-to-I2C bridges we ran on our bench: WCH\'s CH347F EVT first, then the CH347T, CH341T and CH341A, each with its cheatsheet and how to recognise it.',
   },
   {
@@ -147,7 +147,7 @@ export const PAGES = [
   {
     path: '/about',
     title: 'About',
-    description: 'What i2c.ninja is: I2C sensors visualised in the browser, built on atiic\'s drivers, a USB-to-I2C bridge and WebUSB.',
+    description: 'What i2c.ninja is: I2C sensors visualised in the browser, built on atiic\'s drivers, a USB-to-I2C bridge (MCP2221A, CH347, CH341) and WebUSB or WebHID.',
   },
 ];
 
@@ -155,7 +155,7 @@ export const PAGES = [
 // card, the blog list) runs past DESCRIBE_MAX
 const DESCRIBE = {
   '/': 'Real I2C sensors live in your browser over USB, nothing to install: motion, compass, distance, air quality, colour, spectrum, pulse, power, and their physics.',
-  '/bridges': 'The USB-to-I2C bridges tested on our bench: the CH347F EVT first, then the CH347T, CH341T and CH341A, with cheatsheets and how to recognise each.',
+  '/bridges': 'USB-to-I2C bridges tested on our bench: the MCP2221A breakout (WebHID) first, then the CH347F, CH347T, CH341T, CH341A, with cheatsheets and wiring.',
   '/mpu6050': 'MPU-6050 / MPU-6500 by InvenSense: acceleration and rotation on 3 axes each, and temperature, what tilts a phone or a drone. Live in your browser over USB.',
   '/sht20': 'SHT20 by Sensirion: relative humidity and temperature at a resolution you pick, the air\'s water and when a glass sweats. Live in your browser over USB.',
   '/lm75': "LM75 and NXP's LM75A: temperature to half or an eighth of a degree, and a thermal watchdog that trips a pin when it gets too hot. Live in your browser.",

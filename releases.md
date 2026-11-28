@@ -1,5 +1,51 @@
 # Releases
 
+## 2.5.0
+
+- **Microchip's MCP2221A as a bridge**, over WebHID (atiic #1.9.0; the
+  user: "it is a new bridge"): Connect's menu (▾) gains **MCP2221 (USB
+  HID)**, the browser's HID chooser filtered to 04d8:00dd; read on the
+  page itself (no WebHID in a worker), as a Dart over Bluetooth; every
+  page, the single-sensor ones and those on `useSources`; unplugging it
+  noticed; its own error wording, and an empty USB chooser points to the
+  menu entry. Calibrations kept as "any MCP2221" (no serial number).
+- **The MCP2221A breakout first among the bridges** (the user: "more
+  globally acquirable"), on Bridges, its side-by-side table and Get
+  started: its card (2 stars: its pins to solder on), its cheatsheet
+  (`/dongles/mcp2221-breakout.svg`, from the breakout's open design),
+  named by its chip, not its maker (search for the chip).
+- **Get started for every bridge**: step 1 a Chromium browser (WebHID for
+  the MCP2221A, on a computer; WebUSB for the CH347 and CH341, also
+  Android); step 3 per platform: on Linux the kernel's hid-mcp2221 blocked
+  and a hidraw rule (tried on our bench), on Windows no Zadig (its
+  datasheet: standard drivers), on Android not at all (no WebHID); a card
+  and a wiring drawing for each of the five bridges, the CH341A V357's new
+  (lying as the CH341T's).
+- **Every sensor page's wiring drawing with the MCP2221A breakout** in
+  place of the CH341T (33 drawings): SDA, SCL and 3V keep their wires, GND
+  from its row; the AGS2602 on Vlogic 5 and the 5V pin (its manual: 5 V,
+  pulled up to it); titles and notes per drawing (four titles that named
+  the wrong module fixed); the pages' alt texts and captions.
+- **Search**: the MCP2221A in Bridges' and Get started's titles and
+  descriptions, the site's keywords (with WebHID), the default
+  description, the README; `/mcp2221` and `/mcp2221a` lead to Bridges.
+
+## 2.4.8
+
+- **The Pressure page reads any barometer** (`/physics/pressure`; a BMP280
+  board read "nothing at 0x77 or 0x76 reads as one" there): a BMP280 or an
+  SPL06, on `useSources`; its text for both chips from their datasheets
+  (the BMP280's relative accuracy at 700-900 hPa, its 1.5 Pa/K); the Mode
+  select left to the SPL06's page; the BMP280 listed on Physics.
+
+## 2.4.7
+
+- **The drop timer's second witness** (`/physics/acceleration`): a
+  barometer on the bus, if there's one (`useSources` takes optional
+  quantities), measures the fall from the pressure held before it against
+  the pressure lying still after it, with its own ±, beside ½ g t²;
+  `?fake=drop` every 5 s, still 2 s after each landing.
+
 ## 2.4.6
 
 - **Height from pressure and acceleration** (`/algorithms/height`, a new

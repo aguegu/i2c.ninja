@@ -25,6 +25,9 @@ export const ALIASES = {
   '/gy-bmp280': '/bmp280',
   '/agn12': '/agr12',
   '/agp12': '/agr12',
+  // the bridges by their chip: Bridges, where each has its card
+  '/mcp2221': '/bridges',
+  '/mcp2221a': '/bridges',
 };
 
 // a page's aliases, for its route

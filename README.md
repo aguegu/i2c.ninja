@@ -1,8 +1,8 @@
 # i2c.ninja
 
 Sensors live and explained in the browser, for STEM lessons, digital
-experiments and smoke-testing modules: a CH341 USB-to-I2C dongle over
-WebUSB, the device drivers from [atiic](https://github.com/aguegu/atiic),
+experiments and smoke-testing modules: a USB-to-I2C bridge (Microchip's
+MCP2221A over WebHID, or WCH's CH347 or CH341 over WebUSB), the device drivers from [atiic](https://github.com/aguegu/atiic),
 each sensor's readings charted live and how it measures explained. Nothing
 to install. Served at <https://i2c.ninja>.
 

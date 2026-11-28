@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.5.0",
   "type": "module",
-  "description": "I2C devices live in the browser: a CH341 over WebUSB, atiic's drivers, charts",
+  "description": "I2C devices live in the browser: an MCP2221A over WebHID or a CH347 / CH341 over WebUSB, atiic's drivers, charts",
   "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
     "dev": "vite",
