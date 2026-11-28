@@ -11,9 +11,9 @@ import SvgDrawing from '../components/SvgDrawing.vue';
       The <RouterLink to="/max30102" class="text-emerald-700 underline dark:text-emerald-400">MAX30102</RouterLink>'s elder, on many cheap pulse-sensor boards: a red and an infrared LED shine into the skin, a photodiode reads the light that comes back, and each heartbeat shows in it. Live over a USB-to-I²C bridge.
     </template>
     <template #board>
-      <SvgDrawing src="/setup-max30100.svg" alt="A CH341T bridge on 3.3 V wired to a purple MAX30100 module seen from its front, turned half round, its sensor up: SDA to SDA, SCL to SCT (its SCL, misprinted), GND to GND, VCC to VIN, four straight wires; INT free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-max30100.svg" alt="An MCP2221A breakout wired to a purple MAX30100 module seen from its front, turned half round, its sensor up: SDA to SDA, SCL to SCT (its SCL, misprinted), GND to GND, 3V to VIN" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The purple CJMCU board, drawn from its front turned half round, so its printing reads upside down: four straight wires, VIN (3.3 V), GND, SCL to the pin printed "SCT" (its SCL), SDA; INT stays free. The sensor faces up: rest a fingertip on its window. New to the bridge? <RouterLink to="/get-started" class="text-emerald-700 underline dark:text-emerald-400">Get started</RouterLink>.
+        The purple CJMCU board, drawn from its front turned half round, so its printing reads upside down: four wires, VIN from the bridge's 3V (3.3 V), GND, SCL to the pin printed "SCT" (its SCL), SDA; INT stays free. The sensor faces up: rest a fingertip on its window. New to the bridge? <RouterLink to="/get-started" class="text-emerald-700 underline dark:text-emerald-400">Get started</RouterLink>.
       </figcaption>
     </template>
     <template #light>

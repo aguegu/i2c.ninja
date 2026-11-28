@@ -60,9 +60,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-opt3001.svg" alt="A CH341T bridge on 3.3 V wired to a purple OPT3001 module (CJMCU-3001) seen from its back, its pins ADD, INT, SDA, SCL, GND, VCC beside the bridge's six: SDA to SDA, SCL to SCL, GND to GND, VCC to VCC, four straight wires; ADD and INT free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-opt3001.svg" alt="An MCP2221A breakout wired to a purple OPT3001 module (CJMCU-3001) seen from its back: SDA to SDA, SCL to SCL, GND to GND, 3V to VCC; its ADD and INT pins free" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The purple CJMCU-3001 board, drawn from its back: its six pins sit beside the bridge's six, so four straight wires: VCC (3.3 V), GND, SCL, SDA. ADD picks the address and the board pulls it to GND, 0x44; INT is the limits' alarm. Both stay free. The sensor is on the other side: keep it uncovered. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
+        The purple CJMCU-3001 board, drawn from its back: its six pins sit beside the bridge's row: four wires, VCC from the bridge's 3V (3.3 V), GND, SCL, SDA. ADD picks the address and the board pulls it to GND, 0x44; INT is the limits' alarm. Both stay free. The sensor is on the other side: keep it uncovered. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>
     </figure>
 

@@ -7,8 +7,8 @@ import HumidityPage from '../components/HumidityPage.vue';
 <template>
   <HumidityPage
     :driver="Hdc1080" :response-s="15" drawing="/setup-hdc1080.svg"
-    drawing-alt="A CH341T bridge on 3.3 V wired to a purple HDC1080 module seen from its back: SDA to SDA and SCL to SCL, crossing; GND to GND and VCC to 3.3V, crossing"
-    drawing-caption="The purple carrier, from its back: four wires, SDA and SCL crossing, GND and VCC (to its 3.3V) crossing. Its back lists SI7021, HTU21D, SHT21, SHT20 and HDC1080: the same board carries any of them, so check the chip, or connect and see which answers."
+    drawing-alt="An MCP2221A breakout wired to a purple HDC1080 module seen from its back: SDA to SDA and SCL to SCL, crossing; 3V to 3.3V and GND to GND side by side"
+    drawing-caption="The purple carrier, from its back: four wires, SDA and SCL crossing, the bridge's 3V to its 3.3V and GND to GND side by side. Its back lists SI7021, HTU21D, SHT21, SHT20 and HDC1080: the same board carries any of them, so check the chip, or connect and see which answers."
   >
     <template #intro>
       Texas Instruments' humidity and temperature sensor: the air's moisture and warmth, at very low power. Live over a USB-to-I²C bridge.

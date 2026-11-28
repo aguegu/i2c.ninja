@@ -53,9 +53,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-vl6180x.svg" alt="A CH341T bridge on 3.3 V wired to a black VL6180X module seen from its back: SDA to SDA and SCL to SCL straight, GND to GND and VCC to VIN stepping down past its SHDN, GPIO and 2v8 pins, which stay free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-vl6180x.svg" alt="An MCP2221A breakout wired to a black VL6180X module seen from its back: SDA to SDA and SCL to SCL straight, GND to GND, 3V down to VIN past SHDN, GPIO and 2v8, which stay free" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The black VL6180X board, drawn from its back, turned so its pins face the bridge: SDA and SCL straight, GND and VIN stepping down past SHDN, GPIO and 2v8, which stay free (2v8 is its regulator's output: the chip runs on 2.8 V). The sensor is on the front. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
+        The black VL6180X board, drawn from its back, turned so its pins face the bridge: SDA and SCL straight, GND to GND and the bridge's 3V down to VIN past SHDN, GPIO and 2v8, which stay free (2v8 is its regulator's output: the chip runs on 2.8 V). The sensor is on the front. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>
     </figure>
 

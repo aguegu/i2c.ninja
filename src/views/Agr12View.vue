@@ -47,8 +47,8 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-agr12.svg" alt="A CH341T bridge wired to an AGR12 seen from its six pins, the port on the other side: VCC to pin 1 beside the dot, GND to pin 2, SCL to pin 3, SDA to pin 4; pins 5 and 6 free" class="mx-auto w-full lg:w-4/5" />
-      <figcaption class="mt-2 leading-relaxed text-slate-500 dark:text-slate-400">The I2C version, its part code ending in C (AGR12-100C …): pin 1 VCC, 2 GND, 3 SCL, 4 SDA; 5 and 6 free (its manual, Table 4). VCC to the bridge's 3.3 V: the I2C version takes 3 to 5.25 V, and its own 4.7 kΩ pull-ups hold SCL and SDA at its supply, so 3.3 V keeps the bridge's pins at theirs. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.</figcaption>
+      <SvgDrawing src="/setup-agr12.svg" alt="An MCP2221A breakout wired to an AGR12 pressure sensor seen from its pins: 3V to pin 1, GND to pin 2, SCL to pin 3, SDA to pin 4" class="mx-auto w-full lg:w-4/5" />
+      <figcaption class="mt-2 leading-relaxed text-slate-500 dark:text-slate-400">The I2C version, its part code ending in C (AGR12-100C …): pin 1 VCC, 2 GND, 3 SCL, 4 SDA; 5 and 6 free (its manual, Table 4). VCC to the bridge's 3V (3.3 V): the I2C version takes 3 to 5.25 V, and its own 4.7 kΩ pull-ups hold SCL and SDA at its supply, so 3.3 V keeps the bridge's pins at theirs. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.</figcaption>
       <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
         Note: keep 0x50 for it alone. An AT24C EEPROM there (WCH's CH347F EVT board has one) would take its command as a byte to store.
       </p>

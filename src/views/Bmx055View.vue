@@ -85,9 +85,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-bmx055.svg" alt="A CH341T bridge on 3V3 wired to a BMX055 module (CJMCU-900F) seen from its pins: VCC to 3.3V, GND to GND, SCL to SCL, SDA to SDA; on the module one wire ties 3.3V to PS, SDO1, SDO2 and CSB3" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-bmx055.svg" alt="An MCP2221A breakout wired to a BMX055 module (CJMCU-900F) seen from its pins: 3V to 3.3V, GND to GND, SCL to SCL, SDA to SDA; on the module one wire ties 3.3V to PS, SDO1, SDO2 and CSB3" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        Four wires — VCC to 3.3V, GND, SCL, SDA — with the bridge's green jumper on 3V3: the BMX055 takes 3.6 V at most. On the module, one wire from <b>3.3V</b> ties four pins high: <b>PS</b> (high for I²C; floating, it answers nothing) and <b>SDO1, SDO2, CSB3</b>, so its chips answer at 0x19, 0x69 and 0x13. CSB1 and CSB2 stay free. On a <RouterLink to="/dart" :class="link">Dart</RouterLink>, PS can go to its <b>IO2</b> instead, which its firmware holds high.
+        Four wires — the bridge's 3V to 3.3V, GND, SCL, SDA — with its Vlogic on 3 (as sold): the BMX055 takes 3.6 V at most. On the module, one wire from <b>3.3V</b> ties four pins high: <b>PS</b> (high for I²C; floating, it answers nothing) and <b>SDO1, SDO2, CSB3</b>, so its chips answer at 0x19, 0x69 and 0x13. CSB1 and CSB2 stay free. On a <RouterLink to="/dart" :class="link">Dart</RouterLink>, PS can go to its <b>IO2</b> instead, which its firmware holds high.
         Never take PS low while it runs: the accelerometer then stays on SPI until the module is powered off and on. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>
     </figure>

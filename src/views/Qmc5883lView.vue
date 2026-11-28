@@ -41,9 +41,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-qmc5883l.svg" alt="A CH341T bridge on 3.3 V wired to a blue QMC5883L module (GY-271, SY-152 on its back) seen from its back, turned half round, its pins DRDY, SDA, SCL, GND, VCC beside the bridge's: SDA to SDA, SCL to SCL, GND to GND, VCC to VCC, four straight wires; DRDY free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-qmc5883l.svg" alt="An MCP2221A breakout wired to a blue QMC5883L module (GY-271) seen from its back, turned half round: SDA to SDA, SCL to SCL, GND to GND, 3V to VCC; its DRDY pin free" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The blue GY-271 board, drawn from its back turned half round, so its printing reads upside down: four straight wires, VCC (3.3 V), GND, SCL, SDA; DRDY stays free. The X, Y, Z arrows printed on its front are the axes read below: X its nose, Y to the left, Z out of the board. Keep it away from steel, magnets and the laptop: they add their own fields. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
+        The blue GY-271 board, drawn from its back turned half round, so its printing reads upside down: four wires, the bridge's 3V (3.3 V) to VCC, GND, SCL, SDA; DRDY stays free. The X, Y, Z arrows printed on its front are the axes read below: X its nose, Y to the left, Z out of the board. Keep it away from steel, magnets and the laptop: they add their own fields. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>
     </figure>
 

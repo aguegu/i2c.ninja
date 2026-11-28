@@ -7,8 +7,8 @@ import HumidityPage from '../components/HumidityPage.vue';
 <template>
   <HumidityPage
     :driver="Cht8305" :response-s="8" drawing="/setup-cht8305.svg"
-    drawing-alt="A CH341T bridge on 3.3 V wired to a small red CHT8305C module seen from its back: SDA, SCL, GND and VCC, four straight wires"
-    drawing-caption="The small red board (marked CH83XX), from its back: four straight wires, SDA, SCL, GND, VCC. It ties the chip's AD0, so it answers at 0x40, and doesn't bring out ALERT; on a bare chip AD0 picks the address (GND or open 0x40, VCC 0x44, SDA 0x48, SCL 0x4C)."
+    drawing-alt="An MCP2221A breakout wired to a small red CHT8305C module seen from its back: SDA to SDA, SCL to SCL, GND to GND, 3V to VCC"
+    drawing-caption="The small red board (marked CH83XX), from its back: four wires, SDA, SCL, GND, and the bridge's 3V to VCC. It ties the chip's AD0, so it answers at 0x40, and doesn't bring out ALERT; on a bare chip AD0 picks the address (GND or open 0x40, VCC 0x44, SDA 0x48, SCL 0x4C)."
   >
     <template #intro>
       Sensylink's humidity and temperature sensor: the air's moisture and warmth, with an alert pin for when either climbs too high. Live over a USB-to-I²C bridge.

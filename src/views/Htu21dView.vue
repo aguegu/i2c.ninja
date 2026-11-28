@@ -8,8 +8,8 @@ import HumidityPage from '../components/HumidityPage.vue';
 <template>
   <HumidityPage
     :driver="Htu21d" :response-s="10" resolution="11/11" drawing="/setup-htu21d.svg"
-    drawing-alt="A CH341T bridge on 3.3 V wired to a blue HTU21D module (GY-21) seen from its back: SDA, SCL, GND and VCC to VIN, four straight wires"
-    drawing-caption="The blue GY-21 board, from its back (the sensor and the pins' names on its front): four straight wires, SDA, SCL, GND and VCC to VIN. VIN feeds its own 3.3 V regulator; ours runs from a 3.3 V bridge. The same board carries an SHT21 or an SI7021."
+    drawing-alt="An MCP2221A breakout wired to a blue HTU21D module (GY-21) seen from its back: SDA, SCL, GND, and 3V to VIN"
+    drawing-caption="The blue GY-21 board, from its back (the sensor and the pins' names on its front): four wires, SDA, SCL, GND and the bridge's 3V to VIN. VIN feeds its own 3.3 V regulator; ours runs from a 3.3 V bridge. The same board carries an SHT21 or an SI7021."
   >
     <template #intro>
       TE Connectivity's (once Measurement Specialties') humidity and temperature sensor: the air's moisture and warmth, and from the two, the dew point. It speaks the SHT20's language, command for command, and measures in about half the time. Live over a USB-to-I²C bridge.

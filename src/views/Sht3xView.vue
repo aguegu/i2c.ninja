@@ -9,7 +9,7 @@ import HumidityPage from '../components/HumidityPage.vue';
 <template>
   <HumidityPage
     :driver="Sht3x" drawing="/setup-sht3x.svg" :response-s="8"
-    drawing-alt="A CH341T bridge wired to a small blue SHT3x module: SDA to sda and SCL to scl, crossing, GND to gnd, VCC (3.3 V) to vcc"
+    drawing-alt="An MCP2221A breakout wired to a blue SHT3x module: SDA to sda, SCL to scl, crossing, GND to gnd, 3V to vcc"
     drawing-caption="The small blue SHT3x board (printed SHT3X-DIS): its header runs scl, sda, gnd, vcc, so the SDA and SCL wires cross. Its ADDR pin isn't on the header: the board ties it, for 0x44. Keep it away from warm parts."
   >
     <template #intro>

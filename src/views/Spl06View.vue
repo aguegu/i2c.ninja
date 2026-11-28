@@ -49,7 +49,7 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-spl06.svg" alt="A CH341T bridge wired to a purple SPL06 module: VCC (3.3 V) to VCC, GND to GND, SCL to SCK, SDA to SDI; CSB and SDO free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-spl06.svg" alt="An MCP2221A breakout wired to a purple SPL06 module: 3V to VCC, GND to GND, SCL to SCK, SDA to SDI; CSB and SDO free" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
         The purple CJMCU board: VCC, GND, then SCK and SDI, the SPI names of I2C's SCL and SDA; CSB and SDO stay free (SDO left high: 0x77). <b>3.3 V only</b>: the board has no regulator and the chip takes 3.6 V at most. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>

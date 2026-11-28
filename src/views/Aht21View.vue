@@ -6,7 +6,7 @@ import HumidityPage from '../components/HumidityPage.vue';
 
 const AHT30 = [{
   src: '/setup-aht30.svg',
-  alt: 'A CH341T bridge wired to a purple AHT30 module: VCC (3.3 V) to VIN, GND to GND, SCL to SCL, SDA to SDA, all four wires crossing',
+  alt: 'An MCP2221A breakout wired to a purple AHT30 module: 3V to VIN, GND to GND, SCL to SCL, SDA to SDA, all crossing',
   caption: 'The purple AHT30 board: its header runs VIN, GND, SCL, SDA, the other way from the bridge\'s, so all four wires cross. Keep it away from warm parts.',
 }];
 </script>

@@ -52,9 +52,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-sgp30.svg" alt="A CH341T bridge on 3.3 V wired to a blue SGP30 module (GY-SGP30) seen from its back, turned a quarter: SDA to SDA, SCL to SCL, GND to GND, VCC to VIN, four straight wires" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-sgp30.svg" alt="An MCP2221A breakout wired to a blue SGP30 module (GY-SGP30) seen from its back: SDA to SDA, SCL to SCL, GND to GND, 3V to VIN" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The blue GY-SGP30 board, drawn from its back turned a quarter (its pins' names and the sensor on the other side): four straight wires, VIN to 3.3 V, GND, SCL, SDA. The chip itself runs on 1.8 V: its modules carry a regulator and shift the I²C lines, so VIN takes 3.3 V. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
+        The blue GY-SGP30 board, drawn from its back turned a quarter (its pins' names and the sensor on the other side): four wires, VIN to the bridge's 3V (3.3 V), GND, SCL, SDA. The chip itself runs on 1.8 V: its modules carry a regulator and shift the I²C lines, so VIN takes 3.3 V. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>
     </figure>
 

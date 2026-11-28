@@ -64,9 +64,9 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
     </div>
 
     <figure :class="card">
-      <SvgDrawing src="/setup-tcs34725.svg" alt="A CH341T bridge on 3.3 V wired to a purple TCS34725 module seen from its front, its white LED and the sensor up: SDA to SDA and SCL to SCL straight, GND to GND and VCC to VIN each a row down past its 3V3 pin; LED, INT and 3V3 free" class="mx-auto w-full lg:w-3/5" />
+      <SvgDrawing src="/setup-tcs34725.svg" alt="An MCP2221A breakout wired to a purple TCS34725 module seen from its front, its LED and sensor up: SDA to SDA and SCL to SCL straight, GND up to GND, 3V down to VIN past 3V3; LED and INT free" class="mx-auto w-full lg:w-3/5" />
       <figcaption class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-        The purple "TCS34725 RGB Sensor" board (Adafruit's breakout's layout), drawn from its front: SDA and SCL straight, GND and VIN each a row down past 3V3, which is its regulator's output and stays free. VIN takes 3.3 to 5 V, and its logic is level-shifted ("5V safe"), so even a TCS34727, whose I²C is 1.8 V, sits happily on a 3.3 V bridge. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
+        The purple "TCS34725 RGB Sensor" board (Adafruit's breakout's layout), drawn from its front: SDA and SCL straight, GND up to GND and the bridge's 3V down to VIN past 3V3, which is its regulator's output and stays free. VIN takes 3.3 to 5 V, and its logic is level-shifted ("5V safe"), so even a TCS34727, whose I²C is 1.8 V, sits happily on a 3.3 V bridge. New to the bridge? <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
       </figcaption>
     </figure>
 
