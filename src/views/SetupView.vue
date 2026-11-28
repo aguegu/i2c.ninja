@@ -41,6 +41,16 @@ sudo udevadm control --reload`;
 // a sentence or two (its steps: our own markup, shown as HTML)
 const DONGLE_SETUPS = [
   {
+    name: 'MCP2221A breakout',
+    drawing: '/setup-mcp2221.svg',
+    alt: 'An MCP2221A breakout, USB-C down, a header on each row, wired from its right-hand row to a GY-521 (MPU-6050): SDA to SDA, SCL to SCL, GND to GND, 3V to VCC',
+    steps: [
+      'USB to I2C, a serial port and four GPIO, over HID. Nothing to set: its Vlogic jumper (SJ1, on the back) comes on 3, 3.3 V. Pick <b>MCP2221</b> in Connect\'s menu (▾).',
+      'Four wires from the row by SDA: <b>SDA</b>, <b>SCL</b>, <b>GND</b>, and <b>3V</b> for the device\'s VCC (5V is USB\'s own 5 V).',
+    ],
+    sheet: '/dongles/mcp2221-breakout.svg',
+  },
+  {
     name: 'CH347F EVT (WCH)',
     drawing: '/setup-ch347f.svg',
     alt: 'WCH\'s CH347F evaluation board, USB-B down, JP1 on its bottom pair, wired from its P5 header straight across to a GY-521 (MPU-6050): SDA to SDA, SCL to SCL, GND to GND, 3V3 (VIO) to VCC',
@@ -69,16 +79,6 @@ const DONGLE_SETUPS = [
       'Four wires: <b>SDA</b>, <b>SCL</b>, <b>GND</b>, <b>VCC</b>.',
     ],
     sheet: '/dongles/ch341t-2in1.svg',
-  },
-  {
-    name: 'MCP2221A breakout',
-    drawing: '/setup-mcp2221.svg',
-    alt: 'An MCP2221A breakout, USB-C down, a header on each row, wired from its right-hand row to a GY-521 (MPU-6050): SDA to SDA, SCL to SCL, GND to GND, 3V to VCC',
-    steps: [
-      'USB to I2C, a serial port and four GPIO, over HID. Nothing to set: its Vlogic jumper (SJ1, on the back) comes on 3, 3.3 V. Pick <b>MCP2221</b> in Connect\'s menu (▾).',
-      'Four wires from the row by SDA: <b>SDA</b>, <b>SCL</b>, <b>GND</b>, and <b>3V</b> for the device\'s VCC (5V is USB\'s own 5 V).',
-    ],
-    sheet: '/dongles/mcp2221-breakout.svg',
   },
 ];
 // step 5: what the site gives each kind of reader, once the bridge works;
@@ -113,7 +113,7 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
   <main class="mx-auto flex max-w-5xl flex-col gap-4 p-4">
     <h1 class="mt-2 text-2xl font-bold">Get started</h1>
     <p class="leading-relaxed text-slate-500 dark:text-slate-400">
-      What a USB-to-I²C bridge (a CH347 or a CH341 board, or a devkit) needs before this site can use
+      What a USB-to-I²C bridge (an MCP2221A, a CH347 or a CH341 board, or a devkit) needs before this site can use
       it: a browser with WebUSB, the bridge set for I2C, once per computer a
       permission, then a check.
     </p>
@@ -124,7 +124,8 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
         <div>
           <h3 class="mb-1 font-semibold">The bridge</h3>
           <p>
-            CH341 and CH347 boards are common and cheap: online marketplaces
+            An MCP2221A breakout is the easiest to find around the world:
+            search for <i>MCP2221A breakout</i>. CH341 and CH347 boards are common and cheap: online marketplaces
             (Amazon, AliExpress, Taobao) and electronics shops carry them, from
             many sellers under many names. Search by the chip, not the shop: each
             board's card on

@@ -16,13 +16,14 @@ const link = 'text-emerald-700 underline dark:text-emerald-400';
       A USB-to-I²C bridge, a small board or a devkit such as WCH's CH347F
       evaluation board, connects the computer to the I2C bus. They
       come as many boards under many names; these are the ones we ran on our
-      bench, WCH's CH347F evaluation board first (high-speed USB, I2C, SPI
-      and eight I/O lines at once, no modes to set),
-      each drawn from the board itself and its chip's datasheet. Any
-      CH341 that shows up as USB ID 1A86 5512 in I2C mode, or a CH347 as 1A86
-      55DB (a CH347T in mode 1) or 55DE (a CH347F), should run this site, but
-      these are the ones we know. Microchip's MCP2221A (04D8 00DD) runs it too,
-      over WebHID, on a small breakout board. Setting one up:
+      bench, each drawn from the board itself and its chip's datasheet:
+      first an MCP2221A breakout, the easiest to find around the world (I2C
+      and a serial port, over WebHID), then WCH's CH347F evaluation board
+      (high-speed USB, I2C, SPI and eight I/O lines at once, no modes to
+      set). Any MCP2221 or MCP2221A (USB ID 04D8 00DD), any CH341 that shows
+      up as 1A86 5512 in I2C mode, or a CH347 as 1A86 55DB (a CH347T in mode
+      1) or 55DE (a CH347F), should run this site, but these are the ones we
+      know. Setting one up:
       <RouterLink to="/get-started" :class="link">Get started</RouterLink>. A
       wireless bridge of our own, <RouterLink to="/dart" :class="link">Dart</RouterLink>,
       runs the site over Bluetooth instead &mdash; it's in development.
