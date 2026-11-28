@@ -28,6 +28,14 @@ const UDEV_RULES = [
 const RELEASE_COMMAND = `sudo sh -c 'for i in /sys/bus/usb/drivers/spi-ch341/*:*; do [ -e "$i" ] && echo "\${i##*/}" && echo -n "\${i##*/}" > /sys/bus/usb/drivers/spi-ch341/unbind; done'`;
 const BLOCK_COMMANDS = `echo 'blacklist spi_ch341' | sudo tee /etc/modprobe.d/ch341-no-spi.conf
 sudo rmmod spi_ch341`;
+// an MCP2221 on Linux: the kernel's hid-mcp2221 takes it with no hidraw
+// node (WebHID sees only hidraw devices), and while that module is loaded
+// hid-generic won't take it; blocked, hid-generic does, and a rule gives its
+// hidraw node to the user (atiic docs/mcp2221.md)
+const MCP2221_COMMANDS = `echo 'blacklist hid_mcp2221' | sudo tee /etc/modprobe.d/mcp2221-no-kernel-i2c.conf
+sudo rmmod hid_mcp2221
+echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="04d8", ATTRS{idProduct}=="00dd", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-mcp2221.rules
+sudo udevadm control --reload`;
 
 // the bridges with a wiring drawing, in Bridges' order: each one's setup in
 // a sentence or two (its steps: our own markup, shown as HTML)
@@ -145,7 +153,9 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
       <h2 class="mb-2 text-lg font-semibold">1. A browser with WebUSB</h2>
       <p class="max-w-3xl leading-relaxed">
         Chrome, Edge, Opera, Brave or another Chromium, on a computer or on
-        Android. Firefox and Safari have no WebUSB.
+        Android. Firefox and Safari have no WebUSB. Microchip's MCP2221 is
+        reached over WebHID instead (Connect's menu, MCP2221): the same
+        browsers on a computer.
       </p>
     </section>
 
@@ -286,6 +296,25 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
           This doesn't stop SPI through WebUSB or programs on libusb
           (flashrom, ch341prog): they talk to the chip themselves. Undo it by
           deleting <code>/etc/modprobe.d/ch341-no-spi.conf</code>.
+        </p>
+      </div>
+    </section>
+
+    <section v-if="platform === 'linux'" :class="card">
+      <h2 class="mb-1 text-lg font-semibold">3.2 Optional, an MCP2221 on Linux: the kernel's hid-mcp2221</h2>
+      <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">Only for Microchip's MCP2221 or MCP2221A (USB ID 04D8 00DD). Not tried on our bench yet.</p>
+      <div class="flex max-w-3xl flex-col gap-3 leading-relaxed">
+        <p>
+          The MCP2221's I2C is a HID device, which the browser reaches over
+          WebHID. Linux's <code>hid-mcp2221</code> driver takes it as an I2C
+          bus of its own and leaves the browser nothing to see: block the
+          driver, then a udev rule gives the bridge to you, once:
+        </p>
+        <pre :class="code">{{ MCP2221_COMMANDS }}</pre>
+        <p>
+          Then unplug the MCP2221 and plug it back in, and pick
+          <b>MCP2221</b> in Connect's menu. The kernel's own I2C bus for it
+          (<code>i2c-N</code>) is gone then; undo it by deleting the two files.
         </p>
       </div>
     </section>

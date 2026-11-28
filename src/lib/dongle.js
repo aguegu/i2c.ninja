@@ -1,10 +1,12 @@
 // The USB bridge from a page: pick it in the browser's chooser, open it
-// (atiic's Ch341, Ch347 or Dart over WebUSB, by the device picked), and when that
+// (atiic's Ch341, Ch347 or Dart over WebUSB, by the device picked; a Dart
+// over Web Bluetooth; Microchip's MCP2221 over WebHID), and when that
 // fails, say what's likely missing. Shared by the setup check and the
 // device pages. Both give the same I2C bus: scan, write, read, writeRead.
 import Ch341, { FILTERS as CH341_FILTERS } from 'atiic/adapters/ch341';
 import Ch347, { FILTERS as CH347_FILTERS } from 'atiic/adapters/ch347';
 import Dart, { FILTERS as DART_FILTERS, BLE_REQUEST } from 'atiic/adapters/dart';
+import Mcp2221, { FILTERS as MCP2221_FILTERS } from 'atiic/adapters/mcp2221';
 
 // a CH341 in I2C mode (1a86:5512), a CH347T in mode 1 (55db), a CH347F
 // (55de), a dart (ffff:da92: atiic's docs/dart.md)
@@ -20,6 +22,10 @@ export const hasWebUsb = typeof navigator !== 'undefined' && 'usb' in navigator;
 // a Dart can also be reached over Bluetooth LE (navigator.bluetooth); the BLE
 // path never uses a worker (Web Bluetooth is main-thread only)
 export const hasWebBluetooth = typeof navigator !== 'undefined' && 'bluetooth' in navigator;
+// Microchip's MCP2221 (04d8:00dd) has its I2C on a HID interface, which
+// WebUSB refuses: it's reached over WebHID (navigator.hid), on the main
+// thread only (no WebHID in a worker), as a Dart over Bluetooth is
+export const hasWebHid = typeof navigator !== 'undefined' && 'hid' in navigator;
 // a page can connect when either transport is present: WebUSB (a bridge) or
 // Web Bluetooth (a Dart). A Bluetooth-only browser (Bluefy on iPhone/iPad) has
 // the second but not the first, so pages gate their connect UI on this, not on
@@ -42,7 +48,7 @@ export class DongleError extends Error {
     super(`${cause.name}: ${cause.message}`);
     this.stage = stage; // 'choose' or 'open'
     this.cause = cause;
-    this.via = via; // 'usb' (a bridge) or 'ble' (a Dart over Bluetooth)
+    this.via = via; // 'usb' (a bridge), 'ble' (a Dart over Bluetooth) or 'hid' (an MCP2221)
   }
 }
 
@@ -76,6 +82,35 @@ export async function chooseDongleBle() {
   }
 }
 
+// the HID chooser only (MCP2221s): the HIDDevice, opened elsewhere (the
+// main-thread sampler, lib/mainSampler.js)
+export async function chooseDongleHid() {
+  let device;
+  try {
+    [device] = await navigator.hid.requestDevice({ filters: MCP2221_FILTERS });
+  } catch (e) {
+    throw new DongleError('choose', e, 'hid');
+  }
+  // the chooser closed with nothing picked: an empty list, not an error
+  if (!device) throw new DongleError('choose', Object.assign(new Error('no device selected'), { name: 'NotFoundError' }), 'hid');
+  return { device };
+}
+
+// an MCP2221 over WebHID, opened as an I2C bus at sclHz
+async function openHid(sclHz) {
+  const { device } = await chooseDongleHid();
+  try {
+    return await new Mcp2221(device).open(sclHz);
+  } catch (e) {
+    try {
+      await device.close();
+    } catch {
+      // not open: nothing to close
+    }
+    throw new DongleError('open', e, 'hid');
+  }
+}
+
 // a Dart over Bluetooth, opened as an I2C bus at sclHz (the device picked in
 // the Bluetooth chooser)
 async function openBle(sclHz) {
@@ -97,8 +132,9 @@ async function openBle(sclHz) {
   }
 }
 
-// the chooser (CH341s, CH347s and darts over USB, or via 'ble' a Dart over
-// Bluetooth), then the one picked opened as an I2C bus at sclHz
+// the chooser (CH341s, CH347s and darts over USB, via 'ble' a Dart over
+// Bluetooth, via 'hid' an MCP2221), then the one picked opened as an I2C bus
+// at sclHz
 export async function openDongle(sclHz, via = 'usb') {
   // ?fake / ?fake=kid: no hardware, an MPU-6050 in motion (lib/fakeDongle.js),
   // for measuring the pages; never on i2c.ninja itself
@@ -108,6 +144,7 @@ export async function openDongle(sclHz, via = 'usb') {
     return new FakeDongle(fake);
   }
   if (via === 'ble') return openBle(sclHz);
+  if (via === 'hid') return openHid(sclHz);
   let device;
   try {
     device = await navigator.usb.requestDevice({ filters: FILTERS });
@@ -147,6 +184,22 @@ export function explain(e, platform) {
         : { title: 'The Bluetooth chooser failed', detail: 'This browser may not allow Web Bluetooth here (it needs HTTPS or localhost, and a Bluetooth adapter).' };
     }
     return { title: 'Connecting to the Dart over Bluetooth failed', detail: 'Move it closer, power-cycle it, and connect again. If it just disconnected from another tab, give it a few seconds.' };
+  }
+  // an MCP2221 over WebHID: its own wording (on Linux the kernel's
+  // hid-mcp2221 hides it from the browser: Get started, step 3)
+  if (e.via === 'hid') {
+    if (e.stage === 'choose') {
+      return {
+        title: 'No MCP2221 chosen',
+        detail: platform === 'linux'
+          ? 'If it wasn\'t in the list: Linux\'s own hid-mcp2221 driver hides it from the browser. Block that driver and give the bridge to you (Get started, step 3), then unplug and plug it back in.'
+          : 'If it wasn\'t in the list: check it\'s plugged in.',
+      };
+    }
+    if (cause.name === 'NotAllowedError' || cause.name === 'SecurityError') {
+      return { title: 'The system didn\'t let the browser open the MCP2221', detail: platform === 'linux' ? 'A udev rule gives its hidraw device to you (Get started, step 3); then unplug and plug it back in.' : 'Another program may have it open.' };
+    }
+    return { title: 'Talking to the MCP2221 failed', detail: 'Unplug it, plug it back in and try again.' };
   }
   if (e.stage === 'choose') {
     if (cause.name === 'NotFoundError') {

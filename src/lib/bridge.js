@@ -3,12 +3,14 @@
 // tells one unit from another, or is null when the model's units all look
 // alike: a Dart's chip ID (its USB serial; over Bluetooth, from its INFO
 // reply), a CH347F's USB serial; a CH347T reports the same placeholder on
-// every unit, a CH341 none. Worker-safe: no page objects.
+// every unit, a CH341 none, an MCP2221 none (its iSerial 0 on r8845's).
+// Worker-safe: no page objects.
 const MODELS = {
   'ffff:da92': 'Dart',
   '1a86:5512': 'CH341',
   '1a86:55db': 'CH347T',
   '1a86:55de': 'CH347F',
+  '04d8:00dd': 'MCP2221',
 };
 const PLACEHOLDERS = new Set(['', '0123456789']);
 const hex4 = (n) => n.toString(16).padStart(4, '0');
@@ -24,7 +26,7 @@ export async function bridgeOf(bus) {
       // fall through to its USB descriptor, if any
     }
   }
-  const d = bus.device;
+  const d = bus.device ?? bus.link?.device; // an MCP2221 keeps its device in its link (USB or HID)
   const model = d && d.vendorId !== undefined ? MODELS[`${hex4(d.vendorId)}:${hex4(d.productId)}`] ?? `${hex4(d.vendorId)}:${hex4(d.productId)}` : 'bridge';
   const serial = d?.serialNumber ?? '';
   if (PLACEHOLDERS.has(serial)) return { model, id: null, label: `any ${model}` };

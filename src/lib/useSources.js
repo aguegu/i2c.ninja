@@ -14,7 +14,7 @@
 import { perFrame } from './frame.js';
 import { noteReading } from './perf.js';
 import { ref, computed, onBeforeUnmount } from 'vue';
-import { hasWebUsb, detectPlatform, chooseDongle, chooseDongleBle, explain, DongleError } from './dongle.js';
+import { hasWebUsb, hasWebHid, detectPlatform, chooseDongle, chooseDongleBle, chooseDongleHid, explain, DongleError } from './dongle.js';
 import { MainSampler } from './mainSampler.js';
 import * as SOURCES from './sources.js';
 import { makeSeries } from './series.js';
@@ -57,7 +57,7 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
   // fn(t ms, { key: [x, y, z] }) on each round of readings
   const onReading = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 
-  let worker = null; // a Worker (USB) or a MainSampler (Bluetooth)
+  let worker = null; // a Worker (USB) or a MainSampler (Bluetooth, an MCP2221 over WebHID)
   let chosenDevice = null; // the page's handle of the bridge, to notice its unplugging
   let bleDevice = null; // a Dart over Bluetooth, to notice its disconnect
 
@@ -153,7 +153,7 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
     state.value = 'connecting';
     let picked;
     try {
-      picked = via === 'ble' ? await chooseDongleBle() : await chooseDongle();
+      picked = via === 'ble' ? await chooseDongleBle() : via === 'hid' ? await chooseDongleHid() : await chooseDongle();
     } catch (e) {
       failure.value = { ...explain(e, platform), error: e.message };
       state.value = 'idle';
@@ -164,6 +164,8 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
       bleDevice = picked.device;
       bleDevice.addEventListener('gattserverdisconnected', onBleGone);
       worker = new MainSampler(picked.device);
+    } else if (via === 'hid') {
+      worker = new MainSampler(picked.device);
     } else {
       worker = new Worker(new URL('./sampler.worker.js', import.meta.url), { type: 'module' });
     }
@@ -172,7 +174,7 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
     worker.postMessage({ type: 'open', match: picked.match, fake: picked.fake, sclHz: SCL_HZ, kinds: Object.fromEntries(keys.map((k) => [k, nameOf(kinds[k])])) });
     const a = await answer;
     if (a.type === 'error') {
-      const e = new DongleError('open', { name: a.name, message: a.message });
+      const e = new DongleError('open', { name: a.name, message: a.message }, via);
       failure.value = { ...explain(e, platform), error: e.message };
       await disconnect();
       return;
@@ -227,9 +229,11 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
     }
   }
   if (hasWebUsb) navigator.usb.addEventListener('disconnect', onUsbDisconnect);
+  if (hasWebHid) navigator.hid.addEventListener('disconnect', onUsbDisconnect); // an MCP2221 unplugged
   onBeforeUnmount(() => {
     for (const u of unnamed) u();
     if (hasWebUsb) navigator.usb.removeEventListener('disconnect', onUsbDisconnect);
+    if (hasWebHid) navigator.hid.removeEventListener('disconnect', onUsbDisconnect);
     disconnect();
   });
 
