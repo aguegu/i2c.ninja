@@ -154,7 +154,7 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
       <p class="max-w-3xl leading-relaxed">
         Chrome, Edge, Opera, Brave or another Chromium, on a computer or on
         Android. Firefox and Safari have no WebUSB. Microchip's MCP2221 is
-        reached over WebHID instead (Connect's menu, MCP2221): the same
+        reached over WebHID instead (Connect's menu ▾, MCP2221): the same
         browsers on a computer.
       </p>
     </section>
@@ -302,7 +302,7 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
 
     <section v-if="platform === 'linux'" :class="card">
       <h2 class="mb-1 text-lg font-semibold">3.2 Optional, an MCP2221 on Linux: the kernel's hid-mcp2221</h2>
-      <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">Only for Microchip's MCP2221 or MCP2221A (USB ID 04D8 00DD). Not tried on our bench yet.</p>
+      <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">Only for Microchip's MCP2221 or MCP2221A (USB ID 04D8 00DD). Tried on our bench (r8845, Chromium, an MCP2221A).</p>
       <div class="flex max-w-3xl flex-col gap-3 leading-relaxed">
         <p>
           The MCP2221's I2C is a HID device, which the browser reaches over
@@ -313,7 +313,8 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
         <pre :class="code">{{ MCP2221_COMMANDS }}</pre>
         <p>
           Then unplug the MCP2221 and plug it back in, and pick
-          <b>MCP2221</b> in Connect's menu. The kernel's own I2C bus for it
+          <b>MCP2221</b> in Connect's menu (▾ beside it): the main button's
+          USB list never shows it. The kernel's own I2C bus for it
           (<code>i2c-N</code>) is gone then; undo it by deleting the two files.
         </p>
       </div>

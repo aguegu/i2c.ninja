@@ -205,7 +205,7 @@ export function explain(e, platform) {
     if (cause.name === 'NotFoundError') {
       return {
         title: 'No bridge chosen',
-        detail: 'If the bridge wasn\'t in the list: check it\'s plugged in, and set for I2C: a CH347T in mode 1 (S1 on, S2 off), a CH341T\'s yellow jumper on I2C (on TTL it\'s a serial port, which WebUSB doesn\'t list). A dart is listed as it is.',
+        detail: 'If the bridge wasn\'t in the list: check it\'s plugged in, and set for I2C: a CH347T in mode 1 (S1 on, S2 off), a CH341T\'s yellow jumper on I2C (on TTL it\'s a serial port, which WebUSB doesn\'t list). A dart is listed as it is. An MCP2221 is never in this list: pick MCP2221 in Connect\'s menu (▾).',
       };
     }
     return { title: 'The chooser failed', detail: '' };
