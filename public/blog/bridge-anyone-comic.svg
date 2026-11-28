@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A comic in three panels. A new bridge: a small black MCP2221A breakout wired by four wires to an MPU-6050 module, which answers 0x68!; the robot: HID, not USB! Where is it? A browser window reads No compatible devices found, while a purple gremlin labelled hid-mcp2221 hugs the board: Mine!; the maker: Where is it? 33 drawings: a stack of wiring drawings, each with the new bridge, for every sensor page; the maker: All of them? The robot: All 33!">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#1e1b18" fill-opacity="0.12"/></pattern>
+<pattern id="hot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#f59e0b" fill-opacity="0.35"/></pattern></defs>
+<rect width="1200" height="420" fill="#fffdf7"/>
+<rect x="14" y="14" width="400" height="392" fill="#fef9c3"/>
+<rect x="14" y="14" width="400" height="392" fill="url(#dots)"/>
+<rect x="426" y="14" width="370" height="392" fill="#e0f2fe"/>
+<rect x="426" y="14" width="370" height="392" fill="url(#dots)"/>
+<rect x="808" y="14" width="378" height="392" fill="#dcfce7"/>
+<rect x="808" y="14" width="378" height="392" fill="url(#hot)"/>
+<rect x="28" y="28" width="179" height="32" fill="#fde68a" stroke="#1e1b18" stroke-width="3"/>
+<text x="117.6" y="51" font-size="17" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">A NEW BRIDGE</text>
+<rect x="136.0" y="259.0" width="18.0" height="20.0" rx="4.0" fill="#cbd5e1" stroke="#1e1b18" stroke-width="3"/>
+<rect x="150" y="236" width="96.0" height="66.0" rx="8.0" fill="#23262b" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="168.0" cy="246.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="168.0" cy="292.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="180.0" cy="246.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="180.0" cy="292.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="192.0" cy="246.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="192.0" cy="292.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="204.0" cy="246.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="204.0" cy="292.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="216.0" cy="246.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="216.0" cy="292.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="228.0" cy="246.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="228.0" cy="292.0" r="3.6" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<rect x="192.0" y="260.0" width="18.0" height="18.0" fill="#4b5563" stroke="#1e1b18" stroke-width="2"/>
+<rect x="316" y="246" width="64" height="46" rx="4" fill="#2563eb" stroke="#1e1b18" stroke-width="3"/>
+<rect x="339.0" y="260.0" width="18" height="18" fill="#1e1b18"/>
+<path d="M246 254 C280 254 282 256 316 256" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M246 262 C280 262 282 264 316 264" fill="none" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M246 270 C280 270 282 272 316 272" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M246 278 C280 278 282 280 316 280" fill="none" stroke="#1e1b18" stroke-width="3.5" stroke-linecap="round"/>
+<text x="198" y="326" font-size="12" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">MCP2221A</text>
+<text x="348" y="312" font-size="11" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">MPU-6050</text>
+<path d="M318 160 H366 Q384 160 384 178 V183 Q384 201 366 201 H356 L346 244 L340 201 H318 Q300 201 300 183 V178 Q300 160 318 160 Z" fill="#fff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="342.0" y="186" font-size="15" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">0x68!</text>
+<rect x="20" y="352" width="388" height="8" fill="#a8a29e" stroke="#1e1b18" stroke-width="2.5"/>
+<g transform="translate(80 280) scale(0.6)"><line x1="0" y1="-30" x2="0" y2="-8" stroke="#1e1b18" stroke-width="3.5"/><circle cx="0" cy="-34" r="7" fill="#fbbf24" stroke="#1e1b18" stroke-width="3"/>
+<rect x="-40" y="-8" width="80" height="64" rx="22" fill="#e07a4f" stroke="#1e1b18" stroke-width="3.5"/>
+<rect x="-28" y="6" width="56" height="30" rx="12" fill="#fff7ed" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-12" cy="21" r="5" fill="#1e1b18"/><circle cx="12" cy="21" r="5" fill="#1e1b18"/>
+<path d="M-8 44 Q0 50 8 44" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M46 150 H160 Q178 150 178 168 V173 Q178 191 160 191 H88 L78 254 L72 191 H46 Q28 191 28 173 V168 Q28 150 46 150 Z" fill="#fff7ed" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="103.0" y="176" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">HID, NOT USB!</text>
+<rect x="440" y="28" width="179" height="32" fill="#fde68a" stroke="#1e1b18" stroke-width="3"/>
+<text x="529.6" y="51" font-size="17" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">WHERE IS IT?</text>
+<rect x="450" y="76" width="190" height="112" rx="6" fill="#f8fafc" stroke="#1e1b18" stroke-width="3.5"/>
+<rect x="450" y="76" width="190" height="24" rx="6" fill="#cbd5e1" stroke="#1e1b18" stroke-width="3.5"/>
+<text x="545" y="128" font-size="13" text-anchor="middle" fill="#475569" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">No compatible</text>
+<text x="545" y="148" font-size="13" text-anchor="middle" fill="#475569" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">devices found</text>
+<rect x="576" y="160" width="54" height="20" rx="4" fill="#e2e8f0" stroke="#1e1b18" stroke-width="2"/>
+<rect x="548.8" y="308.4" width="14.4" height="16.0" rx="3.2" fill="#cbd5e1" stroke="#1e1b18" stroke-width="3"/>
+<rect x="560" y="290" width="76.80000000000001" height="52.800000000000004" rx="6.4" fill="#23262b" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="574.4" cy="298.0" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="574.4" cy="334.8" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="584.0" cy="298.0" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="584.0" cy="334.8" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="593.6" cy="298.0" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="593.6" cy="334.8" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="603.1999999999999" cy="298.0" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="603.1999999999999" cy="334.8" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="612.8" cy="298.0" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="612.8" cy="334.8" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="622.4" cy="298.0" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<circle cx="622.4" cy="334.8" r="2.8800000000000003" fill="#e2b33a" stroke="#1e1b18" stroke-width="1.5"/>
+<rect x="593.6" y="309.2" width="14.4" height="14.4" fill="#4b5563" stroke="#1e1b18" stroke-width="2"/>
+<g transform="translate(598 278) scale(0.82)"><path d="M-34 30 Q-40 -30 0 -34 Q40 -30 34 30 Q0 42 -34 30 Z" fill="#8b5cf6" stroke="#1e1b18" stroke-width="3.5"/>
+<path d="M-26 -26 l-10 -16 l18 8 M26 -26 l10 -16 l-18 8" fill="#8b5cf6" stroke="#1e1b18" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="-12" cy="-6" r="8" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/><circle cx="12" cy="-6" r="8" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/>
+<circle cx="-10" cy="-4" r="3" fill="#1e1b18"/><circle cx="10" cy="-4" r="3" fill="#1e1b18"/>
+<path d="M-12 14 Q0 22 12 14" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+<path d="M-32 10 Q-60 16 -62 34 M32 10 Q60 16 62 34" fill="none" stroke="#1e1b18" stroke-width="7" stroke-linecap="round"/>
+<path d="M-32 10 Q-60 16 -62 34 M32 10 Q60 16 62 34" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+</g>
+<text x="598" y="384" font-size="12" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">hid-mcp2221</text>
+<path d="M460 214 H516 Q534 214 534 232 V237 Q534 255 516 255 H512 L566 262 L496 255 H460 Q442 255 442 237 V232 Q442 214 460 214 Z" fill="#f5f3ff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="488.0" y="240" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">MINE!</text>
+<g transform="translate(740 250) scale(0.52)"><path d="M-46 170 Q-44 70 0 66 Q44 70 46 170 Z" fill="#059669" stroke="#1e1b18" stroke-width="3.5"/>
+<circle cx="0" cy="20" r="38" fill="#f6d2b0" stroke="#1e1b18" stroke-width="3.5"/>
+<path d="M-38 14 Q-36 -24 0 -22 Q38 -24 38 10 Q20 -4 0 -2 Q-18 -6 -38 14 Z" fill="#1e1b18"/>
+<circle cx="-14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><circle cx="14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><path d="M-4 22h8" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-14" cy="23" r="2.6" fill="#1e1b18"/><circle cx="14" cy="23" r="2.6" fill="#1e1b18"/>
+</g>
+<path d="M672 120 H766 Q784 120 784 138 V143 Q784 161 766 161 H748 L738 240 L732 161 H672 Q654 161 654 143 V138 Q654 120 672 120 Z" fill="#fff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="719.0" y="146" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">WHERE IS IT?</text>
+<rect x="822" y="28" width="167" height="32" fill="#fde68a" stroke="#1e1b18" stroke-width="3"/>
+<text x="905.3" y="51" font-size="17" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">33 DRAWINGS</text>
+<rect x="1010" y="250" width="130" height="84" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/>
+<rect x="1000" y="224" width="130" height="84" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/>
+<rect x="990" y="198" width="130" height="84" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/>
+<rect x="980" y="172" width="130" height="84" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/>
+<rect x="970" y="146" width="130" height="84" fill="#fff" stroke="#1e1b18" stroke-width="2.5"/>
+<rect x="982" y="164" width="30" height="44" rx="4" fill="#23262b"/>
+<rect x="1060" y="168" width="28" height="36" rx="3" fill="#2563eb"/>
+<path d="M1012 174 C1030 174 1032 176 1060 176" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M1012 181 C1030 181 1032 183 1060 183" fill="none" stroke="#eab308" stroke-width="2.5"/>
+<path d="M1012 188 C1030 188 1032 190 1060 190" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M1012 195 C1030 195 1032 197 1060 197" fill="none" stroke="#1e1b18" stroke-width="2.5"/>
+<text x="1060" y="362" font-size="12" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">every sensor page</text>
+<g transform="translate(880 220) scale(0.56)"><path d="M-46 170 Q-44 70 0 66 Q44 70 46 170 Z" fill="#059669" stroke="#1e1b18" stroke-width="3.5"/>
+<circle cx="0" cy="20" r="38" fill="#f6d2b0" stroke="#1e1b18" stroke-width="3.5"/>
+<path d="M-38 14 Q-36 -24 0 -22 Q38 -24 38 10 Q20 -4 0 -2 Q-18 -6 -38 14 Z" fill="#1e1b18"/>
+<circle cx="-14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><circle cx="14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><path d="M-4 22h8" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-14" cy="23" r="2.6" fill="#1e1b18"/><circle cx="14" cy="23" r="2.6" fill="#1e1b18"/>
+</g>
+<path d="M840 92 H934 Q952 92 952 110 V134 Q952 152 934 152 H884 L874 210 L868 152 H840 Q822 152 822 134 V110 Q822 92 840 92 Z" fill="#fff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="887.0" y="118" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">ALL OF</text>
+<text x="887.0" y="137" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">THEM?</text>
+<g transform="translate(1140 208) scale(0.56)"><line x1="0" y1="-30" x2="0" y2="-8" stroke="#1e1b18" stroke-width="3.5"/><circle cx="0" cy="-34" r="7" fill="#fbbf24" stroke="#1e1b18" stroke-width="3"/>
+<rect x="-40" y="-8" width="80" height="64" rx="22" fill="#e07a4f" stroke="#1e1b18" stroke-width="3.5"/>
+<rect x="-28" y="6" width="56" height="30" rx="12" fill="#fff7ed" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-12" cy="21" r="5" fill="#1e1b18"/><circle cx="12" cy="21" r="5" fill="#1e1b18"/>
+<path d="M-8 44 Q0 50 8 44" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M1068 92 H1152 Q1170 92 1170 110 V115 Q1170 133 1152 133 H1142 L1132 182 L1126 133 H1068 Q1050 133 1050 115 V110 Q1050 92 1068 92 Z" fill="#fff7ed" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="1110.0" y="118" font-size="15" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">ALL 33!</text>
+<rect x="14" y="14" width="400" height="392" fill="none" stroke="#1e1b18" stroke-width="5"/>
+<rect x="426" y="14" width="370" height="392" fill="none" stroke="#1e1b18" stroke-width="5"/>
+<rect x="808" y="14" width="378" height="392" fill="none" stroke="#1e1b18" stroke-width="5"/>
+</svg>

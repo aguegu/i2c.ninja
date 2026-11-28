@@ -4,6 +4,15 @@
 // (2026-11-06-..., version null). banner: a comic strip at its top (public/blog). Quotes are Weihong's words (Weihong makes the site).
 export const POSTS = [
   {
+    slug: 'a-bridge-anyone-can-buy',
+    title: 'A bridge anyone can buy',
+    date: '2026-11-28',
+    version: '2.5.0',
+    banner: { src: '/blog/bridge-anyone-comic.svg', alt: 'A comic in three panels: a new bridge, a small black MCP2221A breakout wired by four wires to an MPU-6050 module, which answers "0x68!", the robot: "HID, not USB!"; where is it?, a browser window reads "No compatible devices found" while a purple gremlin labelled hid-mcp2221 hugs the board, "Mine!", and the maker asks "Where is it?"; 33 drawings, a stack of wiring drawings with the new bridge, for every sensor page, the maker: "All of them?", the robot: "All 33!"' },
+    summary: 'Microchip\'s MCP2221A as the first bridge: a chip that speaks HID, reached over WebHID; where the browser couldn\'t see it, why it leads the list, and thirty-three wiring drawings redrawn.',
+    markdown: () => import('../blog/2.5.00-a-bridge-anyone-can-buy.md?raw'),
+  },
+  {
     slug: 'another-tech-stack',
     title: 'Another tech stack, the same sensors',
     date: '2026-11-11',
