@@ -1,5 +1,17 @@
 # Releases
 
+## 2.5.5
+
+- **The INA226's VBS tied to IN− by a short jumper wire** (the user:
+  "connect vbus and in- with a short jumper wire"), soldered across the two
+  pins: VBS's long lead to the breadboard is gone. The four holes on the
+  module's right side are drawn evenly and symmetric about its middle, the
+  shunt centred between the pads.
+- **The INA231's load powered from the breadboard** (the user: "let's do
+  the same to the ina231 svg"), as the INA226's in 2.5.4: IN− into the
+  rail's + row, the load's + from it; Bus still to the IN− pad. The pages'
+  alt text, steps and caption say so.
+
 ## 2.5.4
 
 - **The MCP2221A slate** (the user: "by making mcp2221A white would make it

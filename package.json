@@ -1,7 +1,7 @@
 {
   "name": "i2c.ninja",
   "private": true,
-  "version": "2.5.4",
+  "version": "2.5.5",
   "type": "module",
   "description": "I2C devices live in the browser: an MCP2221A over WebHID or a CH347 / CH341 over WebUSB, atiic's drivers, charts",
   "license": "PolyForm-Noncommercial-1.0.0",
