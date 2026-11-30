@@ -1,7 +1,7 @@
 <script setup>
 // The INA226's board (eight pins in a row: IN+, IN-, VBS, ALE, SDA, SCL,
 // GND, VCC; an R100 shunt) on the shared power monitor page; its wiring drawn
-// (ch32v00x scripts/wiring/ch341t-ina226.py)
+// (ch32v00x scripts/wiring/mcp2221-ina226.py)
 import PowerMonitorPage from '../components/PowerMonitorPage.vue';
 import SvgDrawing from '../components/SvgDrawing.vue';
 </script>
