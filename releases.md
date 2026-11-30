@@ -1,5 +1,18 @@
 # Releases
 
+## 2.5.4
+
+- **The MCP2221A slate** (the user: "by making mcp2221A white would make it
+  hard to identify"): 2.5.3's white board read as paper; the black before
+  it too dark. Now slate grey with white silk, in every wiring drawing and
+  its pin sheet.
+- **The INA226's load powered from the breadboard** (the user: "the extra
+  wire between load and ina226 is not helping. let's power the load from
+  the breadboard"): the rail's + row is the load's supply. IN− and VBS each
+  into a hole of it, the load's + from it, its − into the − row; the
+  supply above the module, its + straight to IN+. No second lead to the
+  load. The page's alt text and steps say so.
+
 ## 2.5.3
 
 - **The MCP2221A drawn light** (the user: "the background looks too dark"):
