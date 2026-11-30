@@ -1,5 +1,16 @@
 # Releases
 
+## 2.5.2
+
+- **The INA226's grounds on a breadboard** (the user: "the supply and load
+  negative wire is still hanging on the air"): 2.5.1's drawing joined the
+  supply's and load's minus in the air and then into the GND wire between
+  the boards. Each board has one GND pin, so the grounds now meet on a
+  breadboard's power rail drawn below them: the bridge's GND, the module's
+  GND, the load's minus and the supply's minus, each its own wire into its
+  own hole of the − row. The page's alt text and its "One ground" step say
+  so.
+
 ## 2.5.1
 
 - **The INA226's wiring drawing redrawn for the MCP2221A** (the user: "the
