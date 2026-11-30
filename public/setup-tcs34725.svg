@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 513.157" width="860" height="513.157" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 417.157" width="860" height="417.157" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
   <title>An MCP2221A breakout wired to a purple TCS34725 module seen from its front, its LED and sensor up: SDA to SDA and SCL to SCL straight, GND up to GND, 3V down to VIN past 3V3; LED and INT free</title>
   <defs>
@@ -20,9 +20,10 @@
       <rect x="2" y="-2" width="4" height="4" fill="#444"/>
     </g>
   </defs>
-  <rect class="bg" width="860" height="513.157" fill="#ffffff"/>
+  <rect class="bg" width="860" height="417.157" fill="#ffffff"/>
   <text x="430.0" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + TCS34725</text>
-  <rect x="352.7086614173228" y="178.03937007874015" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#202226" stroke="#0b0c0e" stroke-width="2"/>
+<g id="fit" transform="translate(-148 -96)">
+  <rect x="352.7086614173228" y="178.03937007874015" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#eef1f5" stroke="#9aa3ad" stroke-width="2"/>
   <text x="352.7086614173228" y="168.03937007874015" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
   <circle cx="376.7086614173228" cy="202.03937007874015" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="376.7086614173228" cy="202.03937007874015" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="496.7086614173228" cy="202.03937007874015" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="496.7086614173228" cy="202.03937007874015" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
@@ -49,7 +50,7 @@
     <rect x="496.7086614173228" y="332.03937007874015" width="43.0" height="4"/>
     <rect x="496.7086614173228" y="356.03937007874015" width="43.0" height="4"/>
   </g>
-  <g font-size="10" font-weight="bold" fill="#fff" font-family="Menlo, Consolas, monospace">
+  <g font-size="10" font-weight="bold" fill="#374151" font-family="Menlo, Consolas, monospace">
     <text x="392.7086614173228" y="241.53937007874015">G0</text><text x="480.7086614173228" y="241.53937007874015" text-anchor="end">SDA</text>
     <text x="392.7086614173228" y="265.53937007874015">G1</text><text x="480.7086614173228" y="265.53937007874015" text-anchor="end">SCL</text>
     <text x="392.7086614173228" y="289.53937007874015">G2</text><text x="480.7086614173228" y="289.53937007874015" text-anchor="end">R̅</text>
@@ -100,8 +101,9 @@
   <circle cx="650" cy="310.03937007874015" r="4" fill="#1b1b1b"/>
   <circle cx="650" cy="334.03937007874015" r="4" fill="#1b1b1b"/>
   <text x="822.0" y="376.3" text-anchor="end" font-size="12" fill="#555">TCS34725 board, from its front</text>
-  <g font-size="12" fill="#333">
+  <g font-size="12" fill="#333" transform="translate(148 0)">
     <text x="20" y="473.157">Vlogic on 3, as sold. SDA, SCL straight; GND up to GND, 3V down to VIN.</text>
     <text x="20" y="493.157">VIN takes 3.3 to 5 V (its regulator makes 3V3). LED to GND turns its white LED off; free, it stays lit.</text>
   </g>
+  </g><!-- fit -->
 </svg>
