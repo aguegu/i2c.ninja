@@ -1,5 +1,26 @@
 # Releases
 
+## 2.5.3
+
+- **The MCP2221A drawn light** (the user: "the background looks too dark"):
+  the breakout in every wiring drawing and its pin sheet
+  (`/dongles/mcp2221-breakout.svg`) is now a pale grey-blue board with dark
+  silk, not near-black.
+- **Every wiring drawing centred** (the user: "most of them got a blank
+  left and a crowd right"): the MCP2221A is shorter than the CH341T it
+  replaced, so the drawings kept the old width and a gap under the heading.
+  Each drawing now sits in the middle, just under its heading. The GND
+  wire's bend sits beside the bridge now, not out at the module, where it
+  hid pin names (AS7341, BMX055, CHT8305C, HTU21D, LM75, AGR12 and
+  others). The BMX055's and LM75's captions no longer run over a plug.
+- **The INA231's grounds on a breadboard**, as the INA226's in 2.5.2: the
+  module's other Gnd, the supply's − and the load's − each into a hole of
+  the rail's − row, no wires joined in the air. The page's alt text and
+  caption say so.
+- **The INA226's header**: its pin names on the module, level with each
+  pin, a pin and a plug on each one used, as on the GY-521; VBS its own
+  lead to the load's +.
+
 ## 2.5.2
 
 - **The INA226's grounds on a breadboard** (the user: "the supply and load

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 535" width="1113" height="535" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 645" width="1113" height="645" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
-  <title>An MCP2221A breakout wired to an INA231 module, its shunt in series between a supply and a load</title>
+  <title>An MCP2221A breakout wired to an INA231 module, its shunt in series between a supply and a load: SDA, SCL, GND to Gnd and 3V to Vdd; supply plus to IN+, IN minus to the load plus, Bus to IN minus; the module's other Gnd and the supply and load minus each into a breadboard's minus rail</title>
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9ecef"/>
@@ -17,9 +17,9 @@
     </g>
   </defs>
 
-  <rect class="bg" width="1113" height="535" fill="#ffffff"/>
+  <rect class="bg" width="1113" height="645" fill="#ffffff"/>
   <text x="556" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + INA231 module: a load’s current through its shunt</text>
-<g id="fit" transform="translate(-144 -5)">
+<g id="fit" transform="translate(-150 -5)">
 
   <rect x="323.0" y="138.0" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#eef1f5" stroke="#9aa3ad" stroke-width="2"/>
   <text x="323.0" y="128.0" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
@@ -84,6 +84,54 @@
   <text x="698" y="262" text-anchor="middle" font-size="9" fill="#fff">INA231</text>
   <text x="707" y="352" text-anchor="middle" font-size="12" fill="#555">INA231 module (shunt R100: 0.1 Ω)</text>
 
+  <!-- a breadboard's power rail: its - row one strip -->
+  <rect x="545" y="462" width="530" height="64" rx="3" fill="#f6f6f2" stroke="#c9c9c0" stroke-width="1.5"/>
+  <line x1="553" y1="469" x2="1067" y2="469" stroke="#1e66d0" stroke-width="2"/>
+  <line x1="553" y1="519" x2="1067" y2="519" stroke="#d32f2f" stroke-width="2"/>
+  <g fill="#3a3a3a">
+    <rect x="557" y="479" width="6" height="6" rx="1"/>
+    <rect x="557" y="503" width="6" height="6" rx="1"/>
+    <rect x="581" y="479" width="6" height="6" rx="1"/>
+    <rect x="581" y="503" width="6" height="6" rx="1"/>
+    <rect x="605" y="479" width="6" height="6" rx="1"/>
+    <rect x="605" y="503" width="6" height="6" rx="1"/>
+    <rect x="629" y="479" width="6" height="6" rx="1"/>
+    <rect x="629" y="503" width="6" height="6" rx="1"/>
+    <rect x="653" y="479" width="6" height="6" rx="1"/>
+    <rect x="653" y="503" width="6" height="6" rx="1"/>
+    <rect x="701" y="479" width="6" height="6" rx="1"/>
+    <rect x="701" y="503" width="6" height="6" rx="1"/>
+    <rect x="725" y="479" width="6" height="6" rx="1"/>
+    <rect x="725" y="503" width="6" height="6" rx="1"/>
+    <rect x="749" y="479" width="6" height="6" rx="1"/>
+    <rect x="749" y="503" width="6" height="6" rx="1"/>
+    <rect x="773" y="479" width="6" height="6" rx="1"/>
+    <rect x="773" y="503" width="6" height="6" rx="1"/>
+    <rect x="797" y="479" width="6" height="6" rx="1"/>
+    <rect x="797" y="503" width="6" height="6" rx="1"/>
+    <rect x="845" y="479" width="6" height="6" rx="1"/>
+    <rect x="845" y="503" width="6" height="6" rx="1"/>
+    <rect x="869" y="479" width="6" height="6" rx="1"/>
+    <rect x="869" y="503" width="6" height="6" rx="1"/>
+    <rect x="893" y="479" width="6" height="6" rx="1"/>
+    <rect x="893" y="503" width="6" height="6" rx="1"/>
+    <rect x="917" y="479" width="6" height="6" rx="1"/>
+    <rect x="917" y="503" width="6" height="6" rx="1"/>
+    <rect x="941" y="479" width="6" height="6" rx="1"/>
+    <rect x="941" y="503" width="6" height="6" rx="1"/>
+    <rect x="989" y="479" width="6" height="6" rx="1"/>
+    <rect x="989" y="503" width="6" height="6" rx="1"/>
+    <rect x="1013" y="479" width="6" height="6" rx="1"/>
+    <rect x="1013" y="503" width="6" height="6" rx="1"/>
+    <rect x="1037" y="479" width="6" height="6" rx="1"/>
+    <rect x="1037" y="503" width="6" height="6" rx="1"/>
+    <rect x="1061" y="479" width="6" height="6" rx="1"/>
+    <rect x="1061" y="503" width="6" height="6" rx="1"/>
+  </g>
+  <text x="539" y="487" text-anchor="end" font-size="15" font-weight="bold" fill="#1e66d0">−</text>
+  <text x="539" y="511" text-anchor="end" font-size="15" font-weight="bold" fill="#c62828">+</text>
+  <text x="1075" y="542" text-anchor="end" font-size="12" fill="#555">a breadboard's power rail: its − row is one strip</text>
+
   <!-- the circuit measured: a supply, the shunt, a load -->
   <rect x="890" y="96" width="150" height="70" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
   <text x="965" y="126" text-anchor="middle" font-size="13" fill="#333" font-weight="bold">supply</text>
@@ -100,14 +148,16 @@
     <path d="M905 96 V 70 H 840 V 186 H 784" stroke="#8e1c1c" stroke-width="6"/><path d="M905 96 V 70 H 840 V 186 H 784" stroke="#d32f2f" stroke-width="4"/>
     <!-- IN- to load + -->
     <path d="M784 300 H 840 V 430 H 905 V 396" stroke="#8e1c1c" stroke-width="6"/><path d="M784 300 H 840 V 430 H 905 V 396" stroke="#d32f2f" stroke-width="4"/>
-    <!-- load - to supply - -->
-    <path d="M1025 326 V 166" stroke="#000" stroke-width="6"/><path d="M1025 326 V 166" stroke="#3a3a3a" stroke-width="4"/>
-    <!-- supply - to the common ground (the module's other Gnd) -->
-    <path d="M1025 246 H 1060 V 452 H 560 V 294 H 593" stroke="#000" stroke-width="6"/><path d="M1025 246 H 1060 V 452 H 560 V 294 H 593" stroke="#3a3a3a" stroke-width="4"/>
+    <!-- the grounds, each into a hole of the rail's - row: the module's other Gnd, the load's -, the supply's - -->
+    <path d="M593 294 H 560 V 482" stroke="#000" stroke-width="6"/><path d="M593 294 H 560 V 482" stroke="#3a3a3a" stroke-width="4"/>
+    <path d="M1016 396 V 482" stroke="#000" stroke-width="6"/><path d="M1016 396 V 482" stroke="#3a3a3a" stroke-width="4"/>
+    <path d="M1025 96 V 70 H 1064 V 482" stroke="#000" stroke-width="6"/><path d="M1025 96 V 70 H 1064 V 482" stroke="#3a3a3a" stroke-width="4"/>
     <!-- Bus to IN- (the load's side): the voltage the load sees -->
     <path d="M593 318 H 575 V 440 H 820 V 300" stroke="#4a1f6b" stroke-width="6"/><path d="M593 318 H 575 V 440 H 820 V 300" stroke="#8e44ad" stroke-width="4"/>
   </g>
-  <circle cx="820" cy="300" r="4" fill="#4a1f6b"/><circle cx="1025" cy="246" r="4" fill="#000"/>
+  <circle cx="820" cy="300" r="4" fill="#4a1f6b"/>
+
+  <g fill="#1b1b1b"><circle cx="560" cy="482" r="5"/><circle cx="1016" cy="482" r="5"/><circle cx="1064" cy="482" r="5"/></g>
 
   <!-- the I2C wires, dupont ends on both pins -->
   <g stroke-linecap="round" fill="none">
@@ -121,10 +171,11 @@
   <use href="#dupont" x="575" y="294"/><use href="#dupont" x="575" y="318"/>
 
   <!-- notes -->
-  <g font-size="12" fill="#333" transform="translate(144 0)">
-    <text x="20" y="488">Vlogic on 3, as sold. Four wires as usual: SDA, SCL, GND, Vdd to 3V (3.3 V).</text>
-    <text x="20" y="508">The current to measure runs through the shunt: supply + to IN+, IN− to the load. Bus to IN− reads the load’s voltage;</text>
-    <text x="20" y="528">the supply’s − joined to Gnd gives that voltage its reference. ALE (alert) stays free; A0, A1 open: address 0x40.</text>
+  <g font-size="12" fill="#333" transform="translate(150 0)">
+    <text x="20" y="572">Vlogic on 3, as sold. Four wires as usual: SDA, SCL, GND to Gnd, 3V to Vdd (3.3 V).</text>
+    <text x="20" y="592">The current to measure runs through the shunt: supply + to IN+, IN− to the load’s +. Bus to IN− reads the load’s voltage.</text>
+    <text x="20" y="612">Its other Gnd, the supply’s − and the load’s − meet on a breadboard’s − rail (wires can’t join in the air): Gnd gives that</text>
+    <text x="20" y="632">voltage its reference. ALE (alert) stays free; A0, A1 open: address 0x40.</text>
   </g>
   </g>
   </g><!-- fit -->
