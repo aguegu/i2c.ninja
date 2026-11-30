@@ -23,7 +23,7 @@
   <rect class="bg" width="860" height="417.157" fill="#ffffff"/>
   <text x="430.0" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + VL6180X</text>
 <g id="fit" transform="translate(-135 -96)">
-  <rect x="352.7086614173228" y="178.03937007874015" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#eef1f5" stroke="#9aa3ad" stroke-width="2"/>
+  <rect x="352.7086614173228" y="178.03937007874015" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
   <text x="352.7086614173228" y="168.03937007874015" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
   <circle cx="376.7086614173228" cy="202.03937007874015" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="376.7086614173228" cy="202.03937007874015" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="496.7086614173228" cy="202.03937007874015" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="496.7086614173228" cy="202.03937007874015" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
@@ -50,7 +50,7 @@
     <rect x="496.7086614173228" y="332.03937007874015" width="43.0" height="4"/>
     <rect x="496.7086614173228" y="356.03937007874015" width="43.0" height="4"/>
   </g>
-  <g font-size="10" font-weight="bold" fill="#374151" font-family="Menlo, Consolas, monospace">
+  <g font-size="10" font-weight="bold" fill="#f9fafb" font-family="Menlo, Consolas, monospace">
     <text x="392.7086614173228" y="241.53937007874015">G0</text><text x="480.7086614173228" y="241.53937007874015" text-anchor="end">SDA</text>
     <text x="392.7086614173228" y="265.53937007874015">G1</text><text x="480.7086614173228" y="265.53937007874015" text-anchor="end">SCL</text>
     <text x="392.7086614173228" y="289.53937007874015">G2</text><text x="480.7086614173228" y="289.53937007874015" text-anchor="end">R̅</text>

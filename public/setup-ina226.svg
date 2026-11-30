@@ -23,7 +23,7 @@
   <rect class="bg" width="693" height="700" fill="#ffffff"/>
   <text x="346.5" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + INA226</text>
 <g id="fit" transform="translate(5 -4)">
-  <rect x="40.0" y="270.0" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#eef1f5" stroke="#9aa3ad" stroke-width="2"/>
+  <rect x="40.0" y="270.0" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
   <text x="40.0" y="260.0" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
   <circle cx="64.0" cy="294.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="64.0" cy="294.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
   <circle cx="184.0" cy="294.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="184.0" cy="294.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
@@ -50,7 +50,7 @@
     <rect x="184.0" y="424.0" width="43.0" height="4"/>
     <rect x="184.0" y="448.0" width="43.0" height="4"/>
   </g>
-  <g font-size="10" font-weight="bold" fill="#374151" font-family="Menlo, Consolas, monospace">
+  <g font-size="10" font-weight="bold" fill="#f9fafb" font-family="Menlo, Consolas, monospace">
     <text x="80.0" y="333.5">G0</text><text x="168.0" y="333.5" text-anchor="end">SDA</text>
     <text x="80.0" y="357.5">G1</text><text x="168.0" y="357.5" text-anchor="end">SCL</text>
     <text x="80.0" y="381.5">G2</text><text x="168.0" y="381.5" text-anchor="end">R̅</text>
