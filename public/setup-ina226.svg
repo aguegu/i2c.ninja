@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 835 694" width="835" height="694" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 835 678" width="835" height="678" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
-  <title>An MCP2221A breakout wired to a blue INA226 module seen from its front: SDA to SDA, SCL to SCL, 3V to VCC; the breakout's GND, the module's GND and the supply and load minus all into a breadboard's minus rail; IN+ led to the supply plus; IN minus and VBS each into the rail's plus row, the load's plus from it; a plug on each of the module's header pins used</title>
+  <title>An MCP2221A breakout wired to a blue INA226 module seen from its front: SDA to SDA, SCL to SCL, 3V to VCC; the breakout's GND, the module's GND and the supply and load minus all into a breadboard's minus rail; IN+ led to the supply plus; IN minus into the rail's plus row, the load's plus from it; VBS tied to IN minus by a short jumper wire soldered across the two pins; a plug on each of the module's header pins but VBS and ALE</title>
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9ecef"/>
@@ -20,9 +20,9 @@
       <rect x="2" y="-2" width="4" height="4" fill="#444"/>
     </g>
   </defs>
-  <rect class="bg" width="835" height="694" fill="#ffffff"/>
+  <rect class="bg" width="835" height="678" fill="#ffffff"/>
   <text x="417.5" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + INA226</text>
-<g id="fit" transform="translate(4 -10)">
+<g id="fit" transform="translate(4 -26)">
   <rect x="40.0" y="270.0" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
   <text x="40.0" y="260.0" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
   <circle cx="64.0" cy="294.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="64.0" cy="294.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
@@ -62,16 +62,16 @@
   <line x1="84.76377952755905" y1="516.6141732283464" x2="163.23622047244095" y2="516.6141732283464" stroke="#8a9096" stroke-width="1"/>
   <text x="124.0" y="541.1181102362204" text-anchor="middle" font-size="12" fill="#555">USB-C, to the PC</text>
   <rect x="371.4" y="220.8" width="183.3" height="193.7" rx="3" fill="#1f5fbf" stroke="#0f3a7a" stroke-width="2"/>
-  <circle cx="533.9" cy="253.8" r="15.1" fill="url(#pad)" stroke="#7a8088"/>
-  <circle cx="533.9" cy="253.8" r="9.9" fill="#ffffff" stroke="#7a8088"/>
-  <circle cx="533.9" cy="398.4" r="15.1" fill="url(#pad)" stroke="#7a8088"/>
-  <circle cx="533.9" cy="398.4" r="9.9" fill="#ffffff" stroke="#7a8088"/>
-  <circle cx="533.9" cy="302.0" r="14.2" fill="url(#pad)" stroke="#7a8088"/>
-  <circle cx="533.9" cy="302.0" r="9.0" fill="#ffffff" stroke="#7a8088"/>
-  <circle cx="533.9" cy="348.3" r="14.2" fill="url(#pad)" stroke="#7a8088"/>
-  <circle cx="533.9" cy="348.3" r="9.0" fill="#ffffff" stroke="#7a8088"/>
-  <rect x="481.0" y="289.7" width="27.4" height="65.2" rx="2" fill="#2b2b2b" stroke="#9aa0a6"/>
-  <text transform="translate(494.7 322.3) rotate(90)" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#ffffff">R100</text>
+  <circle cx="533.9" cy="245.3" r="15.1" fill="url(#pad)" stroke="#7a8088"/>
+  <circle cx="533.9" cy="245.3" r="9.9" fill="#ffffff" stroke="#7a8088"/>
+  <circle cx="533.9" cy="389.9" r="15.1" fill="url(#pad)" stroke="#7a8088"/>
+  <circle cx="533.9" cy="389.9" r="9.9" fill="#ffffff" stroke="#7a8088"/>
+  <circle cx="533.9" cy="293.5" r="14.2" fill="url(#pad)" stroke="#7a8088"/>
+  <circle cx="533.9" cy="293.5" r="9.0" fill="#ffffff" stroke="#7a8088"/>
+  <circle cx="533.9" cy="341.7" r="14.2" fill="url(#pad)" stroke="#7a8088"/>
+  <circle cx="533.9" cy="341.7" r="9.0" fill="#ffffff" stroke="#7a8088"/>
+  <rect x="481.0" y="285.0" width="27.4" height="65.2" rx="2" fill="#2b2b2b" stroke="#9aa0a6"/>
+  <text transform="translate(494.7 317.6) rotate(90)" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#ffffff">R100</text>
   <rect x="443.2" y="244.4" width="27.4" height="39.7" rx="1.5" fill="#1b1b1b"/>
   <rect x="376.0" y="220" width="22" height="196" fill="#161616"/>
   <g fill="url(#pin)">
@@ -150,7 +150,6 @@
     <path d="M329.0 378 H307.0 V395 A7 7 0 0 0 307.0 409 V498" stroke="#000" stroke-width="7"/><path d="M329.0 378 H307.0 V395 A7 7 0 0 0 307.0 409 V498" stroke="#3a3a3a" stroke-width="5"/>
     <path d="M377.0 160 V186 H313.0 V234 H329.0" stroke="#8e1c1c" stroke-width="7"/><path d="M377.0 160 V186 H313.0 V234 H329.0" stroke="#d32f2f" stroke-width="5"/>
     <path d="M329.0 258 H297.0 V92 H607.0 V514 Q607.0 522 615.0 522 H619.0" stroke="#8e1c1c" stroke-width="7"/><path d="M329.0 258 H297.0 V92 H607.0 V514 Q607.0 522 615.0 522 H619.0" stroke="#d32f2f" stroke-width="5"/>
-    <path d="M329.0 282 H281.0 V76 H631.0 V514 Q631.0 522 639.0 522 H643.0" stroke="#8e1c1c" stroke-width="7"/><path d="M329.0 282 H281.0 V76 H631.0 V514 Q631.0 522 639.0 522 H643.0" stroke="#d32f2f" stroke-width="5"/>
     <path d="M679.0 408 V514 Q679.0 522 687.0 522 H691.0" stroke="#8e1c1c" stroke-width="7"/><path d="M679.0 408 V514 Q679.0 522 687.0 522 H691.0" stroke="#d32f2f" stroke-width="5"/>
     <path d="M511.0 135.0 H571.0 V498" stroke="#000" stroke-width="7"/><path d="M511.0 135.0 H571.0 V498" stroke="#3a3a3a" stroke-width="5"/>
     <path d="M787.0 408 V498" stroke="#000" stroke-width="7"/><path d="M787.0 408 V498" stroke="#3a3a3a" stroke-width="5"/>
@@ -171,9 +170,13 @@
   <use href="#dupont" x="225.0" y="354"/>
   <use href="#dupont" x="225.0" y="402"/>
   <use href="#dupont" x="225.0" y="426"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M370.0 282 C361.0 282, 361.0 258, 370.0 258" stroke="#8e1c1c" stroke-width="5"/><path d="M370.0 282 C361.0 282, 361.0 258, 370.0 258" stroke="#d32f2f" stroke-width="3"/>
+  </g>
+  <circle cx="370.0" cy="258" r="3" fill="#c0c4c8" stroke="#7a8088"/>
+  <circle cx="370.0" cy="282" r="3" fill="#c0c4c8" stroke="#7a8088"/>
   <use href="#dupont" x="329.0" y="234"/>
   <use href="#dupont" x="329.0" y="258"/>
-  <use href="#dupont" x="329.0" y="282"/>
   <use href="#dupont" x="329.0" y="330"/>
   <use href="#dupont" x="329.0" y="354"/>
   <use href="#dupont" x="329.0" y="378"/>
@@ -183,15 +186,14 @@
   <circle cx="571.0" cy="498" r="4.5" fill="#1b1b1b"/>
   <circle cx="787.0" cy="498" r="4.5" fill="#1b1b1b"/>
   <circle cx="619.0" cy="522" r="4.5" fill="#1b1b1b"/>
-  <circle cx="643.0" cy="522" r="4.5" fill="#1b1b1b"/>
   <circle cx="691.0" cy="522" r="4.5" fill="#1b1b1b"/>
   <text x="554.7" y="434.5" text-anchor="end" font-size="12" fill="#555">INA226 board, from its front</text>
   <g font-size="12" fill="#333" transform="translate(-4 0)">
     <text x="20" y="584">Vlogic on 3, as sold. SDA, SCL and 3V to VCC straight. Each board has one GND pin, so the grounds meet on a breadboard's -</text>
     <text x="20" y="604">rail: the breakout's GND, the module's GND, and the supply's and load's -.</text>
-    <text x="20" y="624">IN+ from the supply's +. The rail's + row is the load's supply: IN- into it, VBS into it too (a pin takes one plug), the</text>
-    <text x="20" y="644">load's + from it. ALE free. Up to 36 V, about 0.82 A.</text>
-    <text x="20" y="664">VBS is the chip's VBUS, the bus voltage it measures (at the + row: the voltage the load gets); ALE its ALERT, a multi-</text>
+    <text x="20" y="624">IN+ from the supply's +. The rail's + row is the load's supply: IN- into it, the load's + from it. VBS tied to IN- by a</text>
+    <text x="20" y="644">short jumper wire soldered across the two pins. ALE free. Up to 36 V, about 0.82 A.</text>
+    <text x="20" y="664">VBS is the chip's VBUS, the bus voltage it measures (tied to IN-: the voltage the load gets); ALE its ALERT, a multi-</text>
     <text x="20" y="684">functional alert, an open-drain output (TI's INA226 datasheet).</text>
   </g>
   </g><!-- fit -->
