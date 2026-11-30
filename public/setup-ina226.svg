@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 693 700" width="693" height="700" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 835 694" width="835" height="694" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
-  <title>An MCP2221A breakout wired to a blue INA226 module seen from its front: SDA to SDA, SCL to SCL, 3V to VCC; the breakout's GND, the module's GND and the supply and load minus all into a breadboard's minus rail; IN+ led to the supply plus, IN minus and VBS each to the load plus; a plug on each of the module's header pins used</title>
+  <title>An MCP2221A breakout wired to a blue INA226 module seen from its front: SDA to SDA, SCL to SCL, 3V to VCC; the breakout's GND, the module's GND and the supply and load minus all into a breadboard's minus rail; IN+ led to the supply plus; IN minus and VBS each into the rail's plus row, the load's plus from it; a plug on each of the module's header pins used</title>
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9ecef"/>
@@ -20,9 +20,9 @@
       <rect x="2" y="-2" width="4" height="4" fill="#444"/>
     </g>
   </defs>
-  <rect class="bg" width="693" height="700" fill="#ffffff"/>
-  <text x="346.5" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + INA226</text>
-<g id="fit" transform="translate(5 -4)">
+  <rect class="bg" width="835" height="694" fill="#ffffff"/>
+  <text x="417.5" y="34" text-anchor="middle" font-size="17" font-weight="bold" fill="#222">MCP2221A breakout (3.3V) + INA226</text>
+<g id="fit" transform="translate(4 -10)">
   <rect x="40.0" y="270.0" width="168.0" height="239.99999999999997" rx="13.228346456692911" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
   <text x="40.0" y="260.0" font-size="12" fill="#555">MCP2221A breakout, USB-C down</text>
   <circle cx="64.0" cy="294.0" r="21.732283464566926" fill="#d4b25a" stroke="#9c7f2f"/><circle cx="64.0" cy="294.0" r="11.811023622047243" fill="#ffffff" stroke="#9c7f2f"/>
@@ -94,9 +94,9 @@
     <text x="402.0" y="382">GND</text>
     <text x="402.0" y="406">VCC</text>
   </g>
-  <rect x="241.0" y="478" width="420.0" height="64" rx="3" fill="#f6f6f2" stroke="#c9c9c0" stroke-width="1.5"/>
-  <line x1="249.0" y1="485" x2="653.0" y2="485" stroke="#1e66d0" stroke-width="2"/>
-  <line x1="249.0" y1="535" x2="653.0" y2="535" stroke="#d32f2f" stroke-width="2"/>
+  <rect x="241.0" y="478" width="564.0" height="64" rx="3" fill="#f6f6f2" stroke="#c9c9c0" stroke-width="1.5"/>
+  <line x1="249.0" y1="485" x2="797.0" y2="485" stroke="#1e66d0" stroke-width="2"/>
+  <line x1="249.0" y1="535" x2="797.0" y2="535" stroke="#d32f2f" stroke-width="2"/>
   <g fill="#3a3a3a">
     <rect x="256.0" y="495" width="6" height="6" rx="1"/>
     <rect x="256.0" y="519" width="6" height="6" rx="1"/>
@@ -128,34 +128,45 @@
     <rect x="616.0" y="519" width="6" height="6" rx="1"/>
     <rect x="640.0" y="495" width="6" height="6" rx="1"/>
     <rect x="640.0" y="519" width="6" height="6" rx="1"/>
+    <rect x="688.0" y="495" width="6" height="6" rx="1"/>
+    <rect x="688.0" y="519" width="6" height="6" rx="1"/>
+    <rect x="712.0" y="495" width="6" height="6" rx="1"/>
+    <rect x="712.0" y="519" width="6" height="6" rx="1"/>
+    <rect x="736.0" y="495" width="6" height="6" rx="1"/>
+    <rect x="736.0" y="519" width="6" height="6" rx="1"/>
+    <rect x="760.0" y="495" width="6" height="6" rx="1"/>
+    <rect x="760.0" y="519" width="6" height="6" rx="1"/>
+    <rect x="784.0" y="495" width="6" height="6" rx="1"/>
+    <rect x="784.0" y="519" width="6" height="6" rx="1"/>
   </g>
   <text x="235.0" y="503" text-anchor="end" font-size="15" font-weight="bold" fill="#1e66d0">−</text>
   <text x="235.0" y="527" text-anchor="end" font-size="15" font-weight="bold" fill="#c62828">+</text>
-  <text x="661.0" y="558" text-anchor="end" font-size="12" fill="#555">a breadboard's power rail: its − row is one strip</text>
+  <text x="805.0" y="558" text-anchor="end" font-size="12" fill="#555">a breadboard's power rail: each row one strip</text>
   <g stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M245.0 330 H329.0" stroke="#0d4f8c" stroke-width="7"/><path d="M245.0 330 H329.0" stroke="#1e88e5" stroke-width="5"/>
     <path d="M245.0 354 H329.0" stroke="#a88600" stroke-width="7"/><path d="M245.0 354 H329.0" stroke="#f2c200" stroke-width="5"/>
     <path d="M245.0 402 H329.0" stroke="#8e1c1c" stroke-width="7"/><path d="M245.0 402 H329.0" stroke="#d32f2f" stroke-width="5"/>
     <path d="M245.0 426 H259.0 V498" stroke="#000" stroke-width="7"/><path d="M245.0 426 H259.0 V498" stroke="#3a3a3a" stroke-width="5"/>
     <path d="M329.0 378 H307.0 V395 A7 7 0 0 0 307.0 409 V498" stroke="#000" stroke-width="7"/><path d="M329.0 378 H307.0 V395 A7 7 0 0 0 307.0 409 V498" stroke="#3a3a3a" stroke-width="5"/>
-    <path d="M377.0 146 V172 H313.0 V234 H329.0" stroke="#8e1c1c" stroke-width="7"/><path d="M377.0 146 V172 H313.0 V234 H329.0" stroke="#d32f2f" stroke-width="5"/>
-    <path d="M329.0 258 H297.0 V186 H255.0 V146" stroke="#8e1c1c" stroke-width="7"/><path d="M329.0 258 H297.0 V186 H255.0 V146" stroke="#d32f2f" stroke-width="5"/>
-    <path d="M329.0 282 H281.0 V200 H241.0 V146" stroke="#8e1c1c" stroke-width="7"/><path d="M329.0 282 H281.0 V200 H241.0 V146" stroke="#d32f2f" stroke-width="5"/>
-    <path d="M157.0 96 V70 H643.0 V498" stroke="#000" stroke-width="7"/><path d="M157.0 96 V70 H643.0 V498" stroke="#3a3a3a" stroke-width="5"/>
-    <path d="M475.0 96 V84 H619.0 V498" stroke="#000" stroke-width="7"/><path d="M475.0 96 V84 H619.0 V498" stroke="#3a3a3a" stroke-width="5"/>
+    <path d="M377.0 160 V186 H313.0 V234 H329.0" stroke="#8e1c1c" stroke-width="7"/><path d="M377.0 160 V186 H313.0 V234 H329.0" stroke="#d32f2f" stroke-width="5"/>
+    <path d="M329.0 258 H297.0 V92 H607.0 V514 Q607.0 522 615.0 522 H619.0" stroke="#8e1c1c" stroke-width="7"/><path d="M329.0 258 H297.0 V92 H607.0 V514 Q607.0 522 615.0 522 H619.0" stroke="#d32f2f" stroke-width="5"/>
+    <path d="M329.0 282 H281.0 V76 H631.0 V514 Q631.0 522 639.0 522 H643.0" stroke="#8e1c1c" stroke-width="7"/><path d="M329.0 282 H281.0 V76 H631.0 V514 Q631.0 522 639.0 522 H643.0" stroke="#d32f2f" stroke-width="5"/>
+    <path d="M679.0 408 V514 Q679.0 522 687.0 522 H691.0" stroke="#8e1c1c" stroke-width="7"/><path d="M679.0 408 V514 Q679.0 522 687.0 522 H691.0" stroke="#d32f2f" stroke-width="5"/>
+    <path d="M511.0 135.0 H571.0 V498" stroke="#000" stroke-width="7"/><path d="M511.0 135.0 H571.0 V498" stroke="#3a3a3a" stroke-width="5"/>
+    <path d="M787.0 408 V498" stroke="#000" stroke-width="7"/><path d="M787.0 408 V498" stroke="#3a3a3a" stroke-width="5"/>
   </g>
-  <rect x="361.0" y="96" width="130" height="50" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
-  <text x="426.0" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">supply</text>
-  <text x="426.0" y="135" text-anchor="middle" font-size="11" fill="#555">e.g. 5 V</text>
-  <rect x="141.0" y="96" width="130" height="50" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
-  <text x="206.0" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">load</text>
-  <text x="206.0" y="135" text-anchor="middle" font-size="11" fill="#555">e.g. 100 Ω, ½ W</text>
-  <text x="386.0" y="162" font-size="15" font-weight="bold" fill="#c62828">+</text>
-  <text x="264.0" y="162" font-size="15" font-weight="bold" fill="#c62828">+</text>
-  <text x="455.0" y="90" font-size="15" font-weight="bold" fill="#333">−</text>
-  <text x="166.0" y="90" font-size="15" font-weight="bold" fill="#333">−</text>
-  <path d="M-7 -6 L7 0 L-7 6 Z" transform="translate(313.0 203.0) rotate(90)" fill="#ffffff" stroke="#8e1c1c" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M-7 -6 L7 0 L-7 6 Z" transform="translate(297.0 222.0) rotate(-90)" fill="#ffffff" stroke="#8e1c1c" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="361.0" y="110" width="150" height="50" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
+  <text x="436.0" y="132" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">supply</text>
+  <text x="436.0" y="149" text-anchor="middle" font-size="11" fill="#555">e.g. 5 V</text>
+  <rect x="663.0" y="358" width="140.0" height="50" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
+  <text x="733.0" y="380" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">load</text>
+  <text x="733.0" y="397" text-anchor="middle" font-size="11" fill="#555">e.g. 100 Ω, ½ W</text>
+  <text x="386.0" y="176" font-size="15" font-weight="bold" fill="#c62828">+</text>
+  <text x="686.0" y="424" font-size="15" font-weight="bold" fill="#c62828">+</text>
+  <text x="515.0" y="129.0" font-size="15" font-weight="bold" fill="#333">−</text>
+  <text x="794.0" y="424" font-size="15" font-weight="bold" fill="#333">−</text>
+  <path d="M-7 -6 L7 0 L-7 6 Z" transform="translate(313.0 210.0) rotate(90)" fill="#ffffff" stroke="#8e1c1c" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M-7 -6 L7 0 L-7 6 Z" transform="translate(297.0 175.0) rotate(-90)" fill="#ffffff" stroke="#8e1c1c" stroke-width="1.5" stroke-linejoin="round"/>
   <use href="#dupont" x="225.0" y="330"/>
   <use href="#dupont" x="225.0" y="354"/>
   <use href="#dupont" x="225.0" y="402"/>
@@ -169,16 +180,19 @@
   <use href="#dupont" x="329.0" y="402"/>
   <circle cx="259.0" cy="498" r="4.5" fill="#1b1b1b"/>
   <circle cx="307.0" cy="498" r="4.5" fill="#1b1b1b"/>
-  <circle cx="619.0" cy="498" r="4.5" fill="#1b1b1b"/>
-  <circle cx="643.0" cy="498" r="4.5" fill="#1b1b1b"/>
+  <circle cx="571.0" cy="498" r="4.5" fill="#1b1b1b"/>
+  <circle cx="787.0" cy="498" r="4.5" fill="#1b1b1b"/>
+  <circle cx="619.0" cy="522" r="4.5" fill="#1b1b1b"/>
+  <circle cx="643.0" cy="522" r="4.5" fill="#1b1b1b"/>
+  <circle cx="691.0" cy="522" r="4.5" fill="#1b1b1b"/>
   <text x="554.7" y="434.5" text-anchor="end" font-size="12" fill="#555">INA226 board, from its front</text>
-  <g font-size="12" fill="#333" transform="translate(-5 0)">
-    <text x="20" y="584">Vlogic on 3, as sold. SDA, SCL and 3V to VCC straight. Each board has one GND pin, so the grounds meet</text>
-    <text x="20" y="604">on a breadboard's - rail: the breakout's GND, the module's GND, and the supply's and load's -.</text>
-    <text x="20" y="624">IN+ from the supply's +, IN- to the load's +, and VBS to the load's + too (a pin takes one plug). ALE</text>
-    <text x="20" y="644">free. Up to 36 V, about 0.82 A.</text>
-    <text x="20" y="664">VBS is the chip's VBUS, the bus voltage it measures (at the load's +: the voltage the load gets); ALE</text>
-    <text x="20" y="684">its ALERT, a multi-functional alert, an open-drain output (TI's INA226 datasheet).</text>
+  <g font-size="12" fill="#333" transform="translate(-4 0)">
+    <text x="20" y="584">Vlogic on 3, as sold. SDA, SCL and 3V to VCC straight. Each board has one GND pin, so the grounds meet on a breadboard's -</text>
+    <text x="20" y="604">rail: the breakout's GND, the module's GND, and the supply's and load's -.</text>
+    <text x="20" y="624">IN+ from the supply's +. The rail's + row is the load's supply: IN- into it, VBS into it too (a pin takes one plug), the</text>
+    <text x="20" y="644">load's + from it. ALE free. Up to 36 V, about 0.82 A.</text>
+    <text x="20" y="664">VBS is the chip's VBUS, the bus voltage it measures (at the + row: the voltage the load gets); ALE its ALERT, a multi-</text>
+    <text x="20" y="684">functional alert, an open-drain output (TI's INA226 datasheet).</text>
   </g>
   </g><!-- fit -->
 </svg>
