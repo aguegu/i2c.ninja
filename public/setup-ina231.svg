@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 645" width="1113" height="645" font-family="Helvetica, Arial, sans-serif">
   <style>@media (prefers-color-scheme: dark) { .bg { fill-opacity: 0.85 } }</style>
-  <title>An MCP2221A breakout wired to an INA231 module, its shunt in series between a supply and a load: SDA, SCL, GND to Gnd and 3V to Vdd; supply plus to IN+, IN minus to the load plus, Bus to IN minus; the module's other Gnd and the supply and load minus each into a breadboard's minus rail</title>
+  <title>An MCP2221A breakout wired to an INA231 module, its shunt in series between a supply and a load: SDA, SCL, GND to Gnd and 3V to Vdd; supply plus to IN+, IN minus into a breadboard's plus rail and the load plus from it, Bus to IN minus; the module's other Gnd and the supply and load minus each into the breadboard's minus rail</title>
   <defs>
     <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#e9ecef"/>
@@ -84,7 +84,7 @@
   <text x="698" y="262" text-anchor="middle" font-size="9" fill="#fff">INA231</text>
   <text x="707" y="352" text-anchor="middle" font-size="12" fill="#555">INA231 module (shunt R100: 0.1 Ω)</text>
 
-  <!-- a breadboard's power rail: its - row one strip -->
+  <!-- a breadboard's power rail: each row one strip, - the grounds, + the load's supply -->
   <rect x="545" y="462" width="530" height="64" rx="3" fill="#f6f6f2" stroke="#c9c9c0" stroke-width="1.5"/>
   <line x1="553" y1="469" x2="1067" y2="469" stroke="#1e66d0" stroke-width="2"/>
   <line x1="553" y1="519" x2="1067" y2="519" stroke="#d32f2f" stroke-width="2"/>
@@ -130,7 +130,7 @@
   </g>
   <text x="539" y="487" text-anchor="end" font-size="15" font-weight="bold" fill="#1e66d0">−</text>
   <text x="539" y="511" text-anchor="end" font-size="15" font-weight="bold" fill="#c62828">+</text>
-  <text x="1075" y="542" text-anchor="end" font-size="12" fill="#555">a breadboard's power rail: its − row is one strip</text>
+  <text x="1075" y="542" text-anchor="end" font-size="12" fill="#555">a breadboard's power rail: each row one strip</text>
 
   <!-- the circuit measured: a supply, the shunt, a load -->
   <rect x="890" y="96" width="150" height="70" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
@@ -141,13 +141,14 @@
   <rect x="890" y="326" width="150" height="70" rx="6" fill="#f4f4f4" stroke="#777" stroke-width="2"/>
   <text x="965" y="356" text-anchor="middle" font-size="13" fill="#333" font-weight="bold">load</text>
   <text x="965" y="376" text-anchor="middle" font-size="11" fill="#555">what draws the current</text>
-  <text x="914" y="416" font-size="15" fill="#c62828" font-weight="bold">+</text>
+  <text x="916" y="416" font-size="15" fill="#c62828" font-weight="bold">+</text>
   <text x="1034" y="416" font-size="15" fill="#333" font-weight="bold">−</text>
   <g stroke-linecap="round" stroke-linejoin="round" fill="none">
     <!-- supply + to IN+ -->
     <path d="M905 96 V 70 H 840 V 186 H 784" stroke="#8e1c1c" stroke-width="6"/><path d="M905 96 V 70 H 840 V 186 H 784" stroke="#d32f2f" stroke-width="4"/>
-    <!-- IN- to load + -->
-    <path d="M784 300 H 840 V 430 H 905 V 396" stroke="#8e1c1c" stroke-width="6"/><path d="M784 300 H 840 V 430 H 905 V 396" stroke="#d32f2f" stroke-width="4"/>
+    <!-- the rail's + row is the load's supply: IN- into it, the load's + from it (each down between two - holes) -->
+    <path d="M784 300 H 836 V 498 Q 836 506 844 506 H 848" stroke="#8e1c1c" stroke-width="6"/><path d="M784 300 H 836 V 498 Q 836 506 844 506 H 848" stroke="#d32f2f" stroke-width="4"/>
+    <path d="M908 396 V 498 Q 908 506 916 506 H 920" stroke="#8e1c1c" stroke-width="6"/><path d="M908 396 V 498 Q 908 506 916 506 H 920" stroke="#d32f2f" stroke-width="4"/>
     <!-- the grounds, each into a hole of the rail's - row: the module's other Gnd, the load's -, the supply's - -->
     <path d="M593 294 H 560 V 482" stroke="#000" stroke-width="6"/><path d="M593 294 H 560 V 482" stroke="#3a3a3a" stroke-width="4"/>
     <path d="M1016 396 V 482" stroke="#000" stroke-width="6"/><path d="M1016 396 V 482" stroke="#3a3a3a" stroke-width="4"/>
@@ -157,7 +158,7 @@
   </g>
   <circle cx="820" cy="300" r="4" fill="#4a1f6b"/>
 
-  <g fill="#1b1b1b"><circle cx="560" cy="482" r="5"/><circle cx="1016" cy="482" r="5"/><circle cx="1064" cy="482" r="5"/></g>
+  <g fill="#1b1b1b"><circle cx="560" cy="482" r="5"/><circle cx="1016" cy="482" r="5"/><circle cx="1064" cy="482" r="5"/><circle cx="848" cy="506" r="5"/><circle cx="920" cy="506" r="5"/></g>
 
   <!-- the I2C wires, dupont ends on both pins -->
   <g stroke-linecap="round" fill="none">
@@ -173,7 +174,7 @@
   <!-- notes -->
   <g font-size="12" fill="#333" transform="translate(150 0)">
     <text x="20" y="572">Vlogic on 3, as sold. Four wires as usual: SDA, SCL, GND to Gnd, 3V to Vdd (3.3 V).</text>
-    <text x="20" y="592">The current to measure runs through the shunt: supply + to IN+, IN− to the load’s +. Bus to IN− reads the load’s voltage.</text>
+    <text x="20" y="592">The current to measure runs through the shunt: supply + to IN+, IN− into the rail’s + row, the load’s + from it. Bus to IN− reads the load’s voltage.</text>
     <text x="20" y="612">Its other Gnd, the supply’s − and the load’s − meet on a breadboard’s − rail (wires can’t join in the air): Gnd gives that</text>
     <text x="20" y="632">voltage its reference. ALE (alert) stays free; A0, A1 open: address 0x40.</text>
   </g>
