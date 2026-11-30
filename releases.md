@@ -1,5 +1,20 @@
 # Releases
 
+## 2.5.1
+
+- **The INA226's wiring drawing redrawn for the MCP2221A** (the user: "the
+  ina226 wiring guide needs some fixing"): it was the CH341T's converted,
+  its GND bent into the old path, crossing 3V at the module's pins and
+  hiding VCC's name, the ground return joining beside the bridge's pins,
+  the CH341T's empty width kept. Now SDA, SCL and 3V to VCC straight, GND
+  up a column between the boards hopping 3V's wire, the return joining at
+  its foot, the drawing as wide as what's in it; and a note on VBS (the
+  chip's VBUS, the bus voltage it measures) and ALE (its ALERT, an
+  open-drain alert output, left free). Its generator is ch32v00x's
+  `mcp2221-ina226.py`.
+- The CH347F EVT's cheatsheet notes its GPIO interrupts (WCH's DLL; not
+  used yet).
+
 ## 2.5.0
 
 - **Microchip's MCP2221A as a bridge**, over WebHID (atiic #1.9.0; the
