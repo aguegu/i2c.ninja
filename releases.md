@@ -1,5 +1,14 @@
 # Releases
 
+## 2.5.6
+
+- **Blog: "Deaf for as long as the test ran"** (the user: "write a blog
+  post about the first Zephyr PR for i2c.ninja"), a note for 2026-12-04:
+  Weihong's first pull request to Zephyr, merged that day. A Bluetooth
+  dongle deaf after a Direct Test Mode test for exactly as long as the test
+  ran, the stopped counter behind it, the twelve-line fix and its review.
+  Its comic banner and link preview.
+
 ## 2.5.5
 
 - **The INA226's VBS tied to IN− by a short jumper wire** (the user:
