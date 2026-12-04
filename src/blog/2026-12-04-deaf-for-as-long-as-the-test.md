@@ -4,11 +4,11 @@ Today, December 4, Weihong's first pull request to [Zephyr](https://zephyrprojec
 
 Zephyr is an open-source real-time operating system, hosted by the Linux Foundation. Its Bluetooth controller, the part that runs the radio, is open too, and it runs on many chips. On our bench it runs on small nRF52840 USB dongles, built from Zephyr's `hci_usb` sample: plugged into Linux, each one is a Bluetooth adapter, and a well-known reference to test other radios against.
 
-One of the ways to test a radio is **Direct Test Mode** (DTM), part of the Bluetooth standard: the radio sends test packets on one channel, or listens and counts them, for as long as you like. It's how a factory checks a radio, and how we measure ours.
+One of the ways to test a radio is **Direct Test Mode** (DTM), part of the Bluetooth standard: the radio sends test packets on one channel, or listens and counts them, for as long as you like. It's how a factory checks a radio.
 
 ## Deaf for exactly as long
 
-After a DTM test, a dongle was handed back to Linux for the next test, and its first scan heard nothing. No error, every command answered with Success; just silence, and then, suddenly, everything.
+After a DTM test, a dongle went back to being an ordinary Bluetooth adapter, and its first scan heard nothing. No error, every command answered with Success; just silence, and then, suddenly, everything.
 
 The silence had a length, and the length was the clue. After a 10-second test, the first advertisement arrived **10.06 seconds** after the scan started, where it normally takes 0.15. After 2 seconds of DTM, 2.10; after 5 seconds, 5.06. The dongle was deaf for exactly as long as the test had run, and several tests in a row added up. A reset didn't clear it; waiting didn't either. Only the first scan after a test was hit; the ones after it were normal.
 
