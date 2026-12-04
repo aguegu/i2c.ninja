@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A comic in three panels. 10 s of silence: a blue nRF52840 USB dongle hears nothing, ..., while a stopwatch reads 10.06 s; the robot: As long as the test! A stale now: two displays, the counter at 10.0 s and its now at 0.0 s, not equal; the maker: Sync it!; under the robot, +12 −5 in ticker.c. Merged!: a purple Merged badge in confetti; the maker: First one!; the robot: LGTM!">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#1e1b18" fill-opacity="0.12"/></pattern>
+<pattern id="hot" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#f59e0b" fill-opacity="0.35"/></pattern></defs>
+<rect width="1200" height="420" fill="#fffdf7"/>
+<rect x="14" y="14" width="400" height="392" fill="#fef9c3"/>
+<rect x="14" y="14" width="400" height="392" fill="url(#dots)"/>
+<rect x="426" y="14" width="370" height="392" fill="#e0f2fe"/>
+<rect x="426" y="14" width="370" height="392" fill="url(#dots)"/>
+<rect x="808" y="14" width="378" height="392" fill="#dcfce7"/>
+<rect x="808" y="14" width="378" height="392" fill="url(#hot)"/>
+<rect x="28" y="28" width="217" height="32" fill="#fde68a" stroke="#1e1b18" stroke-width="3"/>
+<text x="136.5" y="51" font-size="17" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">10 S OF SILENCE</text>
+<rect x="44.0" y="250.0" width="30.0" height="26.0" fill="#cbd5e1" stroke="#1e1b18" stroke-width="3"/>
+<rect x="70" y="240" width="110.0" height="46.0" rx="8.0" fill="#1d4ed8" stroke="#1e1b18" stroke-width="3"/>
+<rect x="110.0" y="252.0" width="22.0" height="22.0" fill="#334155" stroke="#1e1b18" stroke-width="2"/>
+<path d="M152.0 250.0 v26.0 M162.0 250.0 v26.0" stroke="#e2b33a" stroke-width="3.0"/>
+<text x="125" y="312" font-size="12" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">nRF52840</text>
+<path d="M54 150 H146 Q164 150 164 168 V173 Q164 191 146 191 H120 L110 238 L104 191 H54 Q36 191 36 173 V168 Q36 150 54 150 Z" fill="#fff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="100.0" y="176" font-size="18" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">...</text>
+<rect x="292" y="158" width="16" height="12" fill="#a8a29e" stroke="#1e1b18" stroke-width="2.5"/>
+<circle cx="300" cy="220" r="46" fill="#fff" stroke="#1e1b18" stroke-width="3.5"/>
+<path d="M300 220 L300 184 M300 220 L332 226" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+<text x="300" y="290" font-size="16" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">10.06 s</text>
+<rect x="20" y="352" width="388" height="8" fill="#a8a29e" stroke="#1e1b18" stroke-width="2.5"/>
+<g transform="translate(320 334) scale(0.5)"><line x1="0" y1="-30" x2="0" y2="-8" stroke="#1e1b18" stroke-width="3.5"/><circle cx="0" cy="-34" r="7" fill="#fbbf24" stroke="#1e1b18" stroke-width="3"/>
+<rect x="-40" y="-8" width="80" height="64" rx="22" fill="#e07a4f" stroke="#1e1b18" stroke-width="3.5"/>
+<rect x="-28" y="6" width="56" height="30" rx="12" fill="#fff7ed" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-12" cy="21" r="5" fill="#1e1b18"/><circle cx="12" cy="21" r="5" fill="#1e1b18"/>
+<path d="M-8 44 Q0 50 8 44" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M214 70 H368 Q386 70 386 88 V112 Q386 130 368 130 H310 L300 168 L294 130 H214 Q196 130 196 112 V88 Q196 70 214 70 Z" fill="#fff7ed" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="291.0" y="96" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">AS LONG AS</text>
+<text x="291.0" y="115" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">THE TEST!</text>
+<rect x="440" y="28" width="192" height="32" fill="#fde68a" stroke="#1e1b18" stroke-width="3"/>
+<text x="535.9" y="51" font-size="17" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">A STALE "NOW"</text>
+<text x="520" y="100" font-size="12" text-anchor="middle" fill="#475569" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">the counter</text>
+<rect x="450" y="110" width="140" height="52" rx="6" fill="#0f766e" stroke="#1e1b18" stroke-width="3"/>
+<text x="520" y="146" font-size="24" text-anchor="middle" fill="#f8fafc" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">10.0 s</text>
+<text x="520" y="200" font-size="12" text-anchor="middle" fill="#475569" font-weight="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">its "now"</text>
+<rect x="450" y="210" width="140" height="52" rx="6" fill="#b91c1c" stroke="#1e1b18" stroke-width="3"/>
+<text x="520" y="246" font-size="24" text-anchor="middle" fill="#f8fafc" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">0.0 s</text>
+<text x="624" y="200" font-size="34" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">≠</text>
+<g transform="translate(740 260) scale(0.52)"><path d="M-46 170 Q-44 70 0 66 Q44 70 46 170 Z" fill="#059669" stroke="#1e1b18" stroke-width="3.5"/>
+<circle cx="0" cy="20" r="38" fill="#f6d2b0" stroke="#1e1b18" stroke-width="3.5"/>
+<path d="M-38 14 Q-36 -24 0 -22 Q38 -24 38 10 Q20 -4 0 -2 Q-18 -6 -38 14 Z" fill="#1e1b18"/>
+<circle cx="-14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><circle cx="14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><path d="M-4 22h8" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-14" cy="23" r="2.6" fill="#1e1b18"/><circle cx="14" cy="23" r="2.6" fill="#1e1b18"/>
+</g>
+<path d="M694 140 H770 Q788 140 788 158 V163 Q788 181 770 181 H746 L736 236 L730 181 H694 Q676 181 676 163 V158 Q676 140 694 140 Z" fill="#fff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="732.0" y="166" font-size="14" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">SYNC IT!</text>
+<g transform="translate(560 338) scale(0.42)"><line x1="0" y1="-30" x2="0" y2="-8" stroke="#1e1b18" stroke-width="3.5"/><circle cx="0" cy="-34" r="7" fill="#fbbf24" stroke="#1e1b18" stroke-width="3"/>
+<rect x="-40" y="-8" width="80" height="64" rx="22" fill="#e07a4f" stroke="#1e1b18" stroke-width="3.5"/>
+<rect x="-28" y="6" width="56" height="30" rx="12" fill="#fff7ed" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-12" cy="21" r="5" fill="#1e1b18"/><circle cx="12" cy="21" r="5" fill="#1e1b18"/>
+<path d="M-8 44 Q0 50 8 44" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="560" y="392" font-size="13" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">+12 −5 in ticker.c</text>
+<rect x="822" y="28" width="116" height="32" fill="#fde68a" stroke="#1e1b18" stroke-width="3"/>
+<text x="880.1" y="51" font-size="17" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">MERGED!</text>
+<rect x="910.9" y="151.6" width="8" height="4" fill="#f43f5e" transform="rotate(94 910.9 151.6)"/>
+<rect x="1141.4" y="141.1" width="8" height="4" fill="#f59e0b" transform="rotate(148 1141.4 141.1)"/>
+<rect x="852.3" y="72.0" width="8" height="4" fill="#22c55e" transform="rotate(120 852.3 72.0)"/>
+<rect x="918.2" y="105.1" width="8" height="4" fill="#3b82f6" transform="rotate(120 918.2 105.1)"/>
+<rect x="1013.9" y="152.4" width="8" height="4" fill="#a855f7" transform="rotate(101 1013.9 152.4)"/>
+<rect x="1047.3" y="92.6" width="8" height="4" fill="#f43f5e" transform="rotate(162 1047.3 92.6)"/>
+<rect x="881.6" y="208.9" width="8" height="4" fill="#f59e0b" transform="rotate(99 881.6 208.9)"/>
+<rect x="1082.0" y="170.7" width="8" height="4" fill="#22c55e" transform="rotate(16 1082.0 170.7)"/>
+<rect x="884.2" y="213.6" width="8" height="4" fill="#3b82f6" transform="rotate(10 884.2 213.6)"/>
+<rect x="932.4" y="74.7" width="8" height="4" fill="#a855f7" transform="rotate(68 932.4 74.7)"/>
+<rect x="990.7" y="177.8" width="8" height="4" fill="#f43f5e" transform="rotate(99 990.7 177.8)"/>
+<rect x="1072.8" y="208.2" width="8" height="4" fill="#f59e0b" transform="rotate(101 1072.8 208.2)"/>
+<rect x="1077.6" y="156.5" width="8" height="4" fill="#22c55e" transform="rotate(34 1077.6 156.5)"/>
+<rect x="1128.8" y="84.6" width="8" height="4" fill="#3b82f6" transform="rotate(34 1128.8 84.6)"/>
+<rect x="998.3" y="108.7" width="8" height="4" fill="#a855f7" transform="rotate(172 998.3 108.7)"/>
+<rect x="978.3" y="164.0" width="8" height="4" fill="#f43f5e" transform="rotate(77 978.3 164.0)"/>
+<rect x="973.2" y="195.0" width="8" height="4" fill="#f59e0b" transform="rotate(146 973.2 195.0)"/>
+<rect x="949.3" y="157.8" width="8" height="4" fill="#22c55e" transform="rotate(149 949.3 157.8)"/>
+<rect x="909.0" y="120.5" width="8" height="4" fill="#3b82f6" transform="rotate(7 909.0 120.5)"/>
+<rect x="1121.2" y="218.6" width="8" height="4" fill="#a855f7" transform="rotate(171 1121.2 218.6)"/>
+<rect x="1066.5" y="174.8" width="8" height="4" fill="#f43f5e" transform="rotate(83 1066.5 174.8)"/>
+<rect x="1158.0" y="205.7" width="8" height="4" fill="#f59e0b" transform="rotate(145 1158.0 205.7)"/>
+<rect x="865.4" y="168.3" width="8" height="4" fill="#22c55e" transform="rotate(162 865.4 168.3)"/>
+<rect x="1112.7" y="156.0" width="8" height="4" fill="#3b82f6" transform="rotate(72 1112.7 156.0)"/>
+<rect x="872.3" y="142.3" width="8" height="4" fill="#a855f7" transform="rotate(163 872.3 142.3)"/>
+<rect x="1166.5" y="83.3" width="8" height="4" fill="#f43f5e" transform="rotate(17 1166.5 83.3)"/>
+<rect x="924" y="136" width="150" height="44" rx="22" fill="#8250df" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="950" cy="150" r="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="950" cy="168" r="4" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="964" cy="158" r="4" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M950 154 v10 M950 154 q0 4 10 4" fill="none" stroke="#fff" stroke-width="2.5"/>
+<text x="1016" y="165" font-size="17" text-anchor="middle" fill="#fff" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">Merged</text>
+<g transform="translate(890 250) scale(0.56)"><path d="M-46 170 Q-44 70 0 66 Q44 70 46 170 Z" fill="#059669" stroke="#1e1b18" stroke-width="3.5"/>
+<circle cx="0" cy="20" r="38" fill="#f6d2b0" stroke="#1e1b18" stroke-width="3.5"/>
+<path d="M-38 14 Q-36 -24 0 -22 Q38 -24 38 10 Q20 -4 0 -2 Q-18 -6 -38 14 Z" fill="#1e1b18"/>
+<circle cx="-14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><circle cx="14" cy="22" r="10" fill="#fff" fill-opacity="0.4" stroke="#1e1b18" stroke-width="3"/><path d="M-4 22h8" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-14" cy="23" r="2.6" fill="#1e1b18"/><circle cx="14" cy="23" r="2.6" fill="#1e1b18"/>
+</g>
+<path d="M848 196 H916 Q934 196 934 214 V219 Q934 237 916 237 H896 L886 236 L880 237 H848 Q830 237 830 219 V214 Q830 196 848 196 Z" fill="#fff" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="882.0" y="222" font-size="13" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">FIRST ONE!</text>
+<g transform="translate(1110 252) scale(0.56)"><line x1="0" y1="-30" x2="0" y2="-8" stroke="#1e1b18" stroke-width="3.5"/><circle cx="0" cy="-34" r="7" fill="#fbbf24" stroke="#1e1b18" stroke-width="3"/>
+<rect x="-40" y="-8" width="80" height="64" rx="22" fill="#e07a4f" stroke="#1e1b18" stroke-width="3.5"/>
+<rect x="-28" y="6" width="56" height="30" rx="12" fill="#fff7ed" stroke="#1e1b18" stroke-width="3"/>
+<circle cx="-12" cy="21" r="5" fill="#1e1b18"/><circle cx="12" cy="21" r="5" fill="#1e1b18"/>
+<path d="M-8 44 Q0 50 8 44" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M1078 196 H1142 Q1160 196 1160 214 V219 Q1160 237 1142 237 H1116 L1106 228 L1100 237 H1078 Q1060 237 1060 219 V214 Q1060 196 1078 196 Z" fill="#fff7ed" stroke="#1e1b18" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="1110.0" y="222" font-size="15" text-anchor="middle" fill="#1e1b18" font-weight="800" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" letter-spacing="0.5">LGTM!</text>
+<rect x="14" y="14" width="400" height="392" fill="none" stroke="#1e1b18" stroke-width="5"/>
+<rect x="426" y="14" width="370" height="392" fill="none" stroke="#1e1b18" stroke-width="5"/>
+<rect x="808" y="14" width="378" height="392" fill="none" stroke="#1e1b18" stroke-width="5"/>
+</svg>

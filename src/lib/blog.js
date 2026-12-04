@@ -4,6 +4,15 @@
 // (2026-11-06-..., version null). banner: a comic strip at its top (public/blog). Quotes are Weihong's words (Weihong makes the site).
 export const POSTS = [
   {
+    slug: 'deaf-for-as-long-as-the-test',
+    title: 'Deaf for as long as the test ran',
+    date: '2026-12-04',
+    version: null, // a note, not a release's story: named by its date
+    banner: { src: '/blog/deaf-test-comic.svg', alt: 'A comic in three panels: 10 s of silence, a blue nRF52840 USB dongle hears nothing, "...", while a stopwatch reads 10.06 s, and the robot says "As long as the test!"; a stale now, two displays, the counter at 10.0 s and its "now" at 0.0 s, not equal, the maker: "Sync it!", under the robot "+12 −5 in ticker.c"; merged, a purple Merged badge in confetti, the maker: "First one!", the robot: "LGTM!"' },
+    summary: 'Weihong\'s first Zephyr pull request, merged: a Bluetooth dongle deaf for exactly as long as a radio test ran, a clock that had stopped, and twelve lines.',
+    markdown: () => import('../blog/2026-12-04-deaf-for-as-long-as-the-test.md?raw'),
+  },
+  {
     slug: 'a-bridge-anyone-can-buy',
     title: 'A bridge anyone can buy',
     date: '2026-11-28',
