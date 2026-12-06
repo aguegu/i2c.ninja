@@ -1,5 +1,24 @@
 # Releases
 
+## 2.5.7
+
+- **A new page: the INA219** (`/ina219`; the user: "add the INA219 to
+  i2c.ninja"), TI's current and power monitor on the blue "INA219 DC
+  Current Sensor" module: bus voltage, current, power and the energy meter,
+  on atiic 1.9.1's new driver. Its figures from its datasheet (SBOS448G):
+  the shunt ±320 mV in 10 µV steps, the bus read at Vin− in 4 mV steps up to
+  26 V, its own calibration (0.04096), power in 20 current steps; about
+  3.2 A with its R100. It has no ID: the page knows it by bits the datasheet
+  fixes, and says so when the chip's math overflows. Tried on r8845's
+  CH347F EVT (the user: "it works").
+- **Its wiring drawing**, traced from the module's photo at its pin pitch,
+  kept simple (the user: "we would just use the 2.54 pins for wiring. in+
+  to supply and in- to load"): on the header's pins the supply's + to Vin+,
+  Vin− to the load's +; the grounds on a breadboard's − rail.
+- The INA226 and INA231 pages and the INA219's are one page fed a chip's
+  figures; the LM75 page no longer takes an INA219 for an LM75 (atiic's
+  LM75 check accepts one).
+
 ## 2.5.6
 
 - **Blog: "Deaf for as long as the test ran"** (the user: "write a blog
