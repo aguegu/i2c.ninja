@@ -18,6 +18,7 @@ const router = createRouter({
     { path: '/mpu6050', alias: aliasesOf('/mpu6050'), component: () => import('./views/Mpu6050View.vue') },
     { path: '/ina231', component: () => import('./views/Ina231View.vue') },
     { path: '/ina226', component: () => import('./views/Ina226View.vue') },
+    { path: '/ina219', component: () => import('./views/Ina219View.vue') },
     { path: '/sht20', component: () => import('./views/Sht20View.vue') },
     { path: '/aht21', alias: aliasesOf('/aht21'), component: () => import('./views/Aht21View.vue') },
     { path: '/spl06', alias: aliasesOf('/spl06'), component: () => import('./views/Spl06View.vue') },

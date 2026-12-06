@@ -303,6 +303,15 @@ export const DEVICES = [
     measures: 'Voltage, current and power through a shunt resistor, and the energy used: a USB meter of your own.',
     bus: 'I2C 0x40-0x4F',
   },
+  {
+    to: '/ina219',
+    name: 'INA219',
+    maker: 'Texas Instruments',
+    kind: 'Power monitor',
+    group: 'Electricity',
+    measures: 'Voltage, current and power through a shunt resistor, and the energy used: a USB meter of your own.',
+    bus: 'I2C 0x40-0x4F',
+  },
 ];
 
 // the devices of each group, in DEVICE_GROUPS' order, the empty ones left out

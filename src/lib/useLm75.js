@@ -1,16 +1,16 @@
 // An LM75 on a bridge, for a page: found at 0x48-0x4F (no ID register:
 // atiic's range check, the CHT8305C and INA231 asked first there as they
-// carry IDs), its power-up state written back (it has no reset command), read
+// carry IDs, and the INA219, which passes the LM75's check), its power-up state written back (it has no reset command), read
 // every CONVERSION_MS (it converts on its own, a read gives the last), its
 // watchdog limits read once; the last windowMs kept. bits: 9 (an LM75) or 11
 // (NXP's LM75A): nothing on the bus tells them apart, so the page asks.
 import { ref, onBeforeUnmount } from 'vue';
-import { Lm75, Cht8305, Ina231 } from 'atiic';
+import { Lm75, Cht8305, Ina231, Ina219 } from 'atiic';
 import { hasWebUsb, detectPlatform, openDongle, explain, hex } from './dongle.js';
 import { makeSeries } from './series.js';
 
 const SCL_HZ = 100000;
-const OTHERS = [Cht8305, Ina231]; // chips with an ID at these addresses: not taken for an LM75
+const OTHERS = [Cht8305, Ina231, Ina219]; // chips at these addresses not to take for an LM75: two with an ID, the INA219 by atiic's check (an INA219 passes the LM75's range check)
 // failed readings in a row before the page gives up: one now and then is
 // skipped (an LM75 run at 5 V from a 3.3 V bridge misses some: its inputs
 // want 0.7 x V_S high), as the humidity pages do. A module with A0-A2 left

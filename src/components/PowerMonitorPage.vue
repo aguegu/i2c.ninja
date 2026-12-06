@@ -1,8 +1,8 @@
 <script setup>
-// A current and power monitor's page, the INA226's or the INA231's (alike
-// from the master's side): the voltage, current and power through its shunt,
-// an energy meter, and how the chip measures; each board's own title and
-// wiring (prop title, slot board), the chip that answers told by its ID
+// A current and power monitor's page (a family of lib/powerMonitors.js: the
+// INA226 / INA231, the INA219): the voltage, current and power through its
+// shunt, an energy meter, and how the chip measures; each board's own title
+// and wiring (prop title, slot board), the chip that answers named by it
 import LiveSettings from './LiveSettings.vue';
 import CollapsibleCard from './CollapsibleCard.vue';
 import ConnectButton from './ConnectButton.vue';
@@ -10,11 +10,14 @@ import StopButton from './StopButton.vue';
 import { reactive, computed } from 'vue';
 import LiveChart from './LiveChart.vue';
 import { canConnect, hex } from '../lib/dongle.js';
-import { useIna231 } from '../lib/useIna231.js';
+import { usePowerMonitor } from '../lib/usePowerMonitor.js';
+import { INA231_FAMILY } from '../lib/powerMonitors.js';
 
 const props = defineProps({
   title: { type: String, required: true }, // the board's chip, as sold
+  family: { type: Object, default: () => INA231_FAMILY }, // lib/powerMonitors.js
 });
+const chip = props.family;
 
 const WINDOW_MS = 10000;
 // the charts' least spans (fit: the range follows the data): a change smaller
@@ -27,30 +30,26 @@ const CURRENT = [{ label: 'current', color: '--series-1' }];
 const POWER = [{ label: 'power', color: '--series-2' }];
 const BUS = [{ label: 'bus', color: '--series-3' }];
 
-// the limits (the INA226's SBOS547C, 5.1 and 5.5; the INA231's SBOS644D, 6.3
-// and 6.5): the shunt voltage +/-81.92 mV at 2.5 uV a count; IN+, IN- and the
-// bus 0-36 V on an INA226 (40 V its absolute maximum), 0-28 V on an INA231
-// (30 V); the ADC's scale goes to 40.96 V either way
-const SHUNT_FULL_SCALE_V = 0.08192;
-const SHUNT_V_PER_COUNT = 2.5e-6;
-const LIMITS = { INA226: { v: 36, breaks: 40 }, INA231: { v: 28, breaks: 30 } };
 const REGISTER_MAX = 32767; // the Current register, signed 16 bits
-const POWER_STEPS_PER_CURRENT_STEP = 25;
+// the shunt's full scale as text: 81.92 mV, 320 mV
+const shuntScale = `±${+(chip.shuntFullScaleV * 1000).toFixed(2)} mV`;
+const microvolts = `${chip.shuntVPerCount * 1e6} µV`;
+const busStep = `${+(chip.busVPerCount * 1000).toFixed(2)} mV`;
 
-const ina = reactive(useIna231({ windowMs: WINDOW_MS }));
+const ina = reactive(usePowerMonitor(chip, { windowMs: WINDOW_MS }));
 // the part found (the page's own until connected)
 const name = computed(() => ina.part ?? props.title);
-const limit = computed(() => LIMITS[name.value]);
+const limit = computed(() => chip.limits[name.value] ?? Object.values(chip.limits)[0]);
 // the current it can measure with the shunt chosen: the shunt's voltage or
 // the Current register's span, whichever is smaller
 const range = computed(() => {
   const r = Number(ina.shunt);
   const lsb = ina.currentLsb ?? 0.0001; // the driver's default until connected
-  const byShunt = SHUNT_FULL_SCALE_V / r, byRegister = REGISTER_MAX * lsb;
+  const byShunt = chip.shuntFullScaleV / r, byRegister = REGISTER_MAX * lsb;
   const max = Math.min(byShunt, byRegister);
   return {
     max, limitedBy: byShunt <= byRegister ? 'shunt' : 'register', byShunt, byRegister,
-    step: lsb, shuntStep: SHUNT_V_PER_COUNT / r, powerStep: POWER_STEPS_PER_CURRENT_STEP * lsb,
+    step: lsb, shuntStep: chip.shuntVPerCount / r, powerStep: chip.powerSteps * lsb,
     powerMax: limit.value.v * max, heat: max * max * r,
   };
 });
@@ -69,7 +68,7 @@ const select = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark
     <div class="mt-2">
       <h1 class="text-2xl font-bold">{{ title }}</h1>
       <p class="mt-1 leading-relaxed text-slate-500 dark:text-slate-400">
-        A current and power monitor: put its shunt resistor in series with a load, and it measures the voltage across the shunt and the voltage on the load's side, and works out the current and power from them. TI's INA226 and INA231 look the same to the bridge; the page tells which answered by the INA226's ID. Live over a USB-to-I²C bridge.
+        A current and power monitor: put its shunt resistor in series with a load, and it measures the voltage across the shunt and the voltage on the load's side, and works out the current and power from them. {{ chip.intro }} Live over a USB-to-I²C bridge.
       </p>
     </div>
 
@@ -89,7 +88,7 @@ const select = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark
         </select>
       </label>
       <span v-if="ina.state === 'running'" class=" font-mono text-sm tabular-nums text-slate-500 dark:text-slate-400">
-        {{ name }} at {{ hex(ina.address) }} · {{ ina.rate.toFixed(0) }} readings/s
+        {{ name }} at {{ hex(ina.address) }} · {{ ina.rate.toFixed(0) }} readings/s<template v-if="r?.overflow"> · current and power out of the chip's range</template>
       </span>
       <LiveSettings class="ml-auto" />
     </section>
@@ -136,16 +135,16 @@ const select = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark
       <h2 class="mb-2 text-lg font-semibold">What it can measure, with the {{ SHUNTS.find((x) => x.ohms === Number(ina.shunt))?.mark }} shunt</h2>
       <table class="mb-3 w-full text-sm">
         <tbody class="[&_td]:py-1 [&_td]:pr-4 [&_td:first-child]:text-slate-500 dark:[&_td:first-child]:text-slate-400">
-          <tr><td>Current</td><td class="font-mono">up to ±{{ amps(range.max) }}</td><td>limited by the {{ range.limitedBy === 'shunt' ? `shunt: ±81.92 mV / ${ina.shunt} Ω` : `Current register: ${REGISTER_MAX} steps of ${amps(range.step)}` }}{{ range.limitedBy === 'shunt' ? ` (the register would go to ±${amps(range.byRegister)})` : ` (the shunt would allow ±${amps(range.byShunt)})` }}</td></tr>
+          <tr><td>Current</td><td class="font-mono">up to ±{{ amps(range.max) }}</td><td>limited by the {{ range.limitedBy === 'shunt' ? `shunt: ${shuntScale} / ${ina.shunt} Ω` : `Current register: ${REGISTER_MAX} steps of ${amps(range.step)}` }}{{ range.limitedBy === 'shunt' ? ` (the register would go to ±${amps(range.byRegister)})` : ` (the shunt would allow ±${amps(range.byShunt)})` }}</td></tr>
           <tr><td>Current step</td><td class="font-mono">{{ amps(range.step) }}</td><td>the Current register's (the shunt voltage itself resolves {{ amps(range.shuntStep) }})</td></tr>
-          <tr><td>Voltage</td><td class="font-mono">0 to {{ limit.v }} V</td><td>on IN+, IN− and the bus pin alike, in 1.25 mV steps, on an {{ name }}: never more ({{ limit.breaks }} V breaks it), never below GND</td></tr>
-          <tr><td>Power step</td><td class="font-mono">{{ watts(range.powerStep) }}</td><td>25 current steps a count: the chip's power moves in these jumps</td></tr>
+          <tr><td>Voltage</td><td class="font-mono">0 to {{ limit.v }} V</td><td>{{ chip.voltagePins }}, in {{ busStep }} steps, on an {{ name }}: never more ({{ limit.beyond }}), never below GND</td></tr>
+          <tr><td>Power step</td><td class="font-mono">{{ watts(range.powerStep) }}</td><td>{{ chip.powerSteps }} current steps a count: the chip's power moves in these jumps</td></tr>
           <tr><td>Power, at most</td><td class="font-mono">{{ watts(range.powerMax) }}</td><td>{{ limit.v }} V at full current</td></tr>
           <tr><td>The shunt's heat</td><td class="font-mono">{{ watts(range.heat) }}</td><td>at full current (I² × R): what the resistor must take</td></tr>
         </tbody>
       </table>
       <p class="text-sm text-slate-500 dark:text-slate-400">
-        The chip itself runs from the bridge's 3.3 V (Vdd 2.7-5.5 V); what it measures has its own supply, up to {{ limit.v }} V, its − joined to GND. A bigger current wants a smaller shunt: a R010 reaches ±3.28 A here, limited then by the Current register's steps.
+        The chip itself runs from the bridge's 3.3 V (its supply {{ chip.vdd }}); what it measures has its own supply, up to {{ limit.v }} V, its − joined to GND. A bigger current wants a smaller shunt: a R010 reaches ±3.28 A here, limited then by the Current register's steps.
       </p>
     </section>
 
@@ -155,16 +154,16 @@ const select = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark
         <b>Ohm's law across the shunt.</b> The current flows through a small, precise resistor, the shunt. The chip measures the tiny voltage across it, and current is that voltage over the resistance:
         <span class="font-mono">I = V<sub>shunt</sub> / R<sub>shunt</sub></span>.
         Right now: <span class="font-mono">{{ fmt(r && r.shunt * 1000, 4) }} mV / {{ ina.shunt }} Ω = {{ fmt(r && (r.shunt / ina.shunt) * 1000, 1) }} mA</span>.
-        A small shunt wastes little power, but gives a small voltage to measure: the chip resolves 2.5 µV a count, up to ±81.9 mV.
+        A small shunt wastes little power, but gives a small voltage to measure: the chip resolves {{ microvolts }} a count, up to {{ shuntScale }}.
       </p>
       <p class="mb-2">
-        <b>The bus voltage</b> is measured on its own pin (VBUS, printed VBS on the blue INA226 board), 1.25 mV a count, up to 36 V on an INA226, 28 V on an INA231. Power is bus voltage times current:
+        <b>The bus voltage</b> {{ chip.busHow }} Power is bus voltage times current:
         <span class="font-mono">{{ fmt(r?.bus, 3) }} V × {{ fmt(r && r.current * 1000, 1) }} mA = {{ fmt(r && r.bus * r.current * 1000, 1) }} mW</span>.
       </p>
       <p class="mb-2">
-        <b>The chip does the arithmetic too,</b> once told the shunt through its Calibration register: <span class="font-mono">CAL = 0.00512 / (Current_LSB × R<sub>shunt</sub>)</span> (its datasheet's Equation 1).
+        <b>The chip does the arithmetic too,</b> once told the shunt through its Calibration register: <span class="font-mono">CAL = {{ chip.calConstant }} / (Current_LSB × R<sub>shunt</sub>)</span> (its datasheet's Equation 1).
         Here the current is counted in steps of <span class="font-mono">{{ ina.currentLsb ? (ina.currentLsb * 1000).toFixed(1) : '—' }} mA</span>,
-        so <span class="font-mono">CAL = {{ ina.calibration ?? '—' }}</span>, and each power count is 25 current steps.
+        so <span class="font-mono">CAL = {{ ina.calibration ?? '—' }}</span>, and each power count is {{ chip.powerSteps }} current steps.
         The tiles show the chip's own current and power; the lines above check them by hand.
       </p>
       <p>
