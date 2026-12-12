@@ -1,5 +1,14 @@
 # Releases
 
+## 2.5.9
+
+- **A new icon**: [Sensor](https://iconscout.com/icons/sensor) by
+  [Notive Studio's](https://iconscout.com/contributors/notivestudios) on
+  [IconScout](https://iconscout.com), as the favicon, the app icons and in
+  the header before the name; credited in the footer, the README and
+  `CREDITS.md`. Every size made from its SVG by `scripts/icons.py` (the
+  favicons as it is, the app icons on the site's light background).
+
 ## 2.5.8
 
 - **Get started links the Dart page**: a Dart, our wireless bridge, connects
