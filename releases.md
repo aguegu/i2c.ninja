@@ -1,5 +1,11 @@
 # Releases
 
+## 2.5.8
+
+- **Get started links the Dart page**: a Dart, our wireless bridge, connects
+  over Bluetooth, and its setup has lived on the Dart page since 2.1.0;
+  Get started now says so in its intro, with the link (it had none).
+
 ## 2.5.7
 
 - **A new page: the INA219** (`/ina219`; the user: "add the INA219 to
