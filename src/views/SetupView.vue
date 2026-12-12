@@ -125,7 +125,9 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
     <p class="leading-relaxed text-slate-500 dark:text-slate-400">
       What a USB-to-I²C bridge (an MCP2221A, a CH347 or a CH341 board, or a devkit) needs before this site can use
       it: a Chromium browser, the bridge set for I2C, once per computer a
-      permission, then a check.
+      permission, then a check. A Dart, our wireless bridge, connects over
+      Bluetooth instead: its setup is on the
+      <RouterLink to="/dart" class="text-emerald-700 underline dark:text-emerald-400">Dart</RouterLink> page.
     </p>
 
     <section :class="card">
