@@ -57,6 +57,12 @@ Every push to `main` builds and publishes the site
 
 Releases: [releases.md](releases.md).
 
+## Credits
+
+The icon: [Sensor](https://iconscout.com/icons/sensor) by
+[Notive Studio's](https://iconscout.com/contributors/notivestudios) on
+[IconScout](https://iconscout.com) ([CREDITS.md](CREDITS.md)).
+
 ## License
 
 Two licenses, one for the code and one for the content, both free for any
