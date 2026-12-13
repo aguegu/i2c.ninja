@@ -1,5 +1,14 @@
 # Releases
 
+## 2.5.10
+
+- **atiic 1.9.3** (from 1.9.1): Dart's connect checks the device for
+  Dart's bulk endpoints before using it, so another firmware on Dart's USB
+  ID is refused with "not a dart: no bulk endpoint 1 OUT and IN on
+  interface 0" instead of the browser's "The specified endpoint is not
+  part of a claimed and selected alternate interface". 1.9.2 (a CH347 by
+  its serial number) comes along; nothing here uses it yet.
+
 ## 2.5.9
 
 - **A new icon**: [Sensor](https://iconscout.com/icons/sensor) by
