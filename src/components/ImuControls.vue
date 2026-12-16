@@ -48,10 +48,13 @@ const select = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark
       <RouterLink to="/mpu6050#calibration" class="underline">{{ imu.off.calibrated ? 'Calibrate again' : 'Calibrate it' }}</RouterLink>.
     </span>
     <span v-if="imu.state === 'running'" class=" font-mono text-sm tabular-nums text-slate-500 dark:text-slate-400">
-      {{ imu.chipName }} · {{ imu.latest ? `${imu.latest.temperature.toFixed(1)} °C · ` : '' }}{{ imu.rate.toFixed(0) }} readings/s
+      {{ imu.chipName }} · {{ imu.latest ? `${imu.latest.temperature.toFixed(1)} °C · ` : '' }}{{ imu.rate.toFixed(0) }} readings/s{{ imu.breaks ? ` · ${imu.breaks} ${imu.breaks === 1 ? 'gap' : 'gaps'}` : '' }}
     </span>
     <LiveSettings class="ml-auto" />
   </section>
+  <p v-if="imu.gap" class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+    The {{ imu.chipName }} isn't answering: a wire loose, its connector parted, or the bridge's link gone? The readings carry on when it answers again, the chip set up again if it restarted (the gap shows in the charts).
+  </p>
   <div v-if="imu.failure" class="rounded-lg border border-red-300 bg-red-50 p-3 text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
     <p class="font-semibold">{{ imu.failure.title }}</p>
     <p v-if="imu.failure.detail" class="mt-1">{{ imu.failure.detail }}</p>

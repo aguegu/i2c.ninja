@@ -7,6 +7,12 @@
 // Read once a sample period: the chip refreshes its data registers at its
 // sample rate (62.5 Hz with atiic's settings), so reading faster only
 // repeats the last sample.
+//
+// A sensor that stops answering (a wire pulled, a magnetic connector parted:
+// the bus and the sensor's power go together) leaves a gap, not a failure:
+// atiic's recovery option (1.9.4) reads through the driver, null while it's
+// gone, and sets the chip up again (it restarts reset) once it answers. The
+// charts break their lines there; the bridge unplugged is still a failure.
 import { perFrame } from './frame.js';
 import { noteReading } from './perf.js';
 import { ref, onBeforeUnmount } from 'vue';
@@ -53,6 +59,8 @@ export function useImu({ windowMs = 10000, calibrated = true } = {}) {
   //   gyroLsb: counts a deg/s }
   const latest = ref(null);
   const rate = ref(0);
+  const gap = ref(null); // { since: ms } while the sensor doesn't answer
+  const breaks = ref(0); // the gaps since connecting
 
   let bus = null;
   let mpu = null;
@@ -110,13 +118,27 @@ export function useImu({ windowMs = 10000, calibrated = true } = {}) {
     }
   }
 
+  // a gap begins: one point of NaN in the charts' buffers, the line broken there
+  function markGap(now) {
+    gap.value = { since: now };
+    breaks.value = mpu.breaks;
+    rate.value = 0;
+    buf.t.push(now);
+    for (const y of [...buf.accel, ...buf.gyro]) y.push(NaN);
+  }
+
   async function loop(gen) {
     rateFrom = performance.now();
     reads = 0;
     try {
       while (gen === generation) {
         const t0 = performance.now();
-        push(await bus.writeRead(mpu.address, [REG_DATA], DATA_BYTES));
+        const bytes = await mpu.guarded(() => bus.writeRead(mpu.address, [REG_DATA], DATA_BYTES));
+        if (gen !== generation) return;
+        if (bytes) {
+          if (gap.value) { gap.value = null; rateFrom = performance.now(); reads = 0; }
+          push(bytes);
+        } else if (!gap.value) markGap(performance.now());
         await delay(Math.max(0, SAMPLE_MS - (performance.now() - t0)));
       }
     } catch (e) {
@@ -142,7 +164,7 @@ export function useImu({ windowMs = 10000, calibrated = true } = {}) {
     chipName.value = Driver.chip.name;
     chip.value = Driver.chip;
     calibration.value = calibrated ? calibrationFor(bridge.value, Driver.chip.name, addr) : null;
-    return new Driver(bus, addr);
+    return new Driver(bus, addr, { recovery: true });
   }
 
   async function connect(via = 'usb') {
@@ -175,6 +197,7 @@ export function useImu({ windowMs = 10000, calibrated = true } = {}) {
 
   async function disconnect() {
     generation++;
+    gap.value = null;
     const b = bus;
     bus = null;
     state.value = 'idle';
@@ -233,7 +256,7 @@ export function useImu({ windowMs = 10000, calibrated = true } = {}) {
 
   return {
     calibrated, calibration, calibrationOn, setCalibrationOn, reloadCalibration, off, bridge,
-    state, failure, address, chipName, chip, found, gyroscopeScale, accelerometerScale, latest, rate,
+    state, failure, address, chipName, chip, found, gyroscopeScale, accelerometerScale, latest, rate, gap, breaks,
     accelSource, gyroSource,
     connect, disconnect, configure, onReading,
   };

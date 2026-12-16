@@ -94,6 +94,7 @@ function draw() {
   let lo = Infinity, hi = -Infinity;
   for (const y of ys) {
     for (let i = i0; i < y.length; i++) {
+      if (!Number.isFinite(y[i])) continue; // a gap (NaN): no reading there
       lo = Math.min(lo, y[i]);
       hi = Math.max(hi, y[i]);
     }
@@ -146,6 +147,7 @@ function draw() {
     g.beginPath();
     let started = false;
     for (let i = i0; i < y.length; i++) {
+      if (!Number.isFinite(y[i])) { started = false; continue; } // a gap: the line broken, not drawn across
       if (started) g.lineTo(xOf(t[i]), yOf(y[i]));
       else { g.moveTo(xOf(t[i]), yOf(y[i])); started = true; }
     }

@@ -1,5 +1,20 @@
 # Releases
 
+## 2.5.11
+
+- **The MPU pages ride out a sensor that stops answering**: a wire pulled,
+  or a magnetic connector parted (Yan's Dart joins its MPU-6500 by magnets:
+  the bus and the sensor's power part together, 0.5-5 s a break). Before,
+  the first failed read ended the session ("Reading the MPU-6500 failed",
+  disconnected). Now the readings stop, a note says the chip isn't
+  answering, the charts break their lines there (no line drawn across the
+  gap), and when it answers again the chip is set up again with the page's
+  scales (it restarts reset) and the readings carry on; the status line
+  counts the gaps. Unplugging the bridge is still a failure.
+- **atiic 1.9.5** (from 1.9.3): the MPU drivers' `recovery` option
+  (1.9.4), and a Dart that doesn't answer reported as such, not as
+  node-usb's "borrowed" error.
+
 ## 2.5.10
 
 - **atiic 1.9.3** (from 1.9.1): Dart's connect checks the device for
