@@ -30,7 +30,8 @@ const stop = all.onReading((t, v) => {
   if (v.baro) baroStep(t, v.baro);
   dropStep(t, g);
 });
-onBeforeUnmount(stop);
+const stopGap = all.onGap((t) => size.gap(t));
+onBeforeUnmount(() => { stop(); stopGap(); });
 
 // the drop timer: a fall is |a| below FALL_G; its start and end each where
 // |a| crosses FALL_G, between the two readings either side (interpolated), so

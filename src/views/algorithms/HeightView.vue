@@ -22,7 +22,7 @@ const HEIGHT = [{ label: 'the barometer', color: '--series-1' }, { label: 'fused
 const ALONE = [{ label: 'the accelerometer alone', color: '--series-2' }];
 const CLIMB = [{ label: 'climb, fused', color: '--series-3' }];
 const src = reactive(useSources({ accel: ACCELEROMETERS, gyro: GYROSCOPES, baro: BAROMETERS }, { windowMs: WINDOW_MS }));
-const height = reactive(useHeight((fn) => src.onReading((t, v) => fn(t, v.accel, v.gyro, v.baro)), { windowMs: WINDOW_MS }));
+const height = reactive(useHeight((fn) => src.onReading((t, v) => fn(t, v.accel, v.gyro, v.baro)), { windowMs: WINDOW_MS, onGap: src.onGap }));
 const n = computed(() => height.now);
 // the accelerometer and the gyro on two boards: their axes lined up by hand
 // (the barometer's way round doesn't matter)

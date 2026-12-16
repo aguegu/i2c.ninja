@@ -26,7 +26,7 @@ import { useCompass } from '../../lib/useCompass.js';
 
 const WINDOW_MS = 30000;
 const src = reactive(useSources({ accel: ACCELEROMETERS, mag: MAGNETOMETERS }, { windowMs: WINDOW_MS }));
-const cal = reactive(useHardIron((fn) => src.onReading((t, v) => fn(t, v.mag)), { windowMs: WINDOW_MS }));
+const cal = reactive(useHardIron((fn) => src.onReading((t, v) => fn(t, v.mag)), { windowMs: WINDOW_MS, onGap: src.onGap }));
 const running = computed(() => src.state === 'running');
 const live = reactive(useCompass(src, cal, { windowMs: WINDOW_MS }));
 

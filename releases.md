@@ -1,5 +1,13 @@
 # Releases
 
+## 2.5.12
+
+- **The charts made from the readings break their lines at a gap too**:
+  Attitude and Nine-axis (roll, pitch, yaw), Height, Compass, Magnetism and
+  Acceleration's |a| drew a straight line across a sensor's gap in 2.5.11
+  (they keep their own series, which the gap didn't reach). The sampler's
+  gap now goes to them too (useSources' onGap).
+
 ## 2.5.11
 
 - **The MPU pages ride out a sensor that stops answering**: a wire pulled,

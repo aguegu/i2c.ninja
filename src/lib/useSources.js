@@ -58,6 +58,10 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
   const listeners = new Set();
   // fn(t ms, { key: [x, y, z] }) on each round of readings
   const onReading = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+  // fn(t ms) when a gap begins (a sensor not answering): for a page's own
+  // charts, made from the readings, to break their lines there too
+  const gapListeners = new Set();
+  const onGap = (fn) => { gapListeners.add(fn); return () => gapListeners.delete(fn); };
 
   let worker = null; // a Worker (USB) or a MainSampler (Bluetooth, an MCP2221 over WebHID)
   let chosenDevice = null; // the page's handle of the bridge, to notice its unplugging
@@ -117,6 +121,7 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
       gap.value = { since: t0 };
       gaps.value++;
       for (const k of keys) series[k].gap(t0);
+      for (const fn of gapListeners) fn(t0);
     } else if (data.type === 'resumed') gap.value = null;
     else if (data.type === 'bridge') bridge.value = data.bridge;
     else if (data.type === 'failure' && state.value === 'running') {
@@ -247,5 +252,5 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
     disconnect();
   });
 
-  return { state, failure, gap, gaps, parts, found, chosen, latest, rate, apart, sources, onReading, connect, disconnect, choose, calibration, off, bridge };
+  return { state, failure, gap, gaps, onGap, parts, found, chosen, latest, rate, apart, sources, onReading, connect, disconnect, choose, calibration, off, bridge };
 }

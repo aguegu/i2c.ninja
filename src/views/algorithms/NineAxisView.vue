@@ -19,7 +19,7 @@ import { useFusion } from '../../lib/useFusion.js';
 
 const WINDOW_MS = 30000; // the compass's pull and a drift take tens of seconds to show
 const src = reactive(useSources({ accel: ACCELEROMETERS, gyro: GYROSCOPES, mag: MAGNETOMETERS }, { windowMs: WINDOW_MS }));
-const cal = reactive(useHardIron((fn) => src.onReading((t, v) => fn(t, v.mag)), { windowMs: WINDOW_MS }));
+const cal = reactive(useHardIron((fn) => src.onReading((t, v) => fn(t, v.mag)), { windowMs: WINDOW_MS, onGap: src.onGap }));
 const usable = (m) => m && !m.some((c) => c === null || Number.isNaN(c));
 // the field, hard iron off (null with an axis over its range)
 const fieldOf = (m) => {
@@ -27,7 +27,7 @@ const fieldOf = (m) => {
   const o = cal.offset;
   return [m[0] - o.x, m[1] - o.y, m[2] - o.z];
 };
-const fusion = reactive(useFusion((fn) => src.onReading((t, v) => fn(t, v.accel, v.gyro, fieldOf(v.mag))), { windowMs: WINDOW_MS, nine: true }));
+const fusion = reactive(useFusion((fn) => src.onReading((t, v) => fn(t, v.accel, v.gyro, fieldOf(v.mag))), { windowMs: WINDOW_MS, onGap: src.onGap, nine: true }));
 const running = computed(() => src.state === 'running');
 const card = 'rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800';
 const link = 'text-emerald-700 underline dark:text-emerald-400';

@@ -26,7 +26,9 @@ const ZERO_MS = 2000; // held still this long to measure b0, as the gyro pages' 
 // an angle in -180..180, as the fused yaw
 const wrap180 = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 
-export function useFusion(subscribe, { windowMs = 10000, nine = false } = {}) {
+// onGap: (fn(t ms)) -> unsubscribe, the stream's gaps (lib/useSources.js):
+// the charts' lines broken there
+export function useFusion(subscribe, { windowMs = 10000, nine = false, onGap = null } = {}) {
   const mahony = new Mahony();
   // its gains, adjustable: kp /s, ki /s^2
   const kp = ref(mahony.kp);
@@ -99,7 +101,8 @@ export function useFusion(subscribe, { windowMs = 10000, nine = false } = {}) {
       yawSeries.push(t, [run + apart(alone.yaw, m.yaw), psiM === null ? run : run + apart(psiM, m.yaw), run]);
     } else yawSeries.push(t, [alone.yaw, m.yaw]);
   });
-  onBeforeUnmount(() => { off(); publish.cancel(); });
+  const offGap = onGap?.((t) => { for (const s of [rollSeries, pitchSeries, yawSeries]) s.gap(t); });
+  onBeforeUnmount(() => { off(); offGap?.(); publish.cancel(); });
 
   // start again: level by gravity, heading 0 (the nose's way now)
   function restart() {

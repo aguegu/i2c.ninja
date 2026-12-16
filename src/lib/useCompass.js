@@ -38,7 +38,8 @@ export function useCompass(src, cal, { windowMs = 30000 } = {}) {
     if (c.dip !== null) dips.push(t, [c.dip]);
     publish.push({ a, raw, offset: { ...o }, b, level, c, roll, pitch });
   });
-  onBeforeUnmount(off);
+  const offGap = src.onGap?.((t) => { for (const s of [headings, tilts, dips]) s.gap(t); });
+  onBeforeUnmount(() => { off(); offGap?.(); });
 
   return { latest, headingSource: headings.source, tiltSource: tilts.source, dipSource: dips.source };
 }

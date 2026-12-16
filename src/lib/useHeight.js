@@ -18,7 +18,8 @@ import { makeSeries } from './series.js';
 const MAX_STEP_S = 0.1; // a longer gap between readings: not integrated
 export const DEFAULT_TAU_S = 1; // the filter's time constant: best of 0.5, 1 and 2 s on a simulated lift (test/height.test.js)
 
-export function useHeight(subscribe, { windowMs = 20000 } = {}) {
+// onGap: as useFusion's
+export function useHeight(subscribe, { windowMs = 20000, onGap = null } = {}) {
   const mahony = new Mahony();
   const filter = new HeightFilter(DEFAULT_TAU_S);
   const alone = new DeadReckoning();
@@ -51,7 +52,8 @@ export function useHeight(subscribe, { windowMs = 20000 } = {}) {
     aloneSeries.push(t, [a.h]);
     climbSeries.push(t, [r.v]);
   });
-  onBeforeUnmount(() => { off(); publish.cancel(); });
+  const offGap = onGap?.((t) => { for (const s of [heightSeries, aloneSeries, climbSeries]) s.gap(t); });
+  onBeforeUnmount(() => { off(); offGap?.(); publish.cancel(); });
 
   // height 0 here: the reference pressure taken again, every filter from scratch
   function restart() {

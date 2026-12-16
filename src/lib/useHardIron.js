@@ -24,7 +24,8 @@ export function swingProgress(span) {
   return { ...p, all: Math.min(p.x, p.y, p.z) };
 }
 
-export function useHardIron(subscribe, { windowMs = 30000 } = {}) {
+// onGap: as useFusion's
+export function useHardIron(subscribe, { windowMs = 30000, onGap = null } = {}) {
   const latest = ref(null); // { x, y, z } uT, the offset taken off
   const offset = ref({ x: 0, y: 0, z: 0 }); // uT
   const calibrating = ref(false);
@@ -46,7 +47,8 @@ export function useHardIron(subscribe, { windowMs = 30000 } = {}) {
     series.push(t, [c.x, c.y, c.z]);
     magnitude.push(t, [Math.hypot(c.x, c.y, c.z)]);
   });
-  onBeforeUnmount(off);
+  const offGap = onGap?.((t) => { series.gap(t); magnitude.gap(t); });
+  onBeforeUnmount(() => { off(); offGap?.(); });
 
   function start() {
     span.value = null;

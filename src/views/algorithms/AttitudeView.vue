@@ -16,7 +16,7 @@ import { useFusion } from '../../lib/useFusion.js';
 
 const WINDOW_MS = 10000;
 const src = reactive(useSources({ accel: ACCELEROMETERS, gyro: GYROSCOPES }, { windowMs: WINDOW_MS }));
-const fusion = reactive(useFusion((fn) => src.onReading((t, v) => fn(t, v.accel, v.gyro)), { windowMs: WINDOW_MS }));
+const fusion = reactive(useFusion((fn) => src.onReading((t, v) => fn(t, v.accel, v.gyro)), { windowMs: WINDOW_MS, onGap: src.onGap }));
 const card = 'rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800';
 const link = 'text-emerald-700 underline dark:text-emerald-400';
 const button = 'rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-100 disabled:opacity-50 dark:border-slate-600 dark:hover:bg-slate-700';
