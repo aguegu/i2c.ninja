@@ -7,6 +7,7 @@ import StopButton from './StopButton.vue';
 import { canConnect, hex } from '../lib/dongle.js';
 import { ADDRESSES, SCALES } from '../lib/useImu.js';
 import { savedTime } from '../lib/calibrationStore.js';
+import GapFrame from './GapFrame.vue';
 
 defineProps({ imu: { type: Object, required: true } });
 
@@ -52,6 +53,7 @@ const select = 'rounded-md border border-slate-300 bg-transparent px-2 py-1 dark
     </span>
     <LiveSettings class="ml-auto" />
   </section>
+  <GapFrame v-if="imu.gap" :chip="imu.chipName" />
   <p v-if="imu.gap" class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
     The {{ imu.chipName }} isn't answering: a wire loose, its connector parted, or the bridge's link gone? The readings carry on when it answers again, the chip set up again if it restarted (the gap shows in the charts).
   </p>

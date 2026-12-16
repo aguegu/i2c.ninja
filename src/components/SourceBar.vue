@@ -8,6 +8,7 @@ import StopButton from './StopButton.vue';
 import LiveSettings from './LiveSettings.vue';
 import { canConnect, hex } from '../lib/dongle.js';
 import { savedTime } from '../lib/calibrationStore.js';
+import GapFrame from './GapFrame.vue';
 
 defineProps({ src: { type: Object, required: true } });
 const link = 'text-emerald-700 underline dark:text-emerald-400';
@@ -54,6 +55,7 @@ const note = (parts) => [
     </template>
     <span v-else class="text-sm text-amber-700 dark:text-amber-400">This browser has no WebUSB and no Web Bluetooth: open the page in Chrome, Edge or another Chromium, or a Web Bluetooth browser like Bluefy for a Dart.</span>
     <LiveSettings class="ml-auto" />
+    <GapFrame v-if="src.gap" />
     <p v-if="src.gap" class="w-full rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
       A sensor isn't answering: a wire loose, its connector parted, or the bridge's link gone? The readings carry on when it answers again, the chip set up again if it restarted (the gap shows in the charts{{ src.gaps > 1 ? `; ${src.gaps} gaps so far` : '' }}).
     </p>

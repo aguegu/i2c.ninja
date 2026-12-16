@@ -1,5 +1,13 @@
 # Releases
 
+## 2.5.13
+
+- **A sensor's gap seen however far down the page one is**: while it
+  doesn't answer, an amber frame round the whole browser view, its tag at
+  the bottom ("MPU-6500 not answering"); it covers nothing, takes no clicks,
+  and goes when the sensor answers. The note at the top still says what's
+  going on.
+
 ## 2.5.12
 
 - **The charts made from the readings break their lines at a gap too**:
