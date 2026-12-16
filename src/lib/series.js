@@ -20,6 +20,11 @@ export function makeSeries(n, windowMs) {
         for (const y of ys) y.splice(0, old);
       }
     },
+    // a gap: one point of NaN, a chart's line broken there (not recorded)
+    gap(now) {
+      t.push(now);
+      for (const y of ys) y.push(NaN);
+    },
     clear() {
       t.length = 0;
       for (const y of ys) y.length = 0;

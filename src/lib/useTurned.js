@@ -6,6 +6,10 @@ import { ref, onBeforeUnmount } from 'vue';
 
 const AXES = ['x', 'y', 'z'];
 const ZERO_MS = 2000; // held still this long to measure the bias
+// a longer step between readings isn't integrated: a sensor that stopped
+// answering (its gaps 0.5 s and more) would otherwise add its first reading
+// back times the whole gap; over Bluetooth a reading comes every ~30 ms
+const MAX_STEP_MS = 250;
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -20,7 +24,7 @@ export function useTurned(subscribe) {
   const off = subscribe((t, [x, y, z]) => {
     const g = { x, y, z };
     if (sum) { for (const k of AXES) sum[k] += g[k]; sum.n++; }
-    if (lastT !== null && t > lastT) {
+    if (lastT !== null && t > lastT && t - lastT <= MAX_STEP_MS) { // a gap (a sensor not answering): not integrated across
       const dt = (t - lastT) / 1000;
       angles.value = Object.fromEntries(AXES.map((k) => [k, angles.value[k] + (g[k] - bias.value[k]) * dt]));
     }

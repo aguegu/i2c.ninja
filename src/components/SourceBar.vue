@@ -54,6 +54,9 @@ const note = (parts) => [
     </template>
     <span v-else class="text-sm text-amber-700 dark:text-amber-400">This browser has no WebUSB and no Web Bluetooth: open the page in Chrome, Edge or another Chromium, or a Web Bluetooth browser like Bluefy for a Dart.</span>
     <LiveSettings class="ml-auto" />
+    <p v-if="src.gap" class="w-full rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+      A sensor isn't answering: a wire loose, its connector parted, or the bridge's link gone? The readings carry on when it answers again, the chip set up again if it restarted (the gap shows in the charts{{ src.gaps > 1 ? `; ${src.gaps} gaps so far` : '' }}).
+    </p>
     <div v-if="src.failure" class="w-full rounded-lg border border-red-300 bg-red-50 p-3 text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
       <p class="font-semibold">{{ src.failure.title }}</p>
       <p v-if="src.failure.detail" class="mt-1">{{ src.failure.detail }}</p>

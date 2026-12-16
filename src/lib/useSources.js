@@ -38,6 +38,8 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
   const platform = detectPlatform();
   const state = ref('idle'); // idle, connecting, running
   const failure = ref(null);
+  const gap = ref(null); // { since: ms } while a chosen sensor doesn't answer (lib/sampler.js)
+  const gaps = ref(0); // since connecting
   const found = ref(Object.fromEntries(keys.map((k) => [k, []]))); // key: [{ name, address, chip, ci (its index in the kind) }]
   const chosen = ref(Object.fromEntries(keys.map((k) => [k, -1])));
   const latest = ref(null); // { key: [x, y, z] }
@@ -110,6 +112,12 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
 
   function onMessage({ data }) {
     if (data.type === 'reading') onReadingPosted(data.t, data.v);
+    else if (data.type === 'gap') {
+      const t0 = data.t - performance.timeOrigin;
+      gap.value = { since: t0 };
+      gaps.value++;
+      for (const k of keys) series[k].gap(t0);
+    } else if (data.type === 'resumed') gap.value = null;
     else if (data.type === 'bridge') bridge.value = data.bridge;
     else if (data.type === 'failure' && state.value === 'running') {
       failure.value = { title: data.title, detail: data.detail, error: `${data.name}: ${data.message}` };
@@ -150,6 +158,7 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
   // (lib/mainSampler.js); over USB, in a worker (lib/sampler.worker.js)
   async function connect(via = 'usb') {
     failure.value = null;
+    gaps.value = 0;
     state.value = 'connecting';
     let picked;
     try {
@@ -205,6 +214,7 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
 
   async function disconnect() {
     state.value = 'idle';
+    gap.value = null;
     chosenDevice = null;
     if (bleDevice) {
       bleDevice.removeEventListener('gattserverdisconnected', onBleGone);
@@ -237,5 +247,5 @@ export function useSources(kinds, { windowMs = 10000, optional = [] } = {}) {
     disconnect();
   });
 
-  return { state, failure, parts, found, chosen, latest, rate, apart, sources, onReading, connect, disconnect, choose, calibration, off, bridge };
+  return { state, failure, gap, gaps, parts, found, chosen, latest, rate, apart, sources, onReading, connect, disconnect, choose, calibration, off, bridge };
 }

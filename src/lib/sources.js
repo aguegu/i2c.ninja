@@ -23,7 +23,10 @@ const bmxDetect = (Driver) => (bus, a) => idAt(bus, a, Driver.chip.idRegister).t
 
 // an MPU-6050 or -6500 by its WHO_AM_I (0x75); the ITG-3200, also at 0x68,
 // reads 0 there and isn't taken for one
-// part: 'accelerometers' or 'gyroscopes', the MPU's half to read
+// part: 'accelerometers' or 'gyroscopes', the MPU's half to read. With
+// atiic's recovery option: null while the chip doesn't answer (a wire
+// pulled, a magnetic connector parted), set up again when it does; the
+// sampler posts a gap (lib/sampler.js)
 const mpu = (Driver, name, to, part = 'accelerometers') => ({
   name,
   to,
@@ -32,9 +35,9 @@ const mpu = (Driver, name, to, part = 'accelerometers') => ({
   addresses: Driver.addresses,
   detect: async (bus, a) => (await idAt(bus, a, 0x75)) === Driver.chip.whoAmI,
   open: async (bus, a) => {
-    const d = new Driver(bus, a);
+    const d = new Driver(bus, a, { recovery: true });
     await d.init();
-    return { read: async () => { const v = (await d.measure())[part]; return [v.x, v.y, v.z]; } };
+    return { read: async () => { const m = await d.measure(); return m && [m[part].x, m[part].y, m[part].z]; } };
   },
 });
 

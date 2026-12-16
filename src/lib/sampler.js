@@ -9,6 +9,8 @@
 //   out: { type: 'found', found: { key: [{ ci, address }] } }
 //        { type: 'bridge', bridge: { model, id, label } } (lib/bridge.js)
 //        { type: 'reading', t, v }  { type: 'error'|'failure', ... }  { type: 'stopped' }
+//        { type: 'gap', t } a chosen sensor stopped answering (its read() null:
+//        the MPUs' recovery), no readings till { type: 'resumed' }
 import * as SOURCES from './sources.js';
 import { bridgeOf } from './bridge.js';
 
@@ -42,18 +44,33 @@ export function createSampler({ openBus, post }) {
   async function loop(gen, readMs, periods = {}) {
     const due = {};
     const last = {};
+    let gap = false;
     try {
       while (gen === generation) {
         const t0 = performance.now();
         const v = {};
+        let missing = false;
         for (const k of Object.keys(sensors)) {
           if (!(k in last) || t0 >= due[k]) {
-            last[k] = await sensors[k].read();
+            const r = await sensors[k].read();
+            if (!r) { // not answering: asked again next step
+              missing = true;
+              delete last[k];
+              continue;
+            }
+            last[k] = r;
             due[k] = t0 + (periods[k] ?? readMs) - readMs / 2; // half a step early: read on the step nearest its period
           }
           v[k] = last[k];
         }
-        post({ type: 'reading', t: performance.timeOrigin + t0, v });
+        if (missing) {
+          if (!gap) post({ type: 'gap', t: performance.timeOrigin + t0 });
+          gap = true;
+        } else {
+          if (gap) post({ type: 'resumed' });
+          gap = false;
+          post({ type: 'reading', t: performance.timeOrigin + t0, v });
+        }
         await delay(Math.max(0, readMs - (performance.now() - t0)));
       }
     } catch (e) {

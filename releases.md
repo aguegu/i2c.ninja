@@ -11,6 +11,14 @@
   gap), and when it answers again the chip is set up again with the page's
   scales (it restarts reset) and the readings carry on; the status line
   counts the gaps. Unplugging the bridge is still a failure.
+- **The physics and algorithm pages too** (Acceleration, Rotation,
+  Magnetism, Pressure, Attitude, Nine-axis, Compass, Height): an MPU there
+  is read with the same option; the sampler posts a gap (no readings
+  through it) and carries on when the chip answers, a note in the source
+  bar, the charts' lines broken. The filters don't integrate across it
+  (Attitude, Height already skipped steps over 0.1 s; Rotation's angles now
+  skip steps over 250 ms, which added the first reading back times the
+  whole gap). Host test `sampler` (a fake MPU-6500 parted and rejoined).
 - **atiic 1.9.5** (from 1.9.3): the MPU drivers' `recovery` option
   (1.9.4), and a Dart that doesn't answer reported as such, not as
   node-usb's "borrowed" error.
