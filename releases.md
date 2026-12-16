@@ -3,7 +3,7 @@
 ## 2.5.13
 
 - **A sensor's gap seen however far down the page one is**: while it
-  doesn't answer, an amber frame round the whole browser view, its tag at
+  doesn't answer, an amber glow round the whole browser view, fading towards its centre, its tag at
   the bottom ("MPU-6500 not answering"); it covers nothing, takes no clicks,
   and goes when the sensor answers. The note at the top still says what's
   going on.
