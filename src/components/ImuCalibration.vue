@@ -18,11 +18,17 @@ import { hex } from '../lib/dongle.js';
 const RECORD_MS = 1000; // a position averaged over this long, still
 const GYRO_RECORD_MS = 2000;
 const STILL_RANGE_DPS = 3; // the gyro varying more than this on any axis: moving, start again
-// |a| further than this from 1 g: being pushed. Not tighter: a chip in
-// spec can read well off 1 g before calibration (the MPU-6500's datasheet
-// allows 1 ± 0.154 g: ±3 % sensitivity, ±2 % cross-axis, ±60 mg zero-g per
-// axis), and the gyro already tells moving
-const STILL_G = 0.3;
+// |a| varying more than this through a record: moved, start again. How far
+// |a| sits from 1 g doesn't count (2.5.14): a board at rest reads its own
+// bias, which is what the six positions measure, and a press on a still
+// board doesn't change its acceleration. An MPU-6500 read 1.34 g at rest
+const STILL_A_RANGE_G = 0.05;
+// |a| outside this: not a bias but a wrong scale or a broken chip
+const SANE_G = [0.5, 1.5];
+// |a| further than this from 1 g at rest: beyond the datasheet (the
+// MPU-6500's allows 1 ± 0.154 g: ±3 % sensitivity, ±2 % cross-axis, ±60 mg
+// zero-g per axis), said, and recorded all the same
+const SPEC_G = 0.154;
 const S_PER_MIN = 60;
 const COLORS = ['--series-1', '--series-2', '--series-3'];
 // the six positions in order: how to hold the board, and the pose to show
@@ -62,22 +68,30 @@ const now = computed(() => {
   return a ? faceUp(a) : undefined;
 });
 
-// still: the gyro steady (whatever its offset) and |a| near 1 g; why not,
-// in waiting (shown under the bar): { moving dps } or { g }. Shown steadily:
+// still: the gyro steady (whatever its offset) and |a| steady (wherever it
+// sits, within SANE_G); why not, in waiting (shown under the bar): { moving
+// dps }, { shaking g } or { insane g }. offSpec: |a| at rest beyond SPEC_G,
+// the furthest seen, said beside it. Shown steadily:
 // a reason stays up WAIT_HOLD_MS after it last applied, and its line keeps
 // its room either way, so the buttons below don't jump
 const WAIT_HOLD_MS = 800;
 const waiting = ref(null);
 let waitingAt = 0;
 const waitingShown = waiting; // cleared only WAIT_HOLD_MS after its last cause
+const offSpec = ref(null);
 function steady(r, accel, gyro) {
   r.lo = r.lo ? r.lo.map((v, k) => Math.min(v, gyro[k])) : [...gyro];
   r.hi = r.hi ? r.hi.map((v, k) => Math.max(v, gyro[k])) : [...gyro];
   const range = Math.max(...r.hi.map((h, k) => h - r.lo[k]));
   const g = Math.hypot(...accel);
-  if (range > STILL_RANGE_DPS) { waiting.value = { moving: range }; waitingAt = performance.now(); return false; }
-  if (Math.abs(g - 1) > STILL_G) { waiting.value = { g }; waitingAt = performance.now(); return false; }
+  r.gLo = Math.min(r.gLo ?? g, g);
+  r.gHi = Math.max(r.gHi ?? g, g);
+  const wait = (why) => { waiting.value = why; waitingAt = performance.now(); return false; };
+  if (range > STILL_RANGE_DPS) return wait({ moving: range });
+  if (g < SANE_G[0] || g > SANE_G[1]) return wait({ insane: g });
+  if (r.gHi - r.gLo > STILL_A_RANGE_G) return wait({ shaking: r.gHi - r.gLo });
   if (performance.now() - waitingAt >= WAIT_HOLD_MS) waiting.value = null;
+  if (Math.abs(g - 1) > SPEC_G && Math.abs(g - 1) > Math.abs((offSpec.value ?? 1) - 1)) offSpec.value = g;
   return true;
 }
 
@@ -253,7 +267,9 @@ const td = 'px-2 py-1';
                 <div class="h-2 w-full max-w-xs overflow-hidden rounded bg-slate-200 dark:bg-slate-700"><div class="h-full bg-emerald-600" :style="{ width: `${hold * 100}%` }" /></div>
                 <p class="min-h-10 text-sm text-amber-700 dark:text-amber-400">
                   <template v-if="waitingShown?.moving">Still moving: the gyro varied {{ waitingShown.moving.toFixed(1) }} °/s (under {{ STILL_RANGE_DPS }} counts as still). Rest it on the table.</template>
-                  <template v-else-if="waitingShown?.g">It reads {{ waitingShown.g.toFixed(2) }} g in all, not near 1 g: is something pressing on it?</template>
+                  <template v-else-if="waitingShown?.shaking">Still moving: it varied {{ waitingShown.shaking.toFixed(2) }} g (under {{ STILL_A_RANGE_G }} counts as still). Rest it on the table.</template>
+                  <template v-else-if="waitingShown?.insane">It reads {{ waitingShown.insane.toFixed(2) }} g in all, far from 1 g: not a bias to calibrate but a wrong range or a broken chip.</template>
+                  <template v-else-if="offSpec">It reads {{ offSpec.toFixed(2) }} g in all at rest, more than its datasheet allows (1 ± {{ SPEC_G.toFixed(2) }} g): calibration takes that off.</template>
                 </p>
               </template>
             </div>

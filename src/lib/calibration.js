@@ -4,8 +4,13 @@
 // their span. Corrected: (raw - offset) / scale. The gyro's offset: its mean
 // at rest (the gyro's Zero).
 export const AXES = ['x', 'y', 'z'];
-const FACE_MIN_G = 0.8; // the axis pointing up reads at least this
-const FACE_OFF_G = 0.3; // the other two at most this: square enough on a face
+// Room for a chip's bias (2.5.14; 0.8 and 0.3 before): an MPU-6500 read
+// 0.34 g on one axis at rest, so pointing down that axis read 0.66 g and
+// sideways 0.34 g. An edge (0.7 and 0.7) is still refused; a board leant
+// up to some 25° off a face isn't, and shows in the check after the fit
+// (|a| still varying once corrected)
+const FACE_MIN_G = 0.5; // the axis pointing up reads at least this
+const FACE_OFF_G = 0.45; // the other two at most this: square enough on a face
 
 // which face a still reading says is up: { axis 0..2, sign +1/-1 } or null
 // when the board isn't lying square on a face

@@ -27,6 +27,22 @@ describe('calibration', () => {
     for (const f of FACES) near(Math.hypot(...correct(read(f), fit)), 1, 1e-12, `|a| corrected ${f}`);
   });
 
+  // an MPU-6500 read 1.34 g in all at rest, flat (2.5.14): 0.34 g of bias
+  // on z, far beyond its datasheet; every face still told, the fit taking it off
+  it('tells every face of a chip biased 0.34 g, and fits it', () => {
+    const biased = (truth) => truth.map((v, k) => v * SCALE[k] + [0.04, -0.02, 0.34][k]);
+    near(Math.hypot(...biased([0, 0, 1])), 1.34, 0.02, '|a| flat');
+    const faces = {};
+    for (const f of FACES) {
+      const up = faceUp(biased(f));
+      assert.ok(up, `face ${f} told`);
+      faces[faceKey(up)] = biased(f);
+    }
+    const fit = fitAccel(faces);
+    near(fit.offset[2], 0.34, 1e-12, 'offset z');
+    for (const f of FACES) near(Math.hypot(...correct(biased(f), fit)), 1, 1e-12, `|a| corrected ${f}`);
+  });
+
   it('waits for all six', () => {
     assert.equal(fitAccel({ '+x': read([1, 0, 0]) }), null);
   });

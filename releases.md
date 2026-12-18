@@ -1,5 +1,17 @@
 # Releases
 
+## 2.5.14
+
+- **An IMU with a large bias calibrates**: an MPU-6500 reading 1.34 g at
+  rest, flat on the desk, was turned away ("not near 1 g: is something
+  pressing on it?"), the chip that needs calibrating most. A position now
+  counts as still when the gyro and |a| hold steady through it (|a| varying
+  under 0.05 g), wherever |a| sits; a reading outside 0.5-1.5 g is called a
+  wrong range or a broken chip, and one beyond the datasheet's 1 ± 0.15 g is
+  said ("calibration takes that off") and recorded all the same. The face
+  check leaves room for the bias too (the up axis 0.5 g or more, the others
+  0.45 g or less, was 0.8 and 0.3), so every face of such a chip is told.
+
 ## 2.5.13
 
 - **A sensor's gap seen however far down the page one is**: while it
