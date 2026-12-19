@@ -5,7 +5,8 @@
 // Bluetooth. The Bluetooth-connect steps live here (not on Get started) so
 // that page stays about the plain USB bridges.
 import { ref } from 'vue';
-import { detectPlatform } from '../lib/dongle.js';
+import { detectPlatform, openDongle, explain, hex } from '../lib/dongle.js';
+import ConnectButton from '../components/ConnectButton.vue';
 
 const card = 'rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800';
 const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mono text-sm dark:bg-slate-900';
@@ -29,6 +30,33 @@ const detect = () => {
   return detectPlatform();
 };
 const platform = ref(detect());
+
+// the sensor probe (lib/probe.js, loaded on the first press): the bus
+// scanned at 100 kHz, every chip told by its own ID, each linked to its page
+const SCL_HZ = 100000;
+const probing = ref(false);
+const probed = ref(null); // [{ address, found, maybe }]
+const probeError = ref(null); // { title, detail, error }
+async function probeSensors(via) {
+  probing.value = true;
+  probed.value = null;
+  probeError.value = null;
+  let bus = null;
+  try {
+    const { probe } = await import('../lib/probe.js');
+    bus = await openDongle(SCL_HZ, via);
+    probed.value = await probe(bus, SCL_HZ);
+  } catch (e) {
+    probeError.value = { ...explain(e, platform.value), error: e.message };
+  } finally {
+    try {
+      await bus?.close();
+    } catch {
+      // closing what failed to open: nothing to do
+    }
+    probing.value = false;
+  }
+}
 
 const DART_UDEV = `echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="ffff", ATTRS{idProduct}=="da92", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-dart.rules
 sudo udevadm control --reload`;
@@ -60,6 +88,39 @@ sudo udevadm control --reload`;
         and Safari have none; on an iPhone or iPad it takes a Web Bluetooth
         browser, such as Bluefy.
       </p>
+    </section>
+
+    <section :class="card">
+      <h2 class="mb-2 text-lg font-semibold">Probe its sensors</h2>
+      <p class="mb-3 max-w-3xl leading-relaxed">
+        What's on your Dart's bus, by name: it scans the bus, then asks every
+        chip i2c.ninja knows that can sit at each address that answered
+        whether it's that chip, by its ID register or ID command. Each one
+        found links to its page. It only asks for IDs: no setting on any chip
+        is changed.
+      </p>
+      <ConnectButton class="self-start" :busy="probing" @connect="probeSensors">{{ probing ? 'Probing…' : 'Connect and probe' }}</ConnectButton>
+      <p v-if="probed && !probed.length" class="mt-3">No device answered: check its wires and that it's powered.</p>
+      <table v-else-if="probed" class="mt-3 w-full text-left text-sm">
+        <thead><tr class="border-b border-slate-200 dark:border-slate-700"><th class="w-24 py-1 pr-4 font-semibold">Address</th><th class="py-1 font-semibold">Chip</th></tr></thead>
+        <tbody>
+          <tr v-for="r in probed" :key="r.address" class="border-b border-slate-100 align-top dark:border-slate-700">
+            <td class="py-1 pr-4 font-mono">{{ hex(r.address) }}</td>
+            <td class="py-1">
+              <template v-if="r.found.length">
+                <template v-for="(c, i) in r.found" :key="c.name"><template v-if="i">, </template><RouterLink v-if="c.to" :to="c.to" :class="link">{{ c.name }}</RouterLink><span v-else>{{ c.name }}</span></template>
+              </template>
+              <span v-else-if="r.maybe.length" class="text-slate-500 dark:text-slate-400">answers, but no ID matched; at this address it could be {{ r.maybe.map((c) => c.name).join(', ') }}</span>
+              <span v-else class="text-slate-500 dark:text-slate-400">answers; no chip i2c.ninja knows lives at this address</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div v-if="probeError" class="mt-3 rounded-lg border border-red-300 bg-red-50 p-3 text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
+        <p class="font-semibold">{{ probeError.title }}</p>
+        <p v-if="probeError.detail" class="mt-1">{{ probeError.detail }}</p>
+        <p class="mt-2 font-mono text-xs opacity-75">{{ probeError.error }}</p>
+      </div>
     </section>
 
     <section :class="card">

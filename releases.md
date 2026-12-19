@@ -1,5 +1,15 @@
 # Releases
 
+## 2.5.15
+
+- **The Dart page probes its sensors**: *Connect and probe* scans the bus,
+  then asks every chip i2c.ninja knows that can sit at each address that
+  answered whether it's that chip, by its own ID (atiic's identify, or its
+  ID register against its WHO_AM_I), and links each one found to its page.
+  An address that answers with no ID matching lists the chips that can live
+  there. It only asks for IDs: no setting on any chip is changed. On a Dart
+  over Bluetooth, an MPU-6500 at 0x68 and a BMP280 at 0x76, in 0.3 s.
+
 ## 2.5.14
 
 - **An IMU with a large bias calibrates**: an MPU-6500 reading 1.34 g at
