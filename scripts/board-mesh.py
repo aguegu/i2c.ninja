@@ -1,15 +1,23 @@
-# A board's STEP model as the small mesh BoardModel.vue draws (public/*.mesh):
-#   python board-mesh.py <model.step> <out.mesh> [deflection mm] [angle rad] [smallest face mm]
-# (public/dongles/dart.mesh: 0.12 1.0 0.6)
-# Needs cadquery-ocp and numpy. The STEP file itself stays out of the repo.
+# A board's STEP model as the small mesh BoardModel.vue draws (public/dongles/*.mesh):
+#   python board-mesh.py dart.step dart.mesh --cell 0 22 -3.0
+#   python board-mesh.py mpu6500.step dart-mpu6500.mesh --place 0 98.88 -0.05 --smallest 0.3
+# Needs cadquery-ocp and numpy. The STEP files themselves stay out of the repo.
+#
+# --cell x y z puts a CR2032 (IEC 60086: 20.0 x 3.2 mm; ours, not a maker's
+# model) in a holder under the board: its negative face, towards the board, at
+# z. Dart's holder: a pocket 20 mm round at (0, 22), its floor at z -3.0. What
+# of the model lies inside the cell (the holder's contacts, drawn at rest) goes.
+# --place x y z turns the model half round its z axis, then moves it: the
+# sensor's board snapped on to Dart, the connectors' faces (y 49.42 on Dart's,
+# 49.46 on the sensor's) together.
 #
 # The mesh, gzipped (a host may not compress a type it doesn't know),
-# little-endian: "MESH", u32 vertices, u32 triangles; then a vertex
-# at a time int16 x, y, z (UNIT mm, centred on the model's box), int8 normal
-# x, y, z, uint8 r, g, b (sRGB); then uint16 indices, three a triangle.
+# little-endian: "MESH", u32 vertices, u32 triangles; then a vertex at a time
+# int16 x, y, z (UNIT mm), int8 normal x, y, z, uint8 r, g, b (sRGB); then
+# uint16 indices, three a triangle.
+import argparse
 import gzip
 import struct
-import sys
 
 import numpy as np
 from OCP.BRep import BRep_Tool
@@ -17,6 +25,7 @@ from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.Quantity import Quantity_Color
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TCollection import TCollection_ExtendedString
+from OCP.TDataStd import TDataStd_Name
 from OCP.TDF import TDF_Label
 from OCP.TDocStd import TDocStd_Document
 from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
@@ -26,18 +35,27 @@ from OCP.TopoDS import TopoDS
 from OCP.XCAFDoc import XCAFDoc_ColorTool, XCAFDoc_ColorType, XCAFDoc_DocumentTool
 from OCP.collections import Sequence_TDF_Label
 
-STEP, OUT = sys.argv[1:3]
-DEFLECTION = float(sys.argv[3]) if len(sys.argv) > 3 else 0.05
-ANGLE = float(sys.argv[4]) if len(sys.argv) > 4 else 0.7
-UNIT = 0.001
-SMALLEST = float(sys.argv[5]) if len(sys.argv) > 5 else 0.3  # mm: a face smaller across than this is left out
+cli = argparse.ArgumentParser()
+cli.add_argument('step')
+cli.add_argument('out')
+cli.add_argument('--deflection', type=float, default=0.12, help='mm')
+cli.add_argument('--angle', type=float, default=1.0, help='rad')
+cli.add_argument('--smallest', type=float, default=0.6, help='mm: a face smaller across than this is left out')
+cli.add_argument('--cell', type=float, nargs=3)
+cli.add_argument('--place', type=float, nargs=3)
+opt = cli.parse_args()
+UNIT = 0.002
 KINDS = (XCAFDoc_ColorType.XCAFDoc_ColorSurf, XCAFDoc_ColorType.XCAFDoc_ColorGen)
 PLAIN = (0.35, 0.35, 0.35)  # a face the model gives no colour
+# parts by name, in our colours: the board, black in the model and in life,
+# grey so its dark parts show; the MPU-6500, grey in the model, black as it is
+OURS = {'Board': (0.19, 0.2, 0.21), 'U4': (0.03, 0.03, 0.03)}
 
 doc = TDocStd_Document(TCollection_ExtendedString('board'))
 reader = STEPCAFControl_Reader()
 reader.SetColorMode(True)
-reader.ReadFile(STEP)
+reader.SetNameMode(True)
+reader.ReadFile(opt.step)
 reader.Transfer(doc)
 shapes = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
 colours = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
@@ -62,9 +80,14 @@ def face_colour(face):
 parts = {}  # a part's own mesh, by its label: [(points, normals, triangles, colour)]
 
 
+def name_of(label):
+    n = TDataStd_Name()
+    return n.Get().ToExtString() if label.FindAttribute(TDataStd_Name.GetID_s(), n) else ''
+
+
 def mesh(label):
     shape = shapes.GetShape_s(label)
-    BRepMesh_IncrementalMesh(shape, DEFLECTION, False, ANGLE)
+    BRepMesh_IncrementalMesh(shape, opt.deflection, False, opt.angle)
     base = label_colour(label) or PLAIN
     out = []
     it = TopExp_Explorer(shape, TopAbs_FACE)
@@ -81,7 +104,7 @@ def mesh(label):
         t = np.array([tri.Triangle(i).Get() for i in range(1, tri.NbTriangles() + 1)]) - 1
         if face.Orientation() == TopAbs_REVERSED:
             t = t[:, ::-1]
-        if np.linalg.norm(p.max(0) - p.min(0)) < SMALLEST:
+        if np.linalg.norm(p.max(0) - p.min(0)) < opt.smallest:
             continue
         # smooth within a face, an edge between two
         flat = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
@@ -99,18 +122,19 @@ V, N, C, T = [], [], [], []
 count = 0
 
 
-def walk(label, loc):
+def walk(label, loc, ours=None):
     global count
     ref = label
     if shapes.IsReference_s(label):
         ref = TDF_Label()
         shapes.GetReferredShape_s(label, ref)
         loc = loc.Multiplied(shapes.GetLocation_s(label))
+    ours = ours or OURS.get(name_of(ref))
     if shapes.IsAssembly_s(ref):
         kids = Sequence_TDF_Label()
         shapes.GetComponents_s(ref, kids)
         for i in range(1, kids.Length() + 1):
-            walk(kids.Value(i), loc)
+            walk(kids.Value(i), loc, ours)
         return
     key = shapes.GetShape_s(ref).TShape()
     if key not in parts:
@@ -120,7 +144,7 @@ def walk(label, loc):
     for p, n, t, c in parts[key]:
         V.append(p @ M[:, :3].T + M[:, 3])
         N.append(n @ M[:, :3].T)
-        C.append(np.repeat([c], len(p), 0))
+        C.append(np.repeat([ours or c], len(p), 0))
         T.append(t + count)
         count += len(p)
 
@@ -130,9 +154,77 @@ shapes.GetFreeShapes(free)
 for i in range(1, free.Length() + 1):
     walk(free.Value(i), TopLoc_Location())
 
+CELL_R, CELL_H = 10.0, 3.2
+STEEL, INK, SEAL = (0.55, 0.55, 0.53), (0.16, 0.16, 0.16), (0.02, 0.02, 0.02)
+
+
+def add(p, n, t, c):
+    global count
+    V.append(np.array(p, float))
+    N.append(np.array(n, float))
+    C.append(np.repeat([c], len(p), 0))
+    T.append(np.array(t) + count)
+    count += len(p)
+
+
+def lathe(x, y, z, profile, colour, turns=72):
+    # rings of (radius, depth below z) turned about the cell's axis
+    for (r0, d0), (r1, d1) in zip(profile, profile[1:]):
+        a = np.arange(turns + 1) * 2 * np.pi / turns
+        slope = np.array([d1 - d0, r0 - r1]) / np.hypot(d1 - d0, r1 - r0)  # out, up
+        ring = [[(x + r * np.cos(q), y + r * np.sin(q), z - d) for q in a] for r, d in ((r0, d0), (r1, d1))]
+        norm = [(slope[0] * np.cos(q), slope[0] * np.sin(q), slope[1] * 1.0) for q in a] * 2
+        m = turns + 1
+        add(ring[0] + ring[1], norm, [f for k in range(turns) for f in ((k, k + 1, m + k), (k + 1, m + k + 1, m + k))], colour)
+
+
+# the letters pressed into the positive face, as strokes on a 2 x 4 grid
+STROKES = {
+    'C': [[(2, 4), (0, 4), (0, 0), (2, 0)]],
+    'R': [[(0, 0), (0, 4), (2, 4), (2, 2), (0, 2)], [(0.8, 2), (2, 0)]],
+    '2': [[(0, 4), (2, 4), (2, 2), (0, 2), (0, 0), (2, 0)]],
+    '0': [[(0, 0), (0, 4), (2, 4), (2, 0), (0, 0)]],
+    '3': [[(0, 4), (2, 4), (2, 0), (0, 0)], [(0.4, 2), (2, 2)]],
+    'V': [[(0, 4), (1, 0), (2, 4)]],
+    '+': [[(0, 2), (2, 2)], [(1, 1), (1, 3)]],
+}
+
+
+def words(cx, cy, z, line, size, up=0, width=0.28):
+    # read from below, along the board, its USB end to the right; up: mm above the middle
+    pitch = 3.0 * size
+    left = -(len(line) * pitch - size) / 2
+    for k, letter in enumerate(line):
+        for stroke in STROKES.get(letter, []):
+            for (ax, ay), (bx, by) in zip(stroke, stroke[1:]):
+                p, q = (np.array([left + k * pitch + sx * size, (sy - 2) * size]) for sx, sy in ((ax, ay), (bx, by)))
+                along = (q - p) / np.linalg.norm(q - p) * width / 2
+                side = np.array([-along[1], along[0]])
+                quad = [p - along - side, q + along - side, q + along + side, p - along + side]
+                add([(cx - b - up, cy - a, z) for a, b in quad], [(0, 0, -1)] * 4, [(0, 1, 2), (0, 2, 3)], INK)
+
+
+if opt.cell:
+    x, y, z = opt.cell
+    # the contacts at rest, where the cell now is
+    for k, (p, t) in enumerate(zip(V, T)):
+        inside = (np.hypot(p[:, 0] - x, p[:, 1] - y) < CELL_R - 0.05) & (p[:, 2] < z - 0.02) & (p[:, 2] > z - CELL_H - 0.2)
+        T[k] = t[~inside[t - t.min()].any(1)] if len(t) and len(p) == t.max() - t.min() + 1 else t
+    lathe(x, y, z, [(0.01, 0), (8.6, 0), (8.6, 0.25)], STEEL)  # the negative cap
+    lathe(x, y, z, [(8.6, 0.25), (9.0, 0.25)], SEAL)
+    lathe(x, y, z, [(9.0, 0.25), (9.7, 0.3), (CELL_R, 0.7), (CELL_R, CELL_H - 0.35), (9.9, CELL_H - 0.1), (9.65, CELL_H), (0.01, CELL_H)], STEEL)
+    face = z - CELL_H - 0.03
+    words(x, y, face, '+', 1.3, up=5, width=0.5)
+    words(x, y, face, 'CR2032', 0.7)
+    words(x, y, face, '3V', 0.7, up=-5)
+
 v, n, c, t = (np.concatenate(a) for a in (V, N, C, T))
+if opt.place:
+    v = v * [-1, -1, 1] + opt.place
+    n = n * [-1, -1, 1]
 lo, hi = v.min(0), v.max(0)
-v = np.rint((v - (lo + hi) / 2) / UNIT)
+v = np.rint(v / UNIT)
+assert np.abs(v).max() <= 0x7fff, 'out of int16'
 srgb = np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055)
 row = np.zeros(len(v), dtype=[('p', '<i2', 3), ('n', 'i1', 3), ('c', 'u1', 3)])
 row['p'], row['n'], row['c'] = v, np.rint(n * 127), np.rint(srgb * 255)
@@ -142,5 +234,5 @@ t = where.reshape(-1)[t]
 t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
 print(f'box {np.round(hi - lo, 2)} mm, {len(row)} vertices, {len(t)} triangles, {len(np.unique(row["c"], axis=0))} colours')
 assert len(row) <= 0x10000, 'too many vertices for uint16 indices: a larger deflection'
-with open(OUT, 'wb') as f:
+with open(opt.out, 'wb') as f:
     f.write(gzip.compress(b'MESH' + struct.pack('<II', len(row), len(t)) + row.tobytes() + t.astype('<u2').tobytes(), 9, mtime=0))

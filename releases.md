@@ -1,5 +1,14 @@
 # Releases
 
+## 2.5.17
+
+- **Dart's 3D view with its sensor and its cell**: the MPU-6500's board
+  snapped on to the magnetic connector, *Take off the sensor* to see how it
+  joins, and a CR2032 in the holder underneath (drawn to IEC 60086's size,
+  20 x 3.2 mm). The boards are grey, not black as they are, so the dark
+  parts show. The meshes are `scripts/board-mesh.py`'s: its `--cell` and
+  `--place`.
+
 ## 2.5.16
 
 - **Dart's board in 3D on its page**: its design model, turned by a drag or

@@ -3,29 +3,37 @@
 // scripts/board-mesh.py (the format is there). Drawn by WebGL, once a change,
 // at most once a frame; fetched when it nears the view. Drag to turn it, or
 // the arrow keys; a touch turns it sideways and leaves up and down to the
-// page's scroll, so the button shows the other side.
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+// page's scroll, so the button shows the other side. A second board (`addOn`,
+// in the first's place and scale) snaps off by `pull` and on again.
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps({
   src: { type: String, required: true },
   label: { type: String, required: true }, // for a screen reader
+  addOn: { type: String, default: null }, // its mesh
+  addOnName: { type: String, default: '' }, // on its button
+  pull: { type: Array, default: () => [0, 0, 0] }, // mm, how far it comes off
 });
 
 const HEADER = 12, VERTEX = 12; // bytes
+const REACH = 0x7fff * 0.002; // mm: a mesh's unit; positions reach the shader over 0x7fff
 const FOV = 0.42; // the view's half height at distance 1
 const FILL = 0.92; // of the view, by the model's box
 const TURN = Math.PI; // a drag across the whole canvas
 const KEY_TURN = Math.PI / 12;
 const FLIP_MS = 500;
+const PULL_MS = 450;
 const MAX_DPR = 2;
+const BUTTON = 'rounded-full border border-slate-300 px-3 py-1 dark:border-slate-600';
 
 const VERT = `
 attribute vec3 pos, normal, color;
 uniform mat3 turn;
+uniform vec3 shift;
 uniform vec3 lens; // x and y scales, the camera's distance
 varying vec3 n, c, p;
 void main() {
-  p = turn * pos;
+  p = turn * (pos + shift);
   n = turn * normal;
   c = color;
   float w = lens.z - p.z;
@@ -44,8 +52,10 @@ void main() {
 
 const canvas = ref(null);
 const state = ref('waiting'); // waiting, ready, failed
-let gl = null, turnAt, lensAt, count = 0, corners = [];
-let frame = 0, flight = 0, observers = [], gone = false;
+const off = ref(false); // the add-on, pulled off
+let gl = null, at = {}, models = [], apart = 0; // apart: 0 on, 1 off
+let frame = 0, flight = 0, slide = 0, observers = [], gone = false;
+const away = computed(() => props.pull.map((v) => v / REACH));
 
 // 3 x 3, column by column, as WebGL takes them
 const mul = (a, b) => b.map((_, i) => a[i % 3] * b[i - (i % 3)] + a[(i % 3) + 3] * b[i - (i % 3) + 1] + a[(i % 3) + 6] * b[i - (i % 3) + 2]);
@@ -58,21 +68,34 @@ let turn = mul(aboutX(-0.75), mul(aboutZ(0.45), aboutZ(Math.PI / 2)));
 function draw() {
   frame = 0;
   const c = canvas.value;
-  if (!count || !c) return;
+  if (!models.length || !c) return;
   const dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
   const w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
   if (!w || !h) return;
   if (c.width !== w || c.height !== h) Object.assign(c, { width: w, height: h });
   gl.viewport(0, 0, w, h);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  // as near as its box fits the view, turned as it is
+  // all of it, about its middle, as near as its box fits the view, turned as it is
+  const shifts = models.map((_, i) => away.value.map((v) => i ? v * apart : 0));
+  const side = (k, pick) => pick(...models.map((m, i) => m[pick === Math.min ? 'lo' : 'hi'][k] + shifts[i][k]));
+  const lo = [0, 1, 2].map((k) => side(k, Math.min)), hi = [0, 1, 2].map((k) => side(k, Math.max));
+  const middle = lo.map((v, k) => (v + hi[k]) / 2), half = lo.map((v, k) => (hi[k] - v) / 2);
+  const corners = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x * half[0], y * half[1], z * half[2]])));
   const far = Math.max(...corners.map(([x, y, z]) => {
     const [a, b, d] = [0, 1, 2].map((i) => turn[i] * x + turn[i + 3] * y + turn[i + 6] * z);
     return d + Math.max(Math.abs(a) * h / w, Math.abs(b)) / FOV / FILL;
   }));
-  gl.uniformMatrix3fv(turnAt, false, turn);
-  gl.uniform3f(lensAt, h / w / FOV, 1 / FOV, far);
-  gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+  gl.uniformMatrix3fv(at.turn, false, turn);
+  gl.uniform3f(at.lens, h / w / FOV, 1 / FOV, far);
+  models.forEach((m, i) => {
+    gl.uniform3fv(at.shift, shifts[i].map((v, k) => v - middle[k]));
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vertices);
+    for (const [name, type, offset] of [['pos', gl.SHORT, 0], ['normal', gl.BYTE, 6], ['color', gl.UNSIGNED_BYTE, 9]]) {
+      gl.vertexAttribPointer(at[name], 3, type, true, VERTEX, offset);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.triangles);
+    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  });
 }
 const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
 const by = (x, y) => { turn = mul(mul(aboutX(y), aboutY(x)), turn); later(); };
@@ -92,17 +115,28 @@ const key = (e) => {
   e.preventDefault();
   by(...KEYS[e.key]);
 };
-function flip() {
-  cancelAnimationFrame(flight);
-  const start = turn, t0 = performance.now();
+// k from 0 to 1 over ms, eased; at once for who asked for less motion
+function animate(ms, each, keep) {
+  const t0 = performance.now();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const step = (t) => {
-    const k = still ? 1 : Math.min(Math.max((t - t0) / FLIP_MS, 0), 1);
-    turn = mul(aboutX(Math.PI * k * k * (3 - 2 * k)), start);
+    const k = still ? 1 : Math.min(Math.max((t - t0) / ms, 0), 1);
+    each(k * k * (3 - 2 * k));
     later();
-    if (k < 1) flight = requestAnimationFrame(step);
+    if (k < 1) keep(requestAnimationFrame(step));
   };
-  flight = requestAnimationFrame(step);
+  keep(requestAnimationFrame(step));
+}
+function flip() {
+  cancelAnimationFrame(flight);
+  const start = turn;
+  animate(FLIP_MS, (k) => { turn = mul(aboutX(Math.PI * k), start); }, (id) => { flight = id; });
+}
+function snap() {
+  cancelAnimationFrame(slide);
+  off.value = !off.value;
+  const start = apart, end = off.value ? 1 : 0;
+  animate(PULL_MS, (k) => { apart = start + (end - start) * k; }, (id) => { slide = id; });
 }
 
 function shader(kind, source) {
@@ -111,21 +145,40 @@ function shader(kind, source) {
   gl.compileShader(s);
   return s;
 }
-async function load() {
-  const r = await fetch(props.src);
-  if (!r.ok) throw new Error(`${props.src}: ${r.status}`);
-  const data = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  if (gone) return;
+async function fetchMesh(src) {
+  const r = await fetch(src);
+  if (!r.ok) throw new Error(`${src}: ${r.status}`);
+  return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+function model(data) {
   const head = new DataView(data);
   const vertices = head.getUint32(4, true), triangles = head.getUint32(8, true);
   const view = new DataView(data, HEADER, vertices * VERTEX);
-  // its box, centred; positions reach the shader over 0x7fff
-  const half = [0, 0, 0];
+  const lo = [1, 1, 1], hi = [-1, -1, -1]; // its box
   for (let i = 0; i < vertices; i++) {
-    for (let k = 0; k < 3; k++) half[k] = Math.max(half[k], Math.abs(view.getInt16(i * VERTEX + k * 2, true)) / 0x7fff);
+    for (let k = 0; k < 3; k++) {
+      const v = view.getInt16(i * VERTEX + k * 2, true) / 0x7fff;
+      lo[k] = Math.min(lo[k], v);
+      hi[k] = Math.max(hi[k], v);
+    }
   }
-  corners = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x * half[0], y * half[1], z * half[2]])));
-
+  const buffer = (kind, bytes) => {
+    const b = gl.createBuffer();
+    gl.bindBuffer(kind, b);
+    gl.bufferData(kind, bytes, gl.STATIC_DRAW);
+    return b;
+  };
+  return {
+    lo,
+    hi,
+    count: triangles * 3,
+    vertices: buffer(gl.ARRAY_BUFFER, new Uint8Array(data, HEADER, vertices * VERTEX)),
+    triangles: buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, HEADER + vertices * VERTEX, triangles * 6)),
+  };
+}
+async function load() {
+  const data = await Promise.all([props.src, props.addOn].filter(Boolean).map(fetchMesh));
+  if (gone) return;
   gl = canvas.value.getContext('webgl', { antialias: true, alpha: true });
   if (!gl) throw new Error('no WebGL');
   const program = gl.createProgram();
@@ -134,20 +187,14 @@ async function load() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'the shaders do not link');
   gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, HEADER, vertices * VERTEX), gl.STATIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, HEADER + vertices * VERTEX, triangles * 6), gl.STATIC_DRAW);
-  for (const [name, type, at] of [['pos', gl.SHORT, 0], ['normal', gl.BYTE, 6], ['color', gl.UNSIGNED_BYTE, 9]]) {
-    const a = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(a);
-    gl.vertexAttribPointer(a, 3, type, true, VERTEX, at);
+  for (const name of ['pos', 'normal', 'color']) {
+    at[name] = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(at[name]);
   }
-  turnAt = gl.getUniformLocation(program, 'turn');
-  lensAt = gl.getUniformLocation(program, 'lens');
+  for (const name of ['turn', 'shift', 'lens']) at[name] = gl.getUniformLocation(program, name);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
-  count = triangles * 3;
+  models = data.map(model);
   state.value = 'ready';
   later();
 }
@@ -167,6 +214,7 @@ onBeforeUnmount(() => {
   gone = true;
   cancelAnimationFrame(frame);
   cancelAnimationFrame(flight);
+  cancelAnimationFrame(slide);
   for (const o of observers) o.disconnect();
   gl?.getExtension('WEBGL_lose_context')?.loseContext();
 });
@@ -177,7 +225,10 @@ onBeforeUnmount(() => {
     <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="aspect-[16/9] w-full cursor-grab touch-pan-y rounded-lg active:cursor-grabbing" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
     <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400">
       <span><slot /></span>
-      <button type="button" class="rounded-full border border-slate-300 px-3 py-1 dark:border-slate-600" :disabled="state !== 'ready'" @click="flip">Other side</button>
+      <span class="flex flex-wrap gap-2">
+        <button v-if="addOn" type="button" :class="BUTTON" :disabled="state !== 'ready'" @click="snap">{{ off ? 'Snap on' : 'Take off' }} {{ addOnName }}</button>
+        <button type="button" :class="BUTTON" :disabled="state !== 'ready'" @click="flip">Other side</button>
+      </span>
     </figcaption>
   </figure>
 </template>

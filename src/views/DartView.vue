@@ -78,11 +78,12 @@ sudo udevadm control --reload`;
       <h2 class="mb-2 text-lg font-semibold">The board</h2>
       <p class="mb-3 leading-relaxed">
         On top, the chip, the power switch, the button and a connector for a
-        small display; underneath, the CR2032's holder. USB-C is at one end,
-        and at the other the four spring pins a sensor snaps on to: 3.3&nbsp;V,
-        ground, SDA and SCL, held by magnets.
+        small display; underneath, its CR2032 coin cell. USB-C is at one end.
+        At the other, a sensor's own little board snaps on, here an
+        MPU-6500's: magnets hold it, and let it on one way only, while four
+        spring pins carry 3.3&nbsp;V, ground, SDA and SCL.
       </p>
-      <BoardModel src="/dongles/dart.mesh" label="The Dart board in 3D: 22 by 52.5 mm, USB-C at one end, four spring pins at the other, a coin cell holder underneath">Drag to turn it. A design model: the finished board may differ.</BoardModel>
+      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model, its boards drawn grey: the real ones are black, and may differ.</BoardModel>
     </section>
 
     <section :class="card">
