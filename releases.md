@@ -1,5 +1,11 @@
 # Releases
 
+## 2.5.22
+
+- **Dart's LED**: red in the 3D view, as it is (the design model has it
+  green), and named; the page says what it shows: blinking while Dart waits for
+  a connection, on while Bluetooth is connected.
+
 ## 2.5.21
 
 - **Dart's 3D view goes full screen**, by the button in its corner, its names

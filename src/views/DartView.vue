@@ -37,6 +37,7 @@ const PARTS = [
   { text: 'Sensor', at: [0, 60.4, -0.5], addOn: true },
   { text: 'Magnetic connector', at: [-5, 48.4, -3.6] },
   { text: 'Button', at: [9.1, 30.35, 2], face: 1 },
+  { text: 'LED', at: [9.13, 25.85, 0.6], face: 1, ring: true },
   { text: 'Power switch', at: [-11.6, 21, 0.7], face: 1 },
   { text: 'USB-C', at: [0, -3, -4.8], face: -1 },
   { text: 'Coin cell', at: [0, 22, -6.2], face: -1 },
@@ -91,7 +92,8 @@ sudo udevadm control --reload`;
         display's connector, not fitted yet; underneath, its CR2032 coin cell. USB-C is at one end.
         At the other, a sensor's own little board snaps on, here an
         MPU-6500's: magnets hold it, and let it on one way only, while four
-        spring pins carry 3.3&nbsp;V, ground, SDA and SCL.
+        spring pins carry 3.3&nbsp;V, ground, SDA and SCL. The red LED blinks while Dart waits for a
+        connection, and stays on while Bluetooth is connected.
       </p>
       <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model, its boards drawn grey: the real ones are black, and may differ.</BoardModel>
       <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Designers: Weihong Guan, Zeyuan Yan</p>

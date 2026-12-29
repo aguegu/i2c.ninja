@@ -50,6 +50,7 @@ PLAIN = (0.35, 0.35, 0.35)  # a face the model gives no colour
 # parts by name, in our colours: the board, black in the model and in life,
 # grey so its dark parts show; the MPU-6500, grey in the model, black as it is
 OURS = {'Board': (0.105, 0.11, 0.118), 'U4': (0.03, 0.03, 0.03)}
+LED = (0.8, 0.01, 0.01)  # its light: green in the model, red as it is
 
 doc = TDocStd_Document(TCollection_ExtendedString('board'))
 reader = STEPCAFControl_Reader()
@@ -122,6 +123,10 @@ V, N, C, T = [], [], [], []
 count = 0
 
 
+def lit(c):
+    return LED if c[1] > 0.4 and max(c[0], c[2]) < 0.1 else c
+
+
 def walk(label, loc, ours=None):
     global count
     ref = label
@@ -144,7 +149,7 @@ def walk(label, loc, ours=None):
     for p, n, t, c in parts[key]:
         V.append(p @ M[:, :3].T + M[:, 3])
         N.append(n @ M[:, :3].T)
-        C.append(np.repeat([ours or c], len(p), 0))
+        C.append(np.repeat([ours or lit(c)], len(p), 0))
         T.append(t + count)
         count += len(p)
 

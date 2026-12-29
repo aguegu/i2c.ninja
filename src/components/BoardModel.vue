@@ -17,7 +17,7 @@ const props = defineProps({
   addOn: { type: String, default: null }, // its mesh
   addOnName: { type: String, default: '' }, // on its button
   pull: { type: Array, default: () => [0, 0, 0] }, // mm, how far it comes off
-  names: { type: Array, default: () => [] }, // [{ text, at: mm, face: 1 its top, -1 its underside, none either; addOn: it's on that }]
+  names: { type: Array, default: () => [] }, // [{ text, at: mm, face: 1 its top, -1 its underside, none either; addOn: it's on that; ring: too small for a dot over it }]
 });
 
 const HEADER = 12, VERTEX = 12; // bytes
@@ -66,7 +66,8 @@ const { full, toggle } = useFullscreen(box);
 const off = ref(false); // the add-on, pulled off
 const type = ref(12); // px: the names', a line of them LEAD higher
 const LEAD = 2;
-const tags = ref([]); // the names as drawn: { text, lines, right, out, from, y, to: [x, y] }
+const RING = 7; // px
+const tags = ref([]); // the names as drawn: { text, lines, ring, right, out, from, y, to: [x, y], end: [x, y] }
 let gl = null, at = {}, models = [], apart = 0; // apart: 0 on, 1 off
 let frame = 0, flight = 0, slide = 0, observers = [], gone = false;
 const away = computed(() => props.pull.map((v) => v / REACH));
@@ -132,7 +133,7 @@ const column = (w) => props.names.length ? Math.max(...props.names.map((n) => ac
 // each as near level with its part as its neighbours leave it (y: its underline)
 function name(w, h, place) {
   const seen = props.names.filter((n) => !n.face || n.face * turn[8] > FACING)
-    .map((n) => ({ text: n.text, to: place(n), lines: lines(n.text, w), wide: across(n.text, w) }))
+    .map((n) => ({ text: n.text, ring: n.ring, to: place(n), lines: lines(n.text, w), wide: across(n.text, w) }))
     .sort((a, b) => a.to[0] - b.to[0]);
   const half = Math.ceil(seen.length / 2);
   tags.value = [seen.slice(0, half), seen.slice(half)].flatMap((side, i) => {
@@ -147,7 +148,12 @@ function name(w, h, place) {
       t.y = Math.min(t.y, edge);
       edge = t.y - t.lines.length * (type.value + LEAD) - 4 - GAP;
     }
-    return side.map((t) => ({ ...t, right: i === 1, from: i ? w - t.wide : t.wide, out: i ? w : 0 }));
+    return side.map((t) => {
+      const from = i ? w - t.wide : t.wide;
+      const dx = from - t.to[0], dy = t.y - t.to[1];
+      const k = t.ring ? RING / Math.max(Math.hypot(dx, dy), RING) : 0; // the line stops at the ring
+      return { ...t, right: i === 1, from, out: i ? w : 0, end: [t.to[0] + dx * k, t.to[1] + dy * k] };
+    });
   });
 }
 const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
@@ -279,8 +285,9 @@ onBeforeUnmount(() => {
       <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="block w-full cursor-grab rounded-lg active:cursor-grabbing" :class="full ? 'absolute inset-0 h-full touch-none' : ['touch-pan-y', names.length ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/9]']" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
       <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full" font-family="Helvetica, Arial, sans-serif" font-weight="600" :font-size="type">
         <g v-for="t in tags" :key="t.text">
-          <polyline :points="`${t.out},${t.y} ${t.from},${t.y} ${t.to[0]},${t.to[1]}`" fill="none" class="stroke-orange-500" stroke-width="1.25" stroke-linejoin="round" />
-          <circle :cx="t.to[0]" :cy="t.to[1]" r="3" class="fill-orange-500 stroke-white" stroke-width="1" />
+          <polyline :points="`${t.out},${t.y} ${t.from},${t.y} ${t.end[0]},${t.end[1]}`" fill="none" class="stroke-orange-500" stroke-width="1.25" stroke-linejoin="round" />
+          <circle v-if="t.ring" :cx="t.to[0]" :cy="t.to[1]" :r="RING" fill="none" class="stroke-orange-500" stroke-width="1.25" />
+          <circle v-else :cx="t.to[0]" :cy="t.to[1]" r="3" class="fill-orange-500 stroke-white" stroke-width="1" />
           <text v-for="(line, i) in t.lines" :key="i" :x="t.out" :y="t.y - 5 - (t.lines.length - 1 - i) * (type + LEAD)" :text-anchor="t.right ? 'end' : 'start'" class="fill-slate-700 dark:fill-slate-200">{{ line }}</text>
         </g>
       </svg>
