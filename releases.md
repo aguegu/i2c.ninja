@@ -1,5 +1,9 @@
 # Releases
 
+## 2.5.31
+
+- **Awesome Dart in short**: one line an app.
+
 ## 2.5.30
 
 - **games.i2c.ninja in Awesome Dart**, on the Dart page.
