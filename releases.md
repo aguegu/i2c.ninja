@@ -1,5 +1,9 @@
 # Releases
 
+## 2.5.32
+
+- Awesome Dart: not only tilting games, nor only one sensor.
+
 ## 2.5.31
 
 - **Awesome Dart in short**: one line an app.

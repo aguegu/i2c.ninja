@@ -50,7 +50,7 @@ const PARTS = [
 // Awesome Dart: the apps made for it
 const APPS = [
   { name: 'Meshmass Egret', href: 'https://egret.i2c.ninja/', text: 'a flying game' },
-  { name: 'games.i2c.ninja', href: 'https://games.i2c.ninja/', text: 'small tilting games' },
+  { name: 'games.i2c.ninja', href: 'https://games.i2c.ninja/', text: 'games played with sensors' },
 ];
 
 const DART_UDEV = `echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="ffff", ATTRS{idProduct}=="da92", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-dart.rules
@@ -95,7 +95,7 @@ sudo udevadm control --reload`;
 
     <section :class="card">
       <h2 class="mb-2 text-lg font-semibold">Awesome Dart</h2>
-      <p class="mb-2 leading-relaxed">Apps for a Dart with an MPU-6050 or MPU-6500 on it:</p>
+      <p class="mb-2 leading-relaxed">Apps made for a Dart:</p>
       <ul class="list-disc pl-5 leading-relaxed">
         <li v-for="a in APPS" :key="a.href"><a :href="a.href" target="_blank" rel="noopener" class="font-semibold" :class="link">{{ a.name }}</a>: {{ a.text }}</li>
       </ul>
