@@ -61,7 +61,7 @@ const router = createRouter({
     { path: '/about', component: () => import('./views/AboutView.vue') },
     { path: '/:pathMatch(.*)*', component: () => import('./views/NotFoundView.vue') }, // last: an address the site doesn't have
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to) => (to.path === '/get-started' && to.hash === '#check' ? { el: to.hash } : { top: 0 }),
 });
 
 // each page's title, description and canonical address, as the build writes

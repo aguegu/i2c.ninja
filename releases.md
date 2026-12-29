@@ -1,5 +1,12 @@
 # Releases
 
+## 2.5.28
+
+- **Meshmass Egret on the Dart page**: a link to <https://egret.i2c.ninja>, the
+  plane flown by a Dart.
+- **Get started's check names the chips**: the probe moved there from the Dart
+  page, one button for both, any bridge; linked from the Dart page and Devices.
+
 ## 2.5.27
 
 - **Dart's 3D view turns as the real one does**: connect on the page, and any

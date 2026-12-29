@@ -350,11 +350,13 @@ const code = 'whitespace-pre-wrap break-all rounded-lg bg-slate-100 p-3 font-mon
       </div>
     </section>
 
-    <section :class="card">
-      <h2 class="mb-3 text-lg font-semibold">4. Check</h2>
+    <section id="check" :class="card">
+      <h2 class="mb-3 text-lg font-semibold">4. Check: what's on the bus</h2>
       <p class="mb-3 max-w-3xl leading-relaxed">
-        Pick the bridge in the browser's list: the site opens it and asks
-        which I2C addresses answer.
+        Pick the bridge in the browser's list (or a Dart, over Bluetooth): the
+        site opens it, asks which I2C addresses answer, then asks each chip
+        there which one it is, by its ID. Each one found links to its page. No
+        setting on any chip is changed.
       </p>
       <SetupCheck :platform="platform" />
     </section>
