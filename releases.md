@@ -1,5 +1,13 @@
 # Releases
 
+## 2.5.26
+
+- **The MPU-6500's axes beside Dart's 3D view**: X, Y and Z as its board has
+  them printed, turning with it, in the charts' colours; a line on what they
+  mean for its readings.
+- The display connector's pin names off the board in that view: it isn't
+  soldered yet.
+
 ## 2.5.25
 
 - **The sensor's board with its print and its gold** in Dart's 3D view: the

@@ -17,6 +17,7 @@ const props = defineProps({
   addOn: { type: String, default: null }, // its mesh
   addOnName: { type: String, default: '' }, // on its button
   pull: { type: Array, default: () => [0, 0, 0] }, // mm, how far it comes off
+  axes: { type: Array, default: () => [] }, // a sensor's own X, Y, Z as directions on the model, drawn in the corner
   names: { type: Array, default: () => [] }, // [{ text, at: mm, face: 1 its top, -1 its underside, none either; addOn: it's on that; ring: too small for a dot over it }]
 });
 
@@ -74,7 +75,10 @@ const { full, toggle } = useFullscreen(box);
 const off = ref(false); // the add-on, pulled off
 const type = ref(12); // px: the names', a line of them LEAD higher
 const LEAD = 2;
+const AXIS = 34, HEAD = 7; // px: an axis across the view, its head
+const AXES = 2 * (AXIS + 16); // px: their corner, square
 const RING = 7; // px
+const arrows = ref([]); // the axes as drawn: { name, color, to: [x, y], head, text: [x, y] }, the farthest first
 const tags = ref([]); // the names as drawn: { text, lines, ring, right, out, from, y, to: [x, y], end: [x, y] }
 let gl = null, at = {}, models = [], apart = 0; // apart: 0 on, 1 off
 let frame = 0, flight = 0, slide = 0, observers = [], gone = false;
@@ -122,6 +126,14 @@ function draw() {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.triangles);
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
   });
+  arrows.value = props.axes.map((dir, i) => {
+    const [a, b, d] = turned(dir);
+    const long = Math.hypot(a, b), k = long * AXIS;
+    const [u, v] = long > 0.02 ? [a / long, -b / long] : [0, 0];
+    const head = Math.min(HEAD, k);
+    const at = (along, aside) => `${u * along - v * aside},${v * along + u * aside}`;
+    return { name: 'XYZ'[i], color: `var(--series-${i + 1})`, depth: d, to: [u * (k - head), v * (k - head)], head: `${at(k, 0)} ${at(k - head, 3.5)} ${at(k - head, -3.5)}`, text: [u * (k + 9) || 9, v * (k + 9) || -9] };
+  }).sort((a, b) => a.depth - b.depth);
   name(c.clientWidth, c.clientHeight, (n) => {
     const [a, b, d] = turned(n.at.map((v, k) => v / REACH + (n.addOn ? shifts[1]?.[k] ?? 0 : 0) - middle[k]));
     const s = c.clientHeight / 2 / FOV / (far - d);
@@ -151,7 +163,7 @@ function name(w, h, place) {
       t.y = Math.max(t.to[1], edge + t.lines.length * (type.value + LEAD) + 4);
       edge = t.y + GAP;
     }
-    edge = h - 2;
+    edge = h - 2 - (i || !props.axes.length ? 0 : AXES);
     for (const t of side.toReversed()) {
       t.y = Math.min(t.y, edge);
       edge = t.y - t.lines.length * (type.value + LEAD) - 4 - GAP;
@@ -298,6 +310,14 @@ onBeforeUnmount(() => {
           <circle v-else :cx="t.to[0]" :cy="t.to[1]" r="3" class="fill-orange-500 stroke-white" stroke-width="1" />
           <text v-for="(line, i) in t.lines" :key="i" :x="t.out" :y="t.y - 5 - (t.lines.length - 1 - i) * (type + LEAD)" :text-anchor="t.right ? 'end' : 'start'" class="fill-slate-700 dark:fill-slate-200">{{ line }}</text>
         </g>
+      </svg>
+      <svg v-if="axes.length" aria-hidden="true" :viewBox="`${-AXES / 2} ${-AXES / 2} ${AXES} ${AXES}`" :width="AXES" :height="AXES" class="pointer-events-none absolute bottom-0 left-0" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="12">
+        <g v-for="a in arrows" :key="a.name" :style="{ color: a.color }" stroke="currentColor" fill="currentColor">
+          <line x1="0" y1="0" :x2="a.to[0]" :y2="a.to[1]" stroke-width="2" />
+          <polygon :points="a.head" stroke="none" />
+          <text :x="a.text[0]" :y="a.text[1]" text-anchor="middle" dominant-baseline="central" stroke="none">{{ a.name }}</text>
+        </g>
+        <circle r="2.5" class="fill-slate-500 dark:fill-slate-300" />
       </svg>
       <FullscreenButton v-if="canFullscreen" :full="full" class="absolute top-0 right-0" @toggle="toggle" />
     </div>

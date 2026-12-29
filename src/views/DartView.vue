@@ -32,6 +32,9 @@ const detect = () => {
 };
 const platform = ref(detect());
 
+// the MPU-6500's own axes, as printed on its board, with the board snapped on:
+// X away from Dart, Y to the side, Z out of the top
+const AXES = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]];
 // the 3D view's names, where Dart's model has the parts (mm)
 const PARTS = [
   { text: 'Sensor', at: [0, 60.4, -0.5], addOn: true },
@@ -95,7 +98,14 @@ sudo udevadm control --reload`;
         spring pins carry 3.3&nbsp;V, ground, SDA and SCL. The red LED blinks while Dart waits for a
         connection, and stays on while Bluetooth is connected.
       </p>
-      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model: the finished boards may differ.</BoardModel>
+      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" :axes="AXES" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model: the finished boards may differ.</BoardModel>
+      <p class="mt-3 text-sm">
+        The arrows in the corner are the MPU-6500's own axes, the X, Y and Z
+        printed on its board, and turn with it. Hold the board still, and the
+        axis that points straight up reads about +1&nbsp;<i>g</i>. Turn it
+        about an axis, and the rate is positive when the turn is
+        anticlockwise, seen with that arrow pointing at you.
+      </p>
       <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Designers: Weihong Guan, Zeyuan Yan</p>
     </section>
 
