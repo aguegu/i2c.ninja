@@ -1,5 +1,10 @@
 # Releases
 
+## 2.5.29
+
+- **Awesome Dart** on the Dart page: a list of the apps made for it, Meshmass
+  Egret the first.
+
 ## 2.5.28
 
 - **Meshmass Egret on the Dart page**: a link to <https://egret.i2c.ninja>, the

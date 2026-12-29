@@ -47,6 +47,17 @@ const PARTS = [
   { text: 'Coin cell', at: [0, 22, -6.2], face: -1 },
 ];
 
+// Awesome Dart: the apps made for it
+const APPS = [
+  {
+    name: 'Meshmass Egret',
+    kind: 'a flying game',
+    href: 'https://egret.i2c.ninja/',
+    text: 'A plane that leans as your hand does, over islands, hills, or the map of Fuzhou, Shanghai or Guangzhou. Made for kids: it can\'t crash.',
+    needs: 'an MPU-6050 or MPU-6500 on the Dart. No Dart yet? On a computer, it flies by the keyboard too, from its menu.',
+  },
+];
+
 const DART_UDEV = `echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="ffff", ATTRS{idProduct}=="da92", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-dart.rules
 sudo udevadm control --reload`;
 </script>
@@ -88,14 +99,15 @@ sudo udevadm control --reload`;
     </section>
 
     <section :class="card">
-      <h2 class="mb-2 text-lg font-semibold">Fly with it</h2>
-      <p class="leading-relaxed">
-        <a href="https://egret.i2c.ninja/" target="_blank" rel="noopener" :class="link"><b>Meshmass Egret</b></a>
-        is a game for a Dart with an MPU-6050 or MPU-6500 on it: a plane in the
-        browser that leans as your hand does, over islands, hills, or the map of
-        Fuzhou, Shanghai or Guangzhou. Made for kids: it can't crash. No Dart
-        yet? On a computer, it flies by the keyboard too, from its menu.
-      </p>
+      <h2 class="mb-2 text-lg font-semibold">Awesome Dart</h2>
+      <p class="mb-3 leading-relaxed">Apps made for a Dart:</p>
+      <ul class="flex flex-col gap-3">
+        <li v-for="a in APPS" :key="a.href" class="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
+          <p><a :href="a.href" target="_blank" rel="noopener" class="font-semibold" :class="link">{{ a.name }}</a> <span class="text-sm text-slate-500 dark:text-slate-400">{{ a.kind }}</span></p>
+          <p class="mt-1 leading-relaxed">{{ a.text }}</p>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Needs {{ a.needs }}</p>
+        </li>
+      </ul>
     </section>
 
     <section :class="card">
