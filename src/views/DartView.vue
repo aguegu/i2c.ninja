@@ -36,7 +36,6 @@ const platform = ref(detect());
 const PARTS = [
   { text: 'Sensor', at: [0, 60.4, -0.5], addOn: true },
   { text: 'Magnetic connector', at: [-5, 48.4, -3.6] },
-  { text: 'Display connector', at: [0, 35.5, 2], face: 1 },
   { text: 'Button', at: [9.1, 30.35, 2], face: 1 },
   { text: 'Power switch', at: [-11.6, 21, 0.7], face: 1 },
   { text: 'USB-C', at: [0, -3, -4.8], face: -1 },
@@ -88,8 +87,8 @@ sudo udevadm control --reload`;
     <section :class="card">
       <h2 class="mb-2 text-lg font-semibold">The board</h2>
       <p class="mb-3 leading-relaxed">
-        On top, the chip, the power switch, the button and a connector for a
-        small display; underneath, its CR2032 coin cell. USB-C is at one end.
+        On top, the chip, the power switch, the button and a place for a small
+        display's connector, not fitted yet; underneath, its CR2032 coin cell. USB-C is at one end.
         At the other, a sensor's own little board snaps on, here an
         MPU-6500's: magnets hold it, and let it on one way only, while four
         spring pins carry 3.3&nbsp;V, ground, SDA and SCL.

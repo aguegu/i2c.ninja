@@ -1,5 +1,11 @@
 # Releases
 
+## 2.5.20
+
+- **The names in Dart's 3D view at its sides**: each underlined, the line
+  going on to its part, in orange. The display's connector isn't named: it
+  isn't soldered yet.
+
 ## 2.5.19
 
 - **The parts named in Dart's 3D view**: the sensor, the magnetic and display
