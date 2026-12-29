@@ -1,5 +1,9 @@
 # Releases
 
+## 2.5.24
+
+- **Dart's 3D view without the chip's name** on the board; *i2c.ninja* stays.
+
 ## 2.5.23
 
 - **Dart's 3D view with its print and its gold**: the boards black, as they
