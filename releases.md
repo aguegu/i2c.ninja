@@ -1,5 +1,13 @@
 # Releases
 
+## 2.5.16
+
+- **Dart's board in 3D on its page**: its design model, turned by a drag or
+  the arrow keys, *Other side* for the coin cell's holder underneath. Drawn
+  by the browser's own WebGL (`BoardModel.vue`, no 3D library) from a 249 KB
+  mesh made of the board's STEP file by `scripts/board-mesh.py`, fetched
+  only as the view nears; without WebGL the page keeps its text alone.
+
 ## 2.5.15
 
 - **The Dart page probes its sensors**: *Connect and probe* scans the bus,

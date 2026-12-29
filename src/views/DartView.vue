@@ -6,6 +6,7 @@
 // that page stays about the plain USB bridges.
 import { ref } from 'vue';
 import { detectPlatform, openDongle, explain, hex } from '../lib/dongle.js';
+import BoardModel from '../components/BoardModel.vue';
 import ConnectButton from '../components/ConnectButton.vue';
 
 const card = 'rounded-xl bg-white p-4 shadow-sm dark:bg-slate-800';
@@ -72,6 +73,17 @@ sudo udevadm control --reload`;
       <b>development</b> — this page is its manual. For a plain USB bridge
       instead, see <RouterLink to="/get-started" :class="link">Get started</RouterLink>.
     </p>
+
+    <section :class="card">
+      <h2 class="mb-2 text-lg font-semibold">The board</h2>
+      <p class="mb-3 leading-relaxed">
+        On top, the chip, the power switch, the button and a connector for a
+        small display; underneath, the CR2032's holder. USB-C is at one end,
+        and at the other the four spring pins a sensor snaps on to: 3.3&nbsp;V,
+        ground, SDA and SCL, held by magnets.
+      </p>
+      <BoardModel src="/dongles/dart.mesh" label="The Dart board in 3D: 22 by 52.5 mm, USB-C at one end, four spring pins at the other, a coin cell holder underneath">Drag to turn it. A design model: the finished board may differ.</BoardModel>
+    </section>
 
     <section :class="card">
       <h2 class="mb-2 text-lg font-semibold">Connect over Bluetooth</h2>
