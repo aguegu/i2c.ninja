@@ -4,7 +4,9 @@
 // at most once a frame; fetched when it nears the view. Drag to turn it, or
 // the arrow keys; a touch turns it sideways and leaves up and down to the
 // page's scroll, so the button shows the other side. A second board (`addOn`,
-// in the first's place and scale) snaps off by `pull` and on again.
+// in the first's place and scale) snaps off by `pull` and on again. `names`
+// label its parts, in a row above and one below, each with a line to its part
+// that follows it round; a part with a `face` is named only while that's in view.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps({
@@ -13,6 +15,7 @@ const props = defineProps({
   addOn: { type: String, default: null }, // its mesh
   addOnName: { type: String, default: '' }, // on its button
   pull: { type: Array, default: () => [0, 0, 0] }, // mm, how far it comes off
+  names: { type: Array, default: () => [] }, // [{ text, at: mm, face: 1 its top, -1 its underside, none either; addOn: it's on that }]
 });
 
 const HEADER = 12, VERTEX = 12; // bytes
@@ -23,6 +26,8 @@ const TURN = Math.PI; // a drag across the whole canvas
 const KEY_TURN = Math.PI / 12;
 const FLIP_MS = 500;
 const PULL_MS = 450;
+const NAME_PX = 12, ROW = 26, GAP = 14; // the names' type, their rows' height, the least between two
+const FACING = 0.12; // a face turned this much towards you is in view
 const MAX_DPR = 2;
 const BUTTON = 'rounded-full border border-slate-300 px-3 py-1 dark:border-slate-600';
 
@@ -53,6 +58,7 @@ void main() {
 const canvas = ref(null);
 const state = ref('waiting'); // waiting, ready, failed
 const off = ref(false); // the add-on, pulled off
+const tags = ref([]); // the names as drawn: { text, x, y, to: [x, y], up }
 let gl = null, at = {}, models = [], apart = 0; // apart: 0 on, 1 off
 let frame = 0, flight = 0, slide = 0, observers = [], gone = false;
 const away = computed(() => props.pull.map((v) => v / REACH));
@@ -81,9 +87,11 @@ function draw() {
   const lo = [0, 1, 2].map((k) => side(k, Math.min)), hi = [0, 1, 2].map((k) => side(k, Math.max));
   const middle = lo.map((v, k) => (v + hi[k]) / 2), half = lo.map((v, k) => (hi[k] - v) / 2);
   const corners = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x * half[0], y * half[1], z * half[2]])));
-  const far = Math.max(...corners.map(([x, y, z]) => {
-    const [a, b, d] = [0, 1, 2].map((i) => turn[i] * x + turn[i + 3] * y + turn[i + 6] * z);
-    return d + Math.max(Math.abs(a) * h / w, Math.abs(b)) / FOV / FILL;
+  const turned = ([x, y, z]) => [0, 1, 2].map((i) => turn[i] * x + turn[i + 3] * y + turn[i + 6] * z);
+  const tall = props.names.length ? 1 - 2 * ROW / c.clientHeight : 1; // the names' rows left clear
+  const far = Math.max(...corners.map((p) => {
+    const [a, b, d] = turned(p);
+    return d + Math.max(Math.abs(a) * h / w, Math.abs(b) / tall) / FOV / FILL;
   }));
   gl.uniformMatrix3fv(at.turn, false, turn);
   gl.uniform3f(at.lens, h / w / FOV, 1 / FOV, far);
@@ -95,6 +103,39 @@ function draw() {
     }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.triangles);
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  });
+  name(c.clientWidth, c.clientHeight, (n) => {
+    const [a, b, d] = turned(n.at.map((v, k) => v / REACH + (n.addOn ? shifts[1]?.[k] ?? 0 : 0) - middle[k]));
+    const s = c.clientHeight / 2 / FOV / (far - d);
+    return [c.clientWidth / 2 + a * s, c.clientHeight / 2 - b * s];
+  });
+}
+let pen = null;
+const width = (text) => {
+  pen ??= document.createElement('canvas').getContext('2d');
+  pen.font = `600 ${NAME_PX}px Helvetica, Arial, sans-serif`;
+  return pen.measureText(text).width;
+};
+// the upper half of the parts in view named above, the others below; in a row,
+// each as near over its part as its neighbours leave it
+function name(w, h, place) {
+  const seen = props.names.filter((n) => !n.face || n.face * turn[8] > FACING)
+    .map((n) => ({ text: n.text, to: place(n), wide: width(n.text) }))
+    .sort((a, b) => a.to[1] - b.to[1]);
+  const half = Math.ceil(seen.length / 2);
+  tags.value = [seen.slice(0, half), seen.slice(half)].flatMap((row, i) => {
+    row.sort((a, b) => a.to[0] - b.to[0]);
+    let edge = 0;
+    for (const t of row) {
+      t.x = Math.max(t.to[0], edge + t.wide / 2);
+      edge = t.x + t.wide / 2 + GAP;
+    }
+    edge = w;
+    for (const t of row.toReversed()) {
+      t.x = Math.min(t.x, edge - t.wide / 2);
+      edge = t.x - t.wide / 2 - GAP;
+    }
+    return row.map((t) => ({ ...t, y: i ? h - 6 : NAME_PX, up: i ? h - 6 - NAME_PX : NAME_PX + 5 }));
   });
 }
 const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
@@ -222,7 +263,16 @@ onBeforeUnmount(() => {
 
 <template>
   <figure v-if="state !== 'failed'" class="flex flex-col gap-2">
-    <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="aspect-[16/9] w-full cursor-grab touch-pan-y rounded-lg active:cursor-grabbing" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
+    <div class="relative">
+      <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="block w-full cursor-grab touch-pan-y rounded-lg active:cursor-grabbing" :class="names.length ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/9]'" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full" font-family="Helvetica, Arial, sans-serif" font-weight="600" :font-size="NAME_PX" text-anchor="middle">
+        <g v-for="t in tags" :key="t.text">
+          <line :x1="t.x" :y1="t.up" :x2="t.to[0]" :y2="t.to[1]" class="stroke-emerald-500" stroke-width="1.25" />
+          <circle :cx="t.to[0]" :cy="t.to[1]" r="3" class="fill-emerald-500 stroke-white" stroke-width="1" />
+          <text :x="t.x" :y="t.y" class="fill-slate-700 dark:fill-slate-200">{{ t.text }}</text>
+        </g>
+      </svg>
+    </div>
     <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400">
       <span><slot /></span>
       <span class="flex flex-wrap gap-2">

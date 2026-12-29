@@ -1,5 +1,11 @@
 # Releases
 
+## 2.5.19
+
+- **The parts named in Dart's 3D view**: the sensor, the magnetic and display
+  connectors, the button, the power switch, USB-C, the coin cell, each with a
+  line that follows it as the board turns.
+
 ## 2.5.18
 
 - **Dart's page names its designers**, Weihong Guan and Zeyuan Yan; the 3D

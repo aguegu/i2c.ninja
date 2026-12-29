@@ -32,6 +32,17 @@ const detect = () => {
 };
 const platform = ref(detect());
 
+// the 3D view's names, where Dart's model has the parts (mm)
+const PARTS = [
+  { text: 'Sensor', at: [0, 60.4, -0.5], addOn: true },
+  { text: 'Magnetic connector', at: [-5, 48.4, -3.6] },
+  { text: 'Display connector', at: [0, 35.5, 2], face: 1 },
+  { text: 'Button', at: [9.1, 30.35, 2], face: 1 },
+  { text: 'Power switch', at: [-11.6, 21, 0.7], face: 1 },
+  { text: 'USB-C', at: [0, -3, -4.8], face: -1 },
+  { text: 'Coin cell', at: [0, 22, -6.2], face: -1 },
+];
+
 // the sensor probe (lib/probe.js, loaded on the first press): the bus
 // scanned at 100 kHz, every chip told by its own ID, each linked to its page
 const SCL_HZ = 100000;
@@ -83,7 +94,7 @@ sudo udevadm control --reload`;
         MPU-6500's: magnets hold it, and let it on one way only, while four
         spring pins carry 3.3&nbsp;V, ground, SDA and SCL.
       </p>
-      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model, its boards drawn grey: the real ones are black, and may differ.</BoardModel>
+      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model, its boards drawn grey: the real ones are black, and may differ.</BoardModel>
       <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Designers: Weihong Guan, Zeyuan Yan</p>
     </section>
 
