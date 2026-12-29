@@ -4,7 +4,8 @@
 // started's is; iPhone/iPad (Bluefy) is added since Dart reaches those over
 // Bluetooth. The Bluetooth-connect steps live here (not on Get started) so
 // that page stays about the plain USB bridges.
-import { ref } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
+import { SENSOR_AXES } from '../lib/dartPose.js';
 import { detectPlatform, openDongle, explain, hex } from '../lib/dongle.js';
 import BoardModel from '../components/BoardModel.vue';
 import ConnectButton from '../components/ConnectButton.vue';
@@ -32,9 +33,10 @@ const detect = () => {
 };
 const platform = ref(detect());
 
-// the MPU-6500's own axes, as printed on its board, with the board snapped on:
-// X away from Dart, Y to the side, Z out of the top
-const AXES = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]];
+// the 3D view live, turning as the real Dart does (loaded apart: it brings atiic)
+const DartAttitude = defineAsyncComponent(() => import('../components/DartAttitude.vue'));
+const pose = ref(null);
+const parted = ref(null);
 // the 3D view's names, where Dart's model has the parts (mm)
 const PARTS = [
   { text: 'Sensor', at: [0, 60.4, -0.5], addOn: true },
@@ -98,7 +100,11 @@ sudo udevadm control --reload`;
         spring pins carry 3.3&nbsp;V, ground, SDA and SCL. The red LED blinks while Dart waits for a
         connection, and stays on while Bluetooth is connected.
       </p>
-      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" :axes="AXES" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model: the finished boards may differ.</BoardModel>
+      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" :axes="SENSOR_AXES" :pose="pose" :parted="parted" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath"><template v-if="pose">Live: it turns as your Dart does.</template><template v-else>Drag to turn it.</template> A design model: the finished boards may differ.</BoardModel>
+      <div class="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+        <p class="mb-3 leading-relaxed">With a Dart in hand and a motion sensor on it, the model above turns as it does. Pull the sensor's board off, and it comes off here too.</p>
+        <DartAttitude @pose="pose = $event" @parted="parted = $event" />
+      </div>
       <p class="mt-3 text-sm">
         The arrows in the corner are the MPU-6500's own axes, the X, Y and Z
         printed on its board, and turn with it. Hold the board still, and the
@@ -135,7 +141,8 @@ sudo udevadm control --reload`;
         found links to its page. It only asks for IDs: no setting on any chip
         is changed.
       </p>
-      <ConnectButton class="self-start" :busy="probing" @connect="probeSensors">{{ probing ? 'Probing…' : 'Connect and probe' }}</ConnectButton>
+      <p v-if="pose">The live view above is using the bus: stop it to probe.</p>
+      <ConnectButton v-else class="self-start" :busy="probing" @connect="probeSensors">{{ probing ? 'Probing…' : 'Connect and probe' }}</ConnectButton>
       <p v-if="probed && !probed.length" class="mt-3">No device answered: check its wires and that it's powered.</p>
       <table v-else-if="probed" class="mt-3 w-full text-left text-sm">
         <thead><tr class="border-b border-slate-200 dark:border-slate-700"><th class="w-24 py-1 pr-4 font-semibold">Address</th><th class="py-1 font-semibold">Chip</th></tr></thead>

@@ -7,7 +7,7 @@
 // in the first's place and scale) snaps off by `pull` and on again. `names`
 // label its parts, down the left and the right, each underlined, the line
 // going on to its part and following it round; a part with a `face` is named only while that's in view.
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import FullscreenButton from './FullscreenButton.vue';
 import { canFullscreen, useFullscreen } from '../lib/fullscreen.js';
 
@@ -17,6 +17,8 @@ const props = defineProps({
   addOn: { type: String, default: null }, // its mesh
   addOnName: { type: String, default: '' }, // on its button
   pull: { type: Array, default: () => [0, 0, 0] }, // mm, how far it comes off
+  pose: { type: Array, default: null }, // live: its turn, 3 x 3, column by column; then it isn't dragged, nor its parts named
+  parted: { type: Boolean, default: null }, // live: the add-on off or on
   axes: { type: Array, default: () => [] }, // a sensor's own X, Y, Z as directions on the model, drawn in the corner
   names: { type: Array, default: () => [] }, // [{ text, at: mm, face: 1 its top, -1 its underside, none either; addOn: it's on that; ring: too small for a dot over it }]
 });
@@ -111,7 +113,9 @@ function draw() {
   const turned = ([x, y, z]) => [0, 1, 2].map((i) => turn[i] * x + turn[i + 3] * y + turn[i + 6] * z);
   type.value = c.clientWidth > WIDE ? 16 : 12;
   const wide = 1 - 2 * column(c.clientWidth) / c.clientWidth; // the names' columns left clear
-  const far = Math.max(...corners.map((p) => {
+  // live, as near as it fits however it turns: one size
+  const round = Math.hypot(...half);
+  const far = props.pose ? Math.hypot(round, round * Math.max(h / w, 1) / FOV / FILL) : Math.max(...corners.map((p) => {
     const [a, b, d] = turned(p);
     return d + Math.max(Math.abs(a) * h / w / wide, Math.abs(b)) / FOV / FILL;
   }));
@@ -148,11 +152,11 @@ const width = (text) => {
 };
 const lines = (text, w) => w < NARROW ? text.split(' ') : [text];
 const across = (text, w) => Math.max(...lines(text, w).map(width));
-const column = (w) => props.names.length ? Math.max(...props.names.map((n) => across(n.text, w))) + GAP : 0;
+const column = (w) => props.names.length && !props.pose ? Math.max(...props.names.map((n) => across(n.text, w))) + GAP : 0;
 // the parts in view, the left half of them named on the left; down a side,
 // each as near level with its part as its neighbours leave it (y: its underline)
 function name(w, h, place) {
-  const seen = props.names.filter((n) => !n.face || n.face * turn[8] > FACING)
+  const seen = (props.pose ? [] : props.names).filter((n) => !n.face || n.face * turn[8] > FACING)
     .map((n) => ({ text: n.text, ring: n.ring, to: place(n), lines: lines(n.text, w), wide: across(n.text, w) }))
     .sort((a, b) => a.to[0] - b.to[0]);
   const half = Math.ceil(seen.length / 2);
@@ -180,7 +184,7 @@ const later = () => { if (!frame) frame = requestAnimationFrame(draw); };
 const by = (x, y) => { turn = mul(mul(aboutX(y), aboutY(x)), turn); later(); };
 
 let from = null;
-const down = (e) => { cancelAnimationFrame(flight); from = [e.clientX, e.clientY]; canvas.value.setPointerCapture(e.pointerId); };
+const down = (e) => { if (props.pose) return; cancelAnimationFrame(flight); from = [e.clientX, e.clientY]; canvas.value.setPointerCapture(e.pointerId); };
 const move = (e) => {
   if (!from) return;
   const k = TURN / canvas.value.clientWidth;
@@ -190,7 +194,7 @@ const move = (e) => {
 const up = () => { from = null; };
 const KEYS = { ArrowLeft: [-KEY_TURN, 0], ArrowRight: [KEY_TURN, 0], ArrowUp: [0, -KEY_TURN], ArrowDown: [0, KEY_TURN] };
 const key = (e) => {
-  if (!KEYS[e.key]) return;
+  if (!KEYS[e.key] || props.pose) return;
   e.preventDefault();
   by(...KEYS[e.key]);
 };
@@ -217,6 +221,8 @@ function snap() {
   const start = apart, end = off.value ? 1 : 0;
   animate(PULL_MS, (k) => { apart = start + (end - start) * k; }, (id) => { slide = id; });
 }
+watch(() => props.pose, (p) => { if (p) { cancelAnimationFrame(flight); turn = p; } later(); });
+watch(() => props.parted, (p) => { if (p !== null && p !== off.value) snap(); });
 
 function shader(kind, source) {
   const s = gl.createShader(kind);
@@ -302,7 +308,7 @@ onBeforeUnmount(() => {
 <template>
   <figure v-if="state !== 'failed'" ref="box" class="flex flex-col gap-2" :class="full && 'h-full! w-full! max-w-none! bg-white p-4 dark:bg-slate-900'">
     <div class="relative" :class="full && 'min-h-0 flex-1'">
-      <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="block w-full cursor-grab rounded-lg active:cursor-grabbing" :class="full ? 'absolute inset-0 h-full touch-none' : ['touch-pan-y', names.length ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/9]']" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
+      <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="block w-full rounded-lg" :class="[pose ? '' : 'cursor-grab active:cursor-grabbing', full ? 'absolute inset-0 h-full touch-none' : ['touch-pan-y', names.length ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/9]']]" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
       <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full" font-family="Helvetica, Arial, sans-serif" font-weight="600" :font-size="type">
         <g v-for="t in tags" :key="t.text">
           <polyline :points="`${t.out},${t.y} ${t.from},${t.y} ${t.end[0]},${t.end[1]}`" fill="none" class="stroke-orange-500" stroke-width="1.25" stroke-linejoin="round" />
@@ -323,7 +329,7 @@ onBeforeUnmount(() => {
     </div>
     <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400">
       <span><slot /></span>
-      <span class="flex flex-wrap gap-2">
+      <span v-if="!pose" class="flex flex-wrap gap-2">
         <button v-if="addOn" type="button" :class="BUTTON" :disabled="state !== 'ready'" @click="snap">{{ off ? 'Snap on' : 'Take off' }} {{ addOnName }}</button>
         <button type="button" :class="BUTTON" :disabled="state !== 'ready'" @click="flip">Other side</button>
       </span>

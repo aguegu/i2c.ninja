@@ -1,5 +1,12 @@
 # Releases
 
+## 2.5.27
+
+- **Dart's 3D view turns as the real one does**: connect on the page, and any
+  accelerometer and gyro on its bus are fused into its attitude, as on the
+  attitude page. *Set straight* takes the gyro's offset and the heading anew;
+  the sensor's board pulled off comes off in the view too.
+
 ## 2.5.26
 
 - **The MPU-6500's axes beside Dart's 3D view**: X, Y and Z as its board has
