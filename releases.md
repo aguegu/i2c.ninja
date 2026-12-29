@@ -1,5 +1,13 @@
 # Releases
 
+## 2.5.23
+
+- **Dart's 3D view with its print and its gold**: the boards black, as they
+  are, with bare pads that glint as the board turns, the antenna, and the pins'
+  names in white. The top is traced from the designer's picture, the holes are
+  the model's (`scripts/dart-marks.json`; `board-mesh.py --marks`). The sensor's
+  board has only its holes' pads so far.
+
 ## 2.5.22
 
 - **Dart's LED**: red in the 3D view, as it is (the design model has it

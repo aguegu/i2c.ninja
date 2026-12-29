@@ -95,7 +95,7 @@ sudo udevadm control --reload`;
         spring pins carry 3.3&nbsp;V, ground, SDA and SCL. The red LED blinks while Dart waits for a
         connection, and stays on while Bluetooth is connected.
       </p>
-      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model, its boards drawn grey: the real ones are black, and may differ.</BoardModel>
+      <BoardModel src="/dongles/dart.mesh" add-on="/dongles/dart-mpu6500.mesh" add-on-name="the sensor" :pull="[0, 14, 0]" :names="PARTS" label="Dart in 3D, 22 by 52.5 mm: USB-C at one end, a sensor's board snapped on at the other, the coin cell underneath">Drag to turn it. A design model: the finished boards may differ.</BoardModel>
       <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Designers: Weihong Guan, Zeyuan Yan</p>
     </section>
 

@@ -40,23 +40,31 @@ attribute vec3 pos, normal, color;
 uniform mat3 turn;
 uniform vec3 shift;
 uniform vec3 lens; // x and y scales, the camera's distance
-varying vec3 n, c, p;
+varying vec3 n, c, p, eye;
 void main() {
   p = turn * (pos + shift);
   n = turn * normal;
   c = color;
   float w = lens.z - p.z;
+  eye = vec3(-p.xy, w);
   gl_Position = vec4(p.xy * lens.xy, (w - lens.z) * 0.5 * w, w);
 }`;
 const FRAG = `
 precision mediump float;
-varying vec3 n, c, p;
+varying vec3 n, c, p, eye;
+const vec3 GOLD = vec3(0.902, 0.753, 0.349); // board-mesh.py's, for the bare pads
 void main() {
   vec3 m = normalize(n);
   if (m.z < 0.0) m = -m;
   float light = 0.42 + 0.58 * max(dot(m, normalize(vec3(-0.35, 0.55, 0.75))), 0.0);
   float shine = 0.12 * pow(max(dot(m, normalize(vec3(-0.2, 0.35, 0.92))), 0.0), 12.0);
-  gl_FragColor = vec4((c * 0.88 + 0.09) * light + shine, 1.0);
+  vec3 lit = (c * 0.88 + 0.09) * light + shine;
+  if (distance(c, GOLD) < 0.02) { // a mirror to a room with a few bright windows
+    vec3 r = reflect(-normalize(eye), m);
+    float window = pow(0.5 + 0.5 * sin(r.x * 5.0 + r.y * 7.0 + 0.6), 6.0);
+    lit = c * vec3(0.96, 0.9, 0.8) * (0.5 + 0.4 * light) + vec3(0.36, 0.33, 0.3) * window;
+  }
+  gl_FragColor = vec4(lit, 1.0);
 }`;
 
 const canvas = ref(null);

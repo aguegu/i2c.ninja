@@ -1,12 +1,15 @@
 # A board's STEP model as the small mesh BoardModel.vue draws (public/dongles/*.mesh):
-#   python board-mesh.py dart.step dart.mesh --cell 0 22 -3.0
-#   python board-mesh.py mpu6500.step dart-mpu6500.mesh --place 0 98.88 -0.05 --smallest 0.3
+#   python board-mesh.py dart.step dart.mesh --cell 0 22 -3.0 --marks dart-marks.json
+#   python board-mesh.py mpu6500.step dart-mpu6500.mesh --place 0 98.88 -0.05 --smallest 0.3 --marks mpu6500-marks.json
 # Needs cadquery-ocp and numpy. The STEP files themselves stay out of the repo.
 #
 # --cell x y z puts a CR2032 (IEC 60086: 20.0 x 3.2 mm; ours, not a maker's
 # model) in a holder under the board: its negative face, towards the board, at
 # z. Dart's holder: a pocket 20 mm round at (0, 22), its floor at z -3.0. What
 # of the model lies inside the cell (the holder's contacts, drawn at rest) goes.
+# --marks file: the board's bare gold and its white print, which the STEP model
+# hasn't: mm, on the board's top (z 0) and underside (z -1.6). dart-marks.json
+# is traced from Yan's picture of the top, its holes from the model.
 # --place x y z turns the model half round its z axis, then moves it: the
 # sensor's board snapped on to Dart, the connectors' faces (y 49.42 on Dart's,
 # 49.46 on the sensor's) together.
@@ -17,6 +20,7 @@
 # uint16 indices, three a triangle.
 import argparse
 import gzip
+import json
 import struct
 
 import numpy as np
@@ -42,14 +46,14 @@ cli.add_argument('--deflection', type=float, default=0.12, help='mm')
 cli.add_argument('--angle', type=float, default=1.0, help='rad')
 cli.add_argument('--smallest', type=float, default=0.6, help='mm: a face smaller across than this is left out')
 cli.add_argument('--cell', type=float, nargs=3)
+cli.add_argument('--marks')
 cli.add_argument('--place', type=float, nargs=3)
 opt = cli.parse_args()
 UNIT = 0.002
 KINDS = (XCAFDoc_ColorType.XCAFDoc_ColorSurf, XCAFDoc_ColorType.XCAFDoc_ColorGen)
 PLAIN = (0.35, 0.35, 0.35)  # a face the model gives no colour
-# parts by name, in our colours: the board, black in the model and in life,
-# grey so its dark parts show; the MPU-6500, grey in the model, black as it is
-OURS = {'Board': (0.105, 0.11, 0.118), 'U4': (0.03, 0.03, 0.03)}
+# parts by name, in our colours: the MPU-6500, grey in the model, black as it is
+OURS = {'U4': (0.03, 0.03, 0.03)}
 LED = (0.8, 0.01, 0.01)  # its light: green in the model, red as it is
 
 doc = TDocStd_Document(TCollection_ExtendedString('board'))
@@ -183,31 +187,114 @@ def lathe(x, y, z, profile, colour, turns=72):
         add(ring[0] + ring[1], norm, [f for k in range(turns) for f in ((k, k + 1, m + k), (k + 1, m + k + 1, m + k))], colour)
 
 
-# the letters pressed into the positive face, as strokes on a 2 x 4 grid
+# letters as strokes on a 2 x 4 grid
 STROKES = {
+    'A': [[(0, 0), (0, 3), (1, 4), (2, 3), (2, 0)], [(0, 1.5), (2, 1.5)]],
+    'B': [[(0, 0), (0, 4), (1.6, 4), (2, 3.6), (2, 2.4), (1.6, 2), (0, 2)], [(1.6, 2), (2, 1.6), (2, 0.4), (1.6, 0), (0, 0)]],
     'C': [[(2, 4), (0, 4), (0, 0), (2, 0)]],
+    'D': [[(0, 0), (0, 4), (1.4, 4), (2, 3.4), (2, 0.6), (1.4, 0), (0, 0)]],
+    'E': [[(2, 4), (0, 4), (0, 0), (2, 0)], [(0, 2), (1.7, 2)]],
+    'F': [[(2, 4), (0, 4), (0, 0)], [(0, 2), (1.7, 2)]],
+    'G': [[(2, 4), (0, 4), (0, 0), (2, 0), (2, 2), (1.1, 2)]],
+    'H': [[(0, 0), (0, 4)], [(2, 0), (2, 4)], [(0, 2), (2, 2)]],
+    'K': [[(0, 0), (0, 4)], [(2, 4), (0, 1.8)], [(0.7, 2.5), (2, 0)]],
+    'L': [[(0, 4), (0, 0), (2, 0)]],
+    'N': [[(0, 0), (0, 4), (2, 0), (2, 4)]],
+    'O': [[(0, 0), (0, 4), (2, 4), (2, 0), (0, 0)]],
+    'P': [[(0, 0), (0, 4), (2, 4), (2, 1.8), (0, 1.8)]],
     'R': [[(0, 0), (0, 4), (2, 4), (2, 2), (0, 2)], [(0.8, 2), (2, 0)]],
-    '2': [[(0, 4), (2, 4), (2, 2), (0, 2), (0, 0), (2, 0)]],
-    '0': [[(0, 0), (0, 4), (2, 4), (2, 0), (0, 0)]],
-    '3': [[(0, 4), (2, 4), (2, 0), (0, 0)], [(0.4, 2), (2, 2)]],
+    'S': [[(2, 4), (0, 4), (0, 2), (2, 2), (2, 0), (0, 0)]],
+    'T': [[(0, 4), (2, 4)], [(1, 4), (1, 0)]],
     'V': [[(0, 4), (1, 0), (2, 4)]],
+    'X': [[(0, 0), (2, 4)], [(0, 4), (2, 0)]],
+    'a': [[(0.2, 3), (2, 3), (2, 0), (0, 0), (0, 1.7), (2, 1.7)]],
+    'c': [[(2, 3), (0, 3), (0, 0), (2, 0)]],
+    'i': [[(0, 0), (0, 3)], [(0, 3.7), (0, 4.1)]],
+    'j': [[(0, -1), (0.6, -1), (0.6, 3)], [(0.6, 3.7), (0.6, 4.1)]],
+    'n': [[(0, 0), (0, 3), (2, 3), (2, 0)]],
+    '0': [[(0, 0), (0, 4), (2, 4), (2, 0), (0, 0)]],
+    '1': [[(0.2, 3.3), (1, 4), (1, 0)]],
+    '2': [[(0, 4), (2, 4), (2, 2), (0, 2), (0, 0), (2, 0)]],
+    '3': [[(0, 4), (2, 4), (2, 0), (0, 0)], [(0.4, 2), (2, 2)]],
+    '5': [[(2, 4), (0, 4), (0, 2.2), (2, 2.2), (2, 0), (0, 0)]],
+    '9': [[(2, 1.8), (0, 1.8), (0, 4), (2, 4), (2, 0), (0, 0)]],
     '+': [[(0, 2), (2, 2)], [(1, 1), (1, 3)]],
+    '.': [[(0, 0), (0, 0.4)]],
 }
 
 
-def words(cx, cy, z, line, size, up=0, width=0.28):
-    # read from below, along the board, its USB end to the right; up: mm above the middle
-    pitch = 3.0 * size
-    left = -(len(line) * pitch - size) / 2
-    for k, letter in enumerate(line):
-        for stroke in STROKES.get(letter, []):
-            for (ax, ay), (bx, by) in zip(stroke, stroke[1:]):
-                p, q = (np.array([left + k * pitch + sx * size, (sy - 2) * size]) for sx, sy in ((ax, ay), (bx, by)))
-                along = (q - p) / np.linalg.norm(q - p) * width / 2
-                side = np.array([-along[1], along[0]])
-                quad = [p - along - side, q + along - side, q + along + side, p - along + side]
-                add([(cx - b - up, cy - a, z) for a, b in quad], [(0, 0, -1)] * 4, [(0, 1, 2), (0, 2, 3)], INK)
+def line(points, width, z, colour):
+    # a flat stroke, seen from above where z is over the board's middle, else from below
+    face = (0, 0, 1 if z > -0.8 else -1)
+    for p, q in zip(points, points[1:]):
+        p, q = np.array(p, float), np.array(q, float)
+        along = (q - p) / np.linalg.norm(q - p) * width / 2
+        side = np.array([-along[1], along[0]])
+        quad = [p - along - side, q + along - side, q + along + side, p - along + side]
+        add([(a, b, z) for a, b in quad], [face] * 4, [(0, 1, 2), (0, 2, 3)], colour)
 
+
+def write(text, at, height, z, colour, width, align='middle', right=(1, 0), up=(0, 1)):
+    # text, its middle height at `at`, along `right`, its top towards `up`
+    u = height / 4
+    ends = [max(x for s in STROKES[k] for x, _ in s) for k in text]
+    starts = np.cumsum([0] + [e + 0.95 for e in ends])
+    left = {'start': 0, 'middle': 0.5, 'end': 1}[align] * -(starts[-1] - 0.95)
+    at, right, up = (np.array(a, float) for a in (at, right, up))
+    for k, x0 in zip(text, starts):
+        for stroke in STROKES[k]:
+            line([at + right * (left + x0 + x) * u + up * (y - 2) * u for x, y in stroke], width, z, colour)
+
+
+def words(cx, cy, z, text, size, up=0, width=0.28):
+    # on the cell: read from below, along the board, its USB end to the right; up: mm above the middle
+    write(text, (cx - up, cy), 4 * size, z, INK, width, right=(0, -1), up=(-1, 0))
+
+
+GOLD, WHITE = (0.79, 0.53, 0.1), (0.86, 0.88, 0.9)  # BoardModel.vue makes this gold shine
+TOP, UNDER = 0.03, -1.63  # just off the board's faces
+PAD, HOLE = 0.85, 0.45  # mm: a hole's pad and the hole, their radii
+
+
+def ring(outer, inner, z, colour):
+    face = (0, 0, 1 if z > -0.8 else -1)
+    m = len(outer)
+    add([(*p, z) for p in [*outer, *inner]], [face] * 2 * m, [f for k in range(m) for f in ((k, (k + 1) % m, m + k), ((k + 1) % m, m + (k + 1) % m, m + k))], colour)
+
+
+def capsule(x, y0, y1, r, turns=24):
+    a = np.arange(turns) * 2 * np.pi / turns
+    return [(x + r * np.cos(q), (y1 if np.sin(q) >= 0 else y0) + r * np.sin(q)) for q in a]
+
+
+def square(x, y, half, turns=24):
+    a = np.arange(turns) * 2 * np.pi / turns
+    k = half / np.maximum(abs(np.cos(a)), abs(np.sin(a)))
+    return [(x + s * np.cos(q), y + s * np.sin(q)) for s, q in zip(k, a)]
+
+
+if opt.marks:
+    marks = json.load(open(opt.marks))
+    for z in (TOP, UNDER):
+        for x, y in marks['pads']['round']:
+            ring(capsule(x, y, y, PAD), capsule(x, y, y, HOLE), z, GOLD)
+        for x, y in marks['pads']['square']:
+            ring(square(x, y, PAD), capsule(x, y, y, HOLE), z, GOLD)
+        for x, y0, y1 in marks.get('slots', []):
+            ring(capsule(x, y0, y1, 0.6), capsule(x, y0, y1, 0.3), z, GOLD)
+    for side, z, right in (('top', TOP, (1, 0)), ('under', UNDER, (-1, 0))):
+        m = marks.get(side, {})
+        for x0, y0, x1, y1 in m.get('gold', []):
+            add([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 0, 1 if z > -0.8 else -1)] * 4, [(0, 1, 2), (0, 2, 3)], GOLD)
+        for width, *points in m.get('goldLines', []):
+            line(points, width, z, GOLD)
+        for width, *points in m.get('lines', []):
+            line(points, width, z + (0.02 if z > -0.8 else -0.02), WHITE)
+        for x, y, r in m.get('dots', []):
+            ring(capsule(x, y, y, r), capsule(x, y, y, 0.001), z, WHITE)
+        for text, x, y, height, align, *turned in m.get('text', []):
+            way = {'right': (0, 1), 'up': (-1, 0)} if turned else {'right': right}
+            write(text, (x, y), height, z, WHITE, 0.08 + 0.06 * height, align, **way)
 
 if opt.cell:
     x, y, z = opt.cell
