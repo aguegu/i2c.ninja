@@ -8,6 +8,8 @@
 // label its parts, down the left and the right, each underlined, the line
 // going on to its part and following it round; a part with a `face` is named only while that's in view.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import FullscreenButton from './FullscreenButton.vue';
+import { canFullscreen, useFullscreen } from '../lib/fullscreen.js';
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -26,7 +28,8 @@ const TURN = Math.PI; // a drag across the whole canvas
 const KEY_TURN = Math.PI / 12;
 const FLIP_MS = 500;
 const PULL_MS = 450;
-const NAME_PX = 12, LINE = 14, GAP = 12; // the names' type, a line of it, the least between two names
+const GAP = 12, CORNER = 32; // px: the least between two names; the full-screen button's corner
+const WIDE = 1000; // px: a view wider than this has larger names
 const NARROW = 560; // px: a view narrower than this breaks the names at their spaces
 const FACING = 0.12; // a face turned this much towards you is in view
 const MAX_DPR = 2;
@@ -58,7 +61,11 @@ void main() {
 
 const canvas = ref(null);
 const state = ref('waiting'); // waiting, ready, failed
+const box = ref(null);
+const { full, toggle } = useFullscreen(box);
 const off = ref(false); // the add-on, pulled off
+const type = ref(12); // px: the names', a line of them LEAD higher
+const LEAD = 2;
 const tags = ref([]); // the names as drawn: { text, lines, right, out, from, y, to: [x, y] }
 let gl = null, at = {}, models = [], apart = 0; // apart: 0 on, 1 off
 let frame = 0, flight = 0, slide = 0, observers = [], gone = false;
@@ -89,6 +96,7 @@ function draw() {
   const middle = lo.map((v, k) => (v + hi[k]) / 2), half = lo.map((v, k) => (hi[k] - v) / 2);
   const corners = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-1, 1].map((z) => [x * half[0], y * half[1], z * half[2]])));
   const turned = ([x, y, z]) => [0, 1, 2].map((i) => turn[i] * x + turn[i + 3] * y + turn[i + 6] * z);
+  type.value = c.clientWidth > WIDE ? 16 : 12;
   const wide = 1 - 2 * column(c.clientWidth) / c.clientWidth; // the names' columns left clear
   const far = Math.max(...corners.map((p) => {
     const [a, b, d] = turned(p);
@@ -114,7 +122,7 @@ function draw() {
 let pen = null;
 const width = (text) => {
   pen ??= document.createElement('canvas').getContext('2d');
-  pen.font = `600 ${NAME_PX}px Helvetica, Arial, sans-serif`;
+  pen.font = `600 ${type.value}px Helvetica, Arial, sans-serif`;
   return pen.measureText(text).width;
 };
 const lines = (text, w) => w < NARROW ? text.split(' ') : [text];
@@ -129,15 +137,15 @@ function name(w, h, place) {
   const half = Math.ceil(seen.length / 2);
   tags.value = [seen.slice(0, half), seen.slice(half)].flatMap((side, i) => {
     side.sort((a, b) => a.to[1] - b.to[1]);
-    let edge = 0;
+    let edge = i ? CORNER : 0;
     for (const t of side) {
-      t.y = Math.max(t.to[1], edge + t.lines.length * LINE + 4);
+      t.y = Math.max(t.to[1], edge + t.lines.length * (type.value + LEAD) + 4);
       edge = t.y + GAP;
     }
     edge = h - 2;
     for (const t of side.toReversed()) {
       t.y = Math.min(t.y, edge);
-      edge = t.y - t.lines.length * LINE - 4 - GAP;
+      edge = t.y - t.lines.length * (type.value + LEAD) - 4 - GAP;
     }
     return side.map((t) => ({ ...t, right: i === 1, from: i ? w - t.wide : t.wide, out: i ? w : 0 }));
   });
@@ -266,16 +274,17 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <figure v-if="state !== 'failed'" class="flex flex-col gap-2">
-    <div class="relative">
-      <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="block w-full cursor-grab touch-pan-y rounded-lg active:cursor-grabbing" :class="names.length ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/9]'" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
-      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full" font-family="Helvetica, Arial, sans-serif" font-weight="600" :font-size="NAME_PX">
+  <figure v-if="state !== 'failed'" ref="box" class="flex flex-col gap-2" :class="full && 'h-full! w-full! max-w-none! bg-white p-4 dark:bg-slate-900'">
+    <div class="relative" :class="full && 'min-h-0 flex-1'">
+      <canvas ref="canvas" tabindex="0" role="img" :aria-label="label" class="block w-full cursor-grab rounded-lg active:cursor-grabbing" :class="full ? 'absolute inset-0 h-full touch-none' : ['touch-pan-y', names.length ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[16/9]']" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @keydown="key" />
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full" font-family="Helvetica, Arial, sans-serif" font-weight="600" :font-size="type">
         <g v-for="t in tags" :key="t.text">
           <polyline :points="`${t.out},${t.y} ${t.from},${t.y} ${t.to[0]},${t.to[1]}`" fill="none" class="stroke-orange-500" stroke-width="1.25" stroke-linejoin="round" />
           <circle :cx="t.to[0]" :cy="t.to[1]" r="3" class="fill-orange-500 stroke-white" stroke-width="1" />
-          <text v-for="(line, i) in t.lines" :key="i" :x="t.out" :y="t.y - 5 - (t.lines.length - 1 - i) * LINE" :text-anchor="t.right ? 'end' : 'start'" class="fill-slate-700 dark:fill-slate-200">{{ line }}</text>
+          <text v-for="(line, i) in t.lines" :key="i" :x="t.out" :y="t.y - 5 - (t.lines.length - 1 - i) * (type + LEAD)" :text-anchor="t.right ? 'end' : 'start'" class="fill-slate-700 dark:fill-slate-200">{{ line }}</text>
         </g>
       </svg>
+      <FullscreenButton v-if="canFullscreen" :full="full" class="absolute top-0 right-0" @toggle="toggle" />
     </div>
     <figcaption class="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400">
       <span><slot /></span>

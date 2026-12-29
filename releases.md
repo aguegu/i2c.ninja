@@ -1,5 +1,10 @@
 # Releases
 
+## 2.5.21
+
+- **Dart's 3D view goes full screen**, by the button in its corner, its names
+  larger there; on a phone, a drag then turns the board any way.
+
 ## 2.5.20
 
 - **The names in Dart's 3D view at its sides**: each underlined, the line
