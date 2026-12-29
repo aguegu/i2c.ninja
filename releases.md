@@ -1,5 +1,9 @@
 # Releases
 
+## 2.5.30
+
+- **games.i2c.ninja in Awesome Dart**, on the Dart page.
+
 ## 2.5.29
 
 - **Awesome Dart** on the Dart page: a list of the apps made for it, Meshmass

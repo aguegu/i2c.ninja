@@ -56,6 +56,13 @@ const APPS = [
     text: 'A plane that leans as your hand does, over islands, hills, or the map of Fuzhou, Shanghai or Guangzhou. Made for kids: it can\'t crash.',
     needs: 'an MPU-6050 or MPU-6500 on the Dart. No Dart yet? On a computer, it flies by the keyboard too, from its menu.',
   },
+  {
+    name: 'games.i2c.ninja',
+    kind: 'small games',
+    href: 'https://games.i2c.ninja/',
+    text: 'Games played by tilting the Dart in your hand. Just begun: a spirit level for now, to keep the bubble in the ring. More to come.',
+    needs: 'an MPU-6050 or MPU-6500 on the Dart; the arrow keys play too.',
+  },
 ];
 
 const DART_UDEV = `echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="ffff", ATTRS{idProduct}=="da92", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-dart.rules
