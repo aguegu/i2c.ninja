@@ -9,7 +9,8 @@
 # of the model lies inside the cell (the holder's contacts, drawn at rest) goes.
 # --marks file: the board's bare gold and its white print, which the STEP model
 # hasn't: mm, on the board's top (z 0) and underside (z -1.6). dart-marks.json
-# is traced from Yan's picture of the top, its holes from the model.
+# and mpu6500-marks.json
+# are traced from Yan's pictures, the holes the model's.
 # --place x y z turns the model half round its z axis, then moves it: the
 # sensor's board snapped on to Dart, the connectors' faces (y 49.42 on Dart's,
 # 49.46 on the sensor's) together.
@@ -199,14 +200,18 @@ STROKES = {
     'H': [[(0, 0), (0, 4)], [(2, 0), (2, 4)], [(0, 2), (2, 2)]],
     'K': [[(0, 0), (0, 4)], [(2, 4), (0, 1.8)], [(0.7, 2.5), (2, 0)]],
     'L': [[(0, 4), (0, 0), (2, 0)]],
+    'M': [[(0, 0), (0, 4), (1, 1.8), (2, 4), (2, 0)]],
     'N': [[(0, 0), (0, 4), (2, 0), (2, 4)]],
     'O': [[(0, 0), (0, 4), (2, 4), (2, 0), (0, 0)]],
     'P': [[(0, 0), (0, 4), (2, 4), (2, 1.8), (0, 1.8)]],
     'R': [[(0, 0), (0, 4), (2, 4), (2, 2), (0, 2)], [(0.8, 2), (2, 0)]],
     'S': [[(2, 4), (0, 4), (0, 2), (2, 2), (2, 0), (0, 0)]],
     'T': [[(0, 4), (2, 4)], [(1, 4), (1, 0)]],
+    'U': [[(0, 4), (0, 0), (2, 0), (2, 4)]],
     'V': [[(0, 4), (1, 0), (2, 4)]],
     'X': [[(0, 0), (2, 4)], [(0, 4), (2, 0)]],
+    'Y': [[(0, 4), (1, 2), (2, 4)], [(1, 2), (1, 0)]],
+    'Z': [[(0, 4), (2, 4), (0, 0), (2, 0)]],
     'a': [[(0.2, 3), (2, 3), (2, 0), (0, 0), (0, 1.7), (2, 1.7)]],
     'c': [[(2, 3), (0, 3), (0, 0), (2, 0)]],
     'i': [[(0, 0), (0, 3)], [(0, 3.7), (0, 4.1)]],
@@ -217,6 +222,7 @@ STROKES = {
     '2': [[(0, 4), (2, 4), (2, 2), (0, 2), (0, 0), (2, 0)]],
     '3': [[(0, 4), (2, 4), (2, 0), (0, 0)], [(0.4, 2), (2, 2)]],
     '5': [[(2, 4), (0, 4), (0, 2.2), (2, 2.2), (2, 0), (0, 0)]],
+    '6': [[(2, 4), (0, 4), (0, 0), (2, 0), (2, 2.2), (0, 2.2)]],
     '9': [[(2, 1.8), (0, 1.8), (0, 4), (2, 4), (2, 0), (0, 0)]],
     '+': [[(0, 2), (2, 2)], [(1, 1), (1, 3)]],
     '.': [[(0, 0), (0, 0.4)]],
@@ -253,6 +259,13 @@ def words(cx, cy, z, text, size, up=0, width=0.28):
 
 GOLD, WHITE = (0.79, 0.53, 0.1), (0.86, 0.88, 0.9)  # BoardModel.vue makes this gold shine
 TOP, UNDER = 0.03, -1.63  # just off the board's faces
+# text not upright: read up the board, down it, upside down, or from below with its top to -x
+WAYS = {
+    'up': {'right': (0, 1), 'up': (-1, 0)},
+    'down': {'right': (0, -1), 'up': (1, 0)},
+    'over': {'right': (-1, 0), 'up': (0, -1)},
+    'out': {'right': (0, -1), 'up': (-1, 0)},
+}
 PAD, HOLE = 0.85, 0.45  # mm: a hole's pad and the hole, their radii
 
 
@@ -293,7 +306,7 @@ if opt.marks:
         for x, y, r in m.get('dots', []):
             ring(capsule(x, y, y, r), capsule(x, y, y, 0.001), z, WHITE)
         for text, x, y, height, align, *turned in m.get('text', []):
-            way = {'right': (0, 1), 'up': (-1, 0)} if turned else {'right': right}
+            way = WAYS[turned[0]] if turned else {'right': right}
             write(text, (x, y), height, z, WHITE, 0.08 + 0.06 * height, align, **way)
 
 if opt.cell:

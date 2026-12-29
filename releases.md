@@ -1,5 +1,11 @@
 # Releases
 
+## 2.5.25
+
+- **The sensor's board with its print and its gold** in Dart's 3D view: the
+  pins' names, the MPU-6500's axes. Dart's underside as the designer's picture
+  has it: the frames round the pins, the battery's pads, *CR2032* by the edge.
+
 ## 2.5.24
 
 - **Dart's 3D view without the chip's name** on the board; *i2c.ninja* stays.
