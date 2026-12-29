@@ -49,7 +49,7 @@ KINDS = (XCAFDoc_ColorType.XCAFDoc_ColorSurf, XCAFDoc_ColorType.XCAFDoc_ColorGen
 PLAIN = (0.35, 0.35, 0.35)  # a face the model gives no colour
 # parts by name, in our colours: the board, black in the model and in life,
 # grey so its dark parts show; the MPU-6500, grey in the model, black as it is
-OURS = {'Board': (0.19, 0.2, 0.21), 'U4': (0.03, 0.03, 0.03)}
+OURS = {'Board': (0.105, 0.11, 0.118), 'U4': (0.03, 0.03, 0.03)}
 
 doc = TDocStd_Document(TCollection_ExtendedString('board'))
 reader = STEPCAFControl_Reader()

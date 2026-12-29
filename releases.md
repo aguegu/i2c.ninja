@@ -1,5 +1,10 @@
 # Releases
 
+## 2.5.18
+
+- **Dart's page names its designers**, Weihong Guan and Zeyuan Yan; the 3D
+  view's boards a darker grey.
+
 ## 2.5.17
 
 - **Dart's 3D view with its sensor and its cell**: the MPU-6500's board
